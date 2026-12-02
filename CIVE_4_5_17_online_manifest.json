@@ -1,0 +1,200 @@
+[
+  {
+    "name": "avaria",
+    "path": "tutorial-images/avaria.webp",
+    "sha": "c5e4ea7768bf22489a05d200e131785bda0d9dda",
+    "size": 376458
+  },
+  {
+    "name": "backup",
+    "path": "tutorial-images/backup.webp",
+    "sha": "148579097b5e35a79774d6d3344ccea1553b5c91",
+    "size": 360616
+  },
+  {
+    "name": "captura_analisar",
+    "path": "tutorial-images/captura_analisar.webp",
+    "sha": "bd5526937fb9578cfe61ac29540e9e9e37e5ff06",
+    "size": 381348
+  },
+  {
+    "name": "captura_fotos",
+    "path": "tutorial-images/captura_fotos.webp",
+    "sha": "12087b00343a7dc87584c021132ffdd9ad84dfc2",
+    "size": 403448
+  },
+  {
+    "name": "captura_resultado",
+    "path": "tutorial-images/captura_resultado.webp",
+    "sha": "6f483a7062e9e233e0cdefafb745c4d22dd3f776",
+    "size": 376594
+  },
+  {
+    "name": "catalogo",
+    "path": "tutorial-images/catalogo.webp",
+    "sha": "76e5c5aae8894fdd6636d143a4f92f7386a8c016",
+    "size": 430998
+  },
+  {
+    "name": "comece",
+    "path": "tutorial-images/comece.webp",
+    "sha": "63e1ca00751de83b599d585e567678daed157afa",
+    "size": 245654
+  },
+  {
+    "name": "conferencia",
+    "path": "tutorial-images/conferencia.webp",
+    "sha": "96783bf3b7c2d675212d037346f118f7751428ed",
+    "size": 501784
+  },
+  {
+    "name": "cores_gerais",
+    "path": "tutorial-images/cores_gerais.webp",
+    "sha": "9716ecd71305aa67727bd9f68426945c58e3fe90",
+    "size": 282522
+  },
+  {
+    "name": "foto_editar",
+    "path": "tutorial-images/foto_editar.webp",
+    "sha": "be3d4bdb67f544a3be54b38d8e15753c9b5eeab2",
+    "size": 274966
+  },
+  {
+    "name": "foto_principal",
+    "path": "tutorial-images/foto_principal.webp",
+    "sha": "f8909300d93bc3316864ddb75c3b6d4b48468309",
+    "size": 382968
+  },
+  {
+    "name": "grupo_detalhe",
+    "path": "tutorial-images/grupo_detalhe.webp",
+    "sha": "0c935b536e6309f3cb58751adbbecc944c8efb94",
+    "size": 310886
+  },
+  {
+    "name": "historico",
+    "path": "tutorial-images/historico.webp",
+    "sha": "b1a1cff6015382cb59929817bcda4cd2839d2f89",
+    "size": 262396
+  },
+  {
+    "name": "mapa_foco",
+    "path": "tutorial-images/mapa_foco.webp",
+    "sha": "6dc57c4c739d9403c2cf3744cce118e14af213c9",
+    "size": 264346
+  },
+  {
+    "name": "mapa_gondola",
+    "path": "tutorial-images/mapa_gondola.webp",
+    "sha": "04d18bc77fb93fec3f249ddd7e98cb9c425e4563",
+    "size": 378414
+  },
+  {
+    "name": "mapa_lados",
+    "path": "tutorial-images/mapa_lados.webp",
+    "sha": "10b773cf4c05ca02c2904c3b2482c1f39b3b6ad7",
+    "size": 396126
+  },
+  {
+    "name": "mapa_prateleiras",
+    "path": "tutorial-images/mapa_prateleiras.webp",
+    "sha": "f1bbfc1d59984d4d5a6b99830f3bf8a183b41750",
+    "size": 237486
+  },
+  {
+    "name": "mapa_produto",
+    "path": "tutorial-images/mapa_produto.webp",
+    "sha": "f4454d95b53a9d2eb3502c8332b0d7149da01d5d",
+    "size": 252310
+  },
+  {
+    "name": "mapa_recolher",
+    "path": "tutorial-images/mapa_recolher.webp",
+    "sha": "bc9c7406dbf9eab442871363f44923db05d0c752",
+    "size": 283056
+  },
+  {
+    "name": "mapa_reserva",
+    "path": "tutorial-images/mapa_reserva.webp",
+    "sha": "1db7c5d6d8f1bb3610e20ea355d60e421ad8734a",
+    "size": 368204
+  },
+  {
+    "name": "perfil_etapas",
+    "path": "tutorial-images/perfil_etapas.webp",
+    "sha": "0ce56b60940542c56ee0c69a3f8352ad7c1b9cb1",
+    "size": 302900
+  },
+  {
+    "name": "perfil_produtos",
+    "path": "tutorial-images/perfil_produtos.webp",
+    "sha": "84769658a0a5d856f33ef30ad271fe9f79a39298",
+    "size": 365026
+  },
+  {
+    "name": "perfis_gerenciar",
+    "path": "tutorial-images/perfis_gerenciar.webp",
+    "sha": "64c03c217e496ec562bdd79120433677bf4ab358",
+    "size": 298170
+  },
+  {
+    "name": "receber_acesso",
+    "path": "tutorial-images/receber_acesso.webp",
+    "sha": "f4d8dacf3448d6e3363dbf5337e889629f367845",
+    "size": 381550
+  },
+  {
+    "name": "receber_codigo",
+    "path": "tutorial-images/receber_codigo.webp",
+    "sha": "129a5f56c4f86bf387a9008b015597cde0b682ec",
+    "size": 339466
+  },
+  {
+    "name": "receber_identidade",
+    "path": "tutorial-images/receber_identidade.webp",
+    "sha": "ad0d254dee6c5a178e0c7ec9b8a9aede53d2370d",
+    "size": 380144
+  },
+  {
+    "name": "receber_lote",
+    "path": "tutorial-images/receber_lote.webp",
+    "sha": "cecf59dd8125d2bec8fcf4367356c1d13d4c298a",
+    "size": 292244
+  },
+  {
+    "name": "receber_quantidade",
+    "path": "tutorial-images/receber_quantidade.webp",
+    "sha": "ee049dd550c2fdfe937207dcf07297c751deee4b",
+    "size": 306102
+  },
+  {
+    "name": "receber_salvar",
+    "path": "tutorial-images/receber_salvar.webp",
+    "sha": "efdba4ed10e384fa57b7b9695bebf86e60e826bd",
+    "size": 310044
+  },
+  {
+    "name": "transferencia",
+    "path": "tutorial-images/transferencia.webp",
+    "sha": "ce8de09345adc86b0e3da5edc9868cb1aa9b1f44",
+    "size": 268636
+  },
+  {
+    "name": "validades_abas",
+    "path": "tutorial-images/validades_abas.webp",
+    "sha": "f4237eeacf1b8037ec7c405d8560ce04c224cf91",
+    "size": 294494
+  },
+  {
+    "name": "validades_filtros",
+    "path": "tutorial-images/validades_filtros.webp",
+    "sha": "b3166ca56bfc09c33054110509d8d3cddc3ef07c",
+    "size": 341042
+  },
+  {
+    "name": "validades_lotes",
+    "path": "tutorial-images/validades_lotes.webp",
+    "sha": "2ef226c99291f93c71c7f2df2e46ef72467adab8",
+    "size": 351630
+  }
+]
