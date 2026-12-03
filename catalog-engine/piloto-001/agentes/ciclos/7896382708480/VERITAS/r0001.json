@@ -1,0 +1,80 @@
+{
+  "gtin": "7896382708480",
+  "round": 1,
+  "observed_at": "2026-12-03T20:32:22Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+      "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0001.json",
+      "sha": "e2a3823ad4db94c35e7d166d3fea6eac6bb30844"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Eli Lilly",
+      "fact": "Catálogo brasileiro de outubro de 2026 lista Verzenios.",
+      "observed_at": "2026-12-03T20:32:22Z"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda/7896382708442/pdf#page=4",
+      "publisher_group": "Eli Lilly",
+      "fact": "Bula hospedada por Sara: conservação ambiente 15–30 °C, validade e lote na embalagem.",
+      "observed_at": "2026-12-03T20:32:22Z"
+    },
+    {
+      "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+      "publisher_group": "Elixdata",
+      "fact": "Consulta secundária ao registro lista apresentações 1126001990018, 1126001990050 e 1126001990069.",
+      "observed_at": "2026-12-03T20:32:22Z"
+    },
+    {
+      "url": "https://www.sampharma.com.br/verzenios-150mg-caixa-com-30-comprimidos-revestidos-57",
+      "publisher_group": "Sampharma",
+      "fact": "EAN 7896382708480, 150 mg, 30 comprimidos; anúncio comercial, estoque não verificado.",
+      "observed_at": "2026-12-03T20:32:22Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": true,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título e classificação; não afirmar estoque ao vivo.",
+    "VISUS": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+  },
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "execution_mode": "github-actions-reducer",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261203T203222Z-veritas.json",
+    "sha": "a5b529921ac8e118d543389eb9b9843302e096c9"
+  }
+}
