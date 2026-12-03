@@ -1,0 +1,81 @@
+{
+  "gtin": "7896382708510",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T14:25:45-03:00",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Verzenios 200 mg 60 comprimidos revestidos",
+  "aliases": [
+    "Verzenios 200mg 60 comprimidos",
+    "Abemaciclibe Verzenios 200 mg 60 comprimidos"
+  ],
+  "manufacturer": "ELI LILLY DO BRASIL LTDA",
+  "registration": "1126001990085",
+  "market": "BR",
+  "market_status": "listed_stock_not_live_verified",
+  "classification": {
+    "perishable": false,
+    "expiry_policy": "required",
+    "storage": "15–30 °C, embalagem original",
+    "shelf_life_months": 36,
+    "after_opening_days": null,
+    "interpretation": "Classificação operacional proposta: não refrigerado; validade por lote obrigatória. Não inferir validade de lote."
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Snapshot 9b226f9038c1c6a14f40c2777661bb910ec05e9f: 7896382708510, registro 1126001990085, Verzenios 200 mg, 60 comprimidos revestidos; comercialização declarada 2025."
+    },
+    {
+      "url": "https://pill-dev-site-pro-bula-pro.s3.us-east-2.amazonaws.com/7896382708497.pdf#page=13",
+      "publisher_group": "Eli Lilly (bula espelhada)",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Bula profissional, apresentação e armazenamento: 200 mg em 30 ou 60 comprimidos, 15–30 °C, embalagem original, validade nominal 36 meses."
+    },
+    {
+      "url": "https://eualiria.com.br/product/verzenios-abemaciclibe-200mg-c-60cp/",
+      "publisher_group": "Alíria",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "EAN, registro, fabricante e apresentação coincidem; oferta listada, estoque não verificado."
+    },
+    {
+      "url": "https://consultaremedios.com.br/verzenios/p",
+      "publisher_group": "Consulta Remédios",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Catálogo associa EAN, registro e apresentação; não é confirmação de estoque."
+    },
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Eli Lilly",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Catálogo brasileiro de outubro de 2026 inclui Verzenios."
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/educacaoepesquisa/webinar/medicamentos/arquivos/MONITORAMENTODOMERCADODEMEDICAMENTOS.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "EAN e registro da apresentação constam no material de monitoramento."
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": null,
+  "last_audit": null,
+  "strategy": "Retomar ticket sem relatório; cruzar CMED local, bula e catálogo comercial independente por EAN, sem repetir alegação de estoque como fato.",
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "blockers": [
+    "current_stock_not_live_verified",
+    "image_and_independent_audit_pending"
+  ],
+  "reason": "Identidade e apresentação corroboradas; classificação operacional sujeita a auditoria. Estoque atual não verificado.",
+  "next_action": "VERITAS auditar título, classificação e mercado após VISUS; manter produto aberto."
+}
