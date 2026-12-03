@@ -1,0 +1,9 @@
+{
+  "source": "cmed-piloto-001",
+  "adapter": "generic",
+  "data_license": "Dados abertos oficiais CMED/Anvisa; condições específicas de reutilização pendentes de revisão",
+  "license_url": "https://dados.anvisa.gov.br/dados/",
+  "attribution": "CMED/Anvisa, TA_PRECO_MEDICAMENTO.csv; cópia versionada Diorgerb/medicamento-aberto, blob 90e39f132f3414fc19f6dc024080d05c60e797b2",
+  "reuse_verified": false,
+  "test_data": false
+}
