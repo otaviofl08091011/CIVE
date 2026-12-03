@@ -1,0 +1,53 @@
+name: CIVE closed-loop staging
+on:
+  push:
+    branches: [catalogo-piloto-001]
+    paths:
+      - 'catalog-engine/piloto-001/agentes/decisoes/**'
+      - 'catalog-engine/piloto-001/agentes/state-machine*.mjs'
+      - 'catalog-engine/piloto-001/agentes/closed-loop-runtime*.mjs'
+      - 'catalog-engine/piloto-001/agentes/apply-batches.mjs'
+      - '.github/workflows/cive-closed-loop.yml'
+permissions:
+  contents: write
+concurrency:
+  group: cive-catalogo-piloto-001-reducer
+  cancel-in-progress: false
+jobs:
+  closed-loop:
+    if: github.repository == 'otaviofl08091011/CIVE' && github.ref == 'refs/heads/catalogo-piloto-001' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout staging branch
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: catalogo-piloto-001
+          fetch-depth: 1
+      - name: Test and apply pending decisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          root=catalog-engine/piloto-001/agentes
+          for attempt in 1 2 3; do
+            git fetch origin catalogo-piloto-001
+            git reset --hard origin/catalogo-piloto-001
+            git clean -fd -- "$root/execucoes" "$root/ciclos"
+            node "$root/state-machine.test.mjs"
+            node "$root/closed-loop-runtime.test.mjs"
+            node "$root/apply-batches.mjs"
+            git add -- "$root/fila-v2.json"
+            for dir in execucoes ciclos; do
+              if [ -d "$root/$dir" ]; then git add -- "$root/$dir"; fi
+            done
+            if git diff --cached --quiet; then
+              echo 'No pending changes.'
+              exit 0
+            fi
+            git commit -m 'chore(catalog): apply audited staging transitions'
+            if git push origin HEAD:refs/heads/catalogo-piloto-001; then exit 0; fi
+          done
+          echo 'Concurrent changes; no forced push. Next batch retries safely.'
+          exit 1
