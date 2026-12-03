@@ -1,0 +1,61 @@
+{
+  "gtin": "7896382708480",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T17:24:18-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front": null,
+    "complete": null,
+    "isolated": null,
+    "background": null,
+    "legibility": null,
+    "watermark_absent": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-150-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708480",
+      "publisher_group": "Sara",
+      "fact": "Página identifica EAN, registro 1126001990050, 150 mg e 30 comprimidos; imagem mencionada no texto, sem URL direta verificável.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    },
+    {
+      "url": "https://www.novamedicamentos.com.br/verzenios-150-mg-c-30-150mg-cx-30-comp-rev",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Referência EAN e apresentação 150 mg com 30 comprimidos; imagem não inspecionada.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+      "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+    }
+  },
+  "strategy": "Consultar páginas brasileiras por GTIN e apresentação, distinguir texto de imagem e evitar embalagem estrangeira.",
+  "blockers": [
+    "direct_image_url_unverified",
+    "actual_visual_inspection_missing",
+    "original_dimensions_unverified",
+    "reuse_permission_missing"
+  ],
+  "reason": "Identidade textual corroborada; conteúdo visual, URL direta, dimensões e licença não demonstrados. Nenhum gate fotográfico aprovado.",
+  "next_action": "Consultar acervo oficial brasileiro da Lilly e solicitar referência de embalagem por registro/EAN e licença explícita; verificar imagem original sem copiar bytes."
+}
