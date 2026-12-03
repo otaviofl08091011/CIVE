@@ -1,5 +1,5 @@
 {
-  "version": "0.4.0-closed-loop",
+  "version": "0.4.1-executable-closed-loop",
   "scope": "staging only",
   "source": "catalog-engine/piloto-001/cmed-candidatos.csv",
   "titles": "catalog-engine/piloto-001/revisao-titulos-v1.csv",
@@ -37,7 +37,7 @@
   ],
   "queue": "catalog-engine/piloto-001/agentes/fila-v2.json",
   "legacy_reports": "catalog-engine/piloto-001/agentes/{role}/{gtin}.json",
-  "coordinator": "VERITAS is sole writer of fila-v2.json; NOMEN and VISUS write immutable ticket reports only",
+  "coordinator": "VERITAS proposes immutable audit batches; GitHub Actions is sole writer of fila-v2.json and executable VERITAS audit records. NOMEN and VISUS write immutable ticket reports only.",
   "states": [
     "novo",
     "em_analise",
@@ -54,13 +54,13 @@
   "rules": [
     "Rejeição ou inconclusão gera ticket de correção para o agente responsável, nunca conclusão.",
     "Cada ticket é processado uma vez; relatório imutável com GTIN, role, ticket, evidências, motivo e referências anteriores. Não sobrescrever relatórios.",
-    "VERITAS lê relatórios exatos dos tickets atuais, grava auditoria imutável com hashes Git dos relatórios e em seguida atualiza fila via SHA atual; em conflito reler e recalcular, nunca sobrescrever cegamente.",
+    "VERITAS lê relatórios dos tickets atuais e propõe decisões em lotes imutáveis. GitHub Actions verifica hashes, executa a máquina de estados e grava auditoria, recibo e fila. Nenhum agente edita fila diretamente.",
     "NOMEN/VISUS consultam a fila a cada rodada, priorizando tickets de correção elegíveis; não pulam GTIN por existir relatório legado.",
     "Em caso de ausência de evidência, reabrir a tarefa com nova estratégia, evitar repetir fontes já rejeitadas. Após 3 tentativas sem progresso, manter aberto com rechecagem em 24h; após 6, rechecagem em 7 dias. Nova evidência pode antecipar retorno. Sem limite terminal de tentativas.",
     "VERITAS pode absolver uma divergência com evidência independente, mas não dispensar identidade exata, qualidade, licença, ou rastreabilidade.",
     "Título confirmado não equivale a produto resolvido. Mercado descontinuado é sinalizado e estoque residual avaliado, não inventar disponibilidade.",
     "Só resolvido se título, imagem, auditoria, direitos de reutilização, identidade, qualidade e classificação de validade/perecibilidade estiverem documentados e confirmados; auditoria deve apontar hashes das versões atuais.",
-    "Se nova evidência invalidar um produto resolvido, VERITAS reabre o ticket afetado; não manter aprovação obsoleta.",
+    "Nova evidência contra produto resolvido deve ser registrada e sinalizada para reabertura validada; nesta versão o executor bloqueia alteração de itens terminais.",
     "No máximo 3 tickets por agente por rodada; preencher capacidade com novos GTINs sem deixar correções elegíveis indefinidamente esperando. A fila contém tarefas abertas e resolvidas; não remover pendências.",
     "Somente staging; sem merge/deploy, sem serviços pagos, sem alterar produção."
   ],
@@ -102,5 +102,80 @@
       "no_unresolved_blockers"
     ]
   },
-  "fairness": "VERITAS admits up to 3 new products per round when capacity allows, prioritizes ready audits and revisits due tasks. Workers alternate eligible corrections/new with at least one correction when available; order by due and GTIN; no more than 3 total."
+  "fairness": "VERITAS proposes up to 3 eligible audits per round and requests admission. Executor admits up to 3 new GTINs per batch while the active due window is below 12.",
+  "executor": {
+    "workflow": ".github/workflows/cive-closed-loop.yml",
+    "runtime": "catalog-engine/piloto-001/agentes/closed-loop-runtime.mjs",
+    "runner": "catalog-engine/piloto-001/agentes/apply-batches.mjs",
+    "tests": [
+      "catalog-engine/piloto-001/agentes/state-machine.test.mjs",
+      "catalog-engine/piloto-001/agentes/closed-loop-runtime.test.mjs"
+    ],
+    "batch_path": "catalog-engine/piloto-001/agentes/decisoes/batch-{unique-utc-id}.json",
+    "receipt_path": "catalog-engine/piloto-001/agentes/execucoes/{same-batch-filename}",
+    "batch_schema": {
+      "version": "0.4.1",
+      "created_at": "ISO date/time",
+      "request_admission": true,
+      "audits": "0–3 distinct GTIN proposals"
+    },
+    "proposal_schema": {
+      "gtin": "13 digits from source",
+      "round": "current audit_round + 1",
+      "observed_at": "ISO date/time",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "exact current report",
+          "sha": "40 hex Git blob SHA"
+        },
+        "VISUS": {
+          "path": "exact current report",
+          "sha": "40 hex Git blob SHA"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "verified source URL",
+          "publisher_group": "real organization",
+          "fact": "verified fact",
+          "observed_at": "ISO date/time"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm|absolve|reject|unresolved",
+        "VISUS": "confirm|absolve|reject|unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": "boolean",
+          "identity_confirmed": "boolean",
+          "presentation_confirmed": "boolean",
+          "normalized_title": "boolean"
+        },
+        "VISUS": {
+          "identity_confirmed": "boolean",
+          "actual_visual_inspection": "boolean",
+          "all_visual_checks_pass": "boolean",
+          "dimensions_verified": "boolean",
+          "rights_verified": "boolean"
+        }
+      },
+      "absolutionEvidence": "role -> array of new independent dated evidence, required when absolve",
+      "classification_confirmed": "boolean",
+      "market_status_documented": "boolean; distinguish stock not live verified",
+      "audit_confirmed": "boolean",
+      "blockers": [
+        {
+          "owner": "NOMEN|VISUS",
+          "reason": "concrete unresolved issue"
+        }
+      ],
+      "actions": {
+        "NOMEN": "concrete next action",
+        "VISUS": "concrete next action"
+      }
+    },
+    "report_validation": "Each evidence entry requires URL, publisher_group, fact/excerpt and observed_at/date. VISUS rights requires permission string plus source_url; image URL and dimensions.width/height >=500. Public availability does not establish reuse rights. Legacy reports may be returned for structured documentation.",
+    "execution_receipt": "Decision applied only when receipt exists with matching batch SHA and applied entry. Report rejection reasons; never silently edit queue."
+  }
 }
