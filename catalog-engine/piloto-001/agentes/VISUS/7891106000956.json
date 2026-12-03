@@ -1,0 +1,38 @@
+{
+  "gtin": "7891106000956",
+  "role": "VISUS",
+  "observed_at": "2026-12-03",
+  "status": "identity_discrepancy",
+  "evidence": [
+    {
+      "url": "https://www.santaluciadrogarias.com.br/baycuten-n-crme-derma-40g/p",
+      "source_kind": "public_product_image",
+      "excerpt": "Prévia visual mostra caixa inteira frontal e isolada em fundo branco, sem mãos; rótulo indica acetato de dexametasona 0,40 mg/g, contra 0,443 mg/g no título. Código no URL não comprova sozinho identidade. Necessária arbitragem."
+    }
+  ],
+  "image_reference": "https://santaluciadrogaria.vtexassets.com/arquivos/ids/155545/7891106000956.png?v=637637929069830000",
+  "visual_checks": {
+    "front": true,
+    "intact_apparent": true,
+    "isolated": true,
+    "complete": true,
+    "background": "white",
+    "no_people": true,
+    "no_watermark_apparent": true,
+    "identity": "uncertain"
+  },
+  "reason": "Prévia visual mostra caixa inteira frontal e isolada em fundo branco, sem mãos; rótulo indica acetato de dexametasona 0,40 mg/g, contra 0,443 mg/g no título. Código no URL não comprova sozinho identidade. Necessária arbitragem.",
+  "rights": {
+    "status": "not_verified"
+  },
+  "dimensions": null,
+  "sha256": null,
+  "peer_report_revision": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe",
+  "blockers": [
+    "rights",
+    "original_resolution",
+    "exact_identity"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
