@@ -1,0 +1,36 @@
+name: CIVE independent workers validation
+on:
+  push:
+    branches: [catalogo-piloto-001]
+    paths:
+      - 'catalog-engine/executores/**'
+      - '.github/workflows/cive-independent-workers-check.yml'
+permissions:
+  contents: read
+jobs:
+  tests:
+    if: github.repository == 'otaviofl08091011/CIVE' && github.ref == 'refs/heads/catalogo-piloto-001' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Worker tests and fixed snapshot integrity
+        working-directory: catalog-engine/executores
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/cive-venv
+          /tmp/cive-venv/bin/pip install -r requirements.txt
+          /tmp/cive-venv/bin/python -m compileall -q worker.py providers.py
+          /tmp/cive-venv/bin/python -m unittest -v test_workers
+      - name: Validate container configuration (no deployment)
+        working-directory: catalog-engine/executores
+        run: |
+          mkdir -p secrets
+          printf 'synthetic-ci-only' > secrets/github_token
+          SEARXNG_SECRET=synthetic-ci-only CIVE_WRITE=0 docker compose config --quiet
+          rm -f secrets/github_token
+      - name: Verify existing state machine and campaign
+        run: |
+          node catalog-engine/piloto-001/agentes/state-machine.test.mjs
+          node catalog-engine/piloto-001/agentes/closed-loop-runtime.test.mjs
+          node catalog-engine/piloto-001/agentes/campaign-1000.test.mjs
