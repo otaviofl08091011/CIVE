@@ -1,0 +1,41 @@
+{
+  "gtin": "7891106000956",
+  "role": "VERITAS",
+  "observed_at": "2026-12-03",
+  "status": "review_required",
+  "reason": "A bula do fabricante informa 0,443 mg de acetato de dexametasona por g equivalentes a 0,040 g de dexametasona por 100 g (0,40 mg/g). Isso explica a relação numérica, mas não confirma a foto: o rótulo visível atribui 0,40 mg/g ao acetato. Não modificar o título nem aprovar a fotografia até confirmação da versão da embalagem. Descontinuação definitiva comunicada em 18/04/2026, estoque residual possível.",
+  "decision": "partial_absolution",
+  "decisions": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "peer_report_revision": {
+    "NOMEN": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe",
+    "VISUS": "fe18303aa17f5a99ffe04c954dac3efc396c1c58"
+  },
+  "evidence": [
+    {
+      "url": "https://www.bulario.bayer.com.br/cuidados-com-a-saude/baycuten",
+      "publisher_group": "Bayer",
+      "excerpt": "Equivalência acetato/base; fonte indexada, abertura direta falhou."
+    },
+    {
+      "url": "https://www.panvel.com/panvel/baycuten-n-creme-clotrimazol-10mg-g-acetato-de-dexametasona-0443mg-g-40g/p-160741",
+      "publisher_group": "Panvel",
+      "excerpt": "EAN exato e concentração 0,443 mg/g."
+    },
+    {
+      "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+      "publisher_group": "Bayer",
+      "excerpt": "Descontinuação; estoque residual possível."
+    }
+  ],
+  "blockers": [
+    "exact_image_identity",
+    "image_rights",
+    "original_resolution",
+    "market_and_perishability_review"
+  ],
+  "approved": false,
+  "execution_mode": "manual_inline_test"
+}
