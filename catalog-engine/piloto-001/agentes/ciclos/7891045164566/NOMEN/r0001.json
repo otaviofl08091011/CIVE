@@ -1,0 +1,72 @@
+{
+  "gtin": "7891045164566",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T15:24:08-03:00",
+  "status": "candidate_confirmed",
+  "proposed_title": "Medicamento Cibinqo 200 mg 30 comprimidos revestidos",
+  "aliases": [
+    "Cibinqo 200mg 30 comprimidos revestidos"
+  ],
+  "registration": "1211004910031",
+  "manufacturer": "PFIZER BRASIL LTDA",
+  "active_ingredient": "abrocitinibe",
+  "market": "BR",
+  "market_status": "listed_recently_stock_unverified",
+  "expiry_policy": "required",
+  "shelf_life_months": 36,
+  "after_opening_days": 45,
+  "perishable": "ambient_temperature_expiry_control",
+  "classification": {
+    "storage_celsius": [
+      15,
+      30
+    ],
+    "refrigeration_required": false,
+    "protect_light_moisture": null,
+    "classification_provisional": true
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "date": "2026-12-03",
+      "gtin": "7891045164566",
+      "registration": "1211004910031",
+      "fact": "Snapshot local cmed-candidatos.csv: 7891045164566, registro 1211004910031, Cibinqo 200 mg, 30 comprimidos revestidos; comercialização declarada em 2025."
+    },
+    {
+      "url": "https://bula.com.br/preco/cibinqo-200mg-30-comprimidos-revestidos-7891045164566",
+      "publisher_group": "Bula.com.br",
+      "date": "2026-12-03",
+      "gtin": "7891045164566",
+      "registration": "1211004910031",
+      "fact": "Página comercial associa EAN exato à apresentação; histórico de ofertas novembro de 2026, não confirma estoque atual."
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf",
+      "publisher_group": "Pfizer",
+      "date": "2026-12-03",
+      "gtin": "7891045164566",
+      "registration": "1211004910031",
+      "fact": "Bula de maio de 2026, páginas 2 e 21: apresentações de 30 comprimidos revestidos; 15–30 °C, 36 meses, 45 dias após abertura do frasco."
+    }
+  ],
+  "previous_report": null,
+  "strategy": "Cruzar snapshot CMED, bula profissional e EAN comercial; distinguir validade nominal de prazo após abertura.",
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "blockers": [
+    "current_stock_unverified",
+    "independent_classification_review"
+  ],
+  "reason": "Identidade e apresentação corroboradas; disponibilidade atual e auditoria independente permanecem abertas.",
+  "next_action": "VERITAS revisar evidências e classificação; VISUS buscar imagem exata e direitos.",
+  "approved": false
+}
