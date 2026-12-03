@@ -1,0 +1,38 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {applyDecision,admit,validateBatch,root,roundTicket} from './closed-loop-runtime.mjs';
+const readFile=p=>fs.readFileSync(p);
+function gitBlob(buf){return createHash('sha1').update(Buffer.from('blob '+buf.length+'\0')).update(buf).digest('hex')}
+function load(p){const b=readFile(p);return {body:JSON.parse(b.toString('utf8').replace(/^\uFEFF/,'')),sha:gitBlob(b)}}
+function writeNew(p,body){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writeFileSync(p,JSON.stringify(body,null,2)+'\n',{flag:'wx'})}
+const queuePath=root+'/fila-v2.json',batchDir=root+'/decisoes',receiptDir=root+'/execucoes';
+if(!fs.existsSync(batchDir))fs.mkdirSync(batchDir,{recursive:true});
+const pending=fs.readdirSync(batchDir).filter(n=>/^batch-[A-Za-z0-9-]{8,100}\.json$/.test(n)&&!fs.existsSync(receiptDir+'/'+n)).sort().slice(0,20);
+if(!pending.length){console.log('No pending decision batches');process.exit(0)}
+const source=readFile('catalog-engine/piloto-001/cmed-candidatos.csv').toString('utf8').replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).slice(1).map(l=>{const m=l.match(/^"\d{13}","(\d{13})",/);if(!m)throw Error('Invalid source CSV row');return m[1]});
+let q=load(queuePath).body;
+for(const name of pending){
+ const now=new Date().toISOString(), batchRef=load(batchDir+'/'+name),batch=batchRef.body;
+ const result={version:'0.4.1',batch:name,batch_sha:batchRef.sha,executed_at:now,applied:[],rejected:[],admitted:[]};
+ try{validateBatch(batch)}catch(e){result.rejected.push({reason:String(e.message)});writeNew(receiptDir+'/'+name,result);continue}
+ for(const p of batch.audits){
+  const auditPath=root+'/ciclos/'+p.gtin+'/VERITAS/'+roundTicket(p.round)+'.json';
+  try{
+   // Build the immutable audit before transition; calculate exact Git blob SHA from bytes.
+   const auditBody={...p,role:'VERITAS',ticket:roundTicket(p.round),execution_mode:'github-actions-reducer',batch_ref:{path:batchDir+'/'+name,sha:batchRef.sha}};
+   const bytes=Buffer.from(JSON.stringify(auditBody,null,2)+'\n');
+   const ref={path:auditPath,sha:gitBlob(bytes)};
+   if(fs.existsSync(auditPath))throw Error('audit path already exists; never overwrite');
+   const next=applyDecision(q.items[p.gtin],{...p,ref},load,now);
+   writeNew(auditPath,auditBody);
+   q.items[p.gtin]=next;
+   result.applied.push({gtin:p.gtin,state:next.state,approved:next.approved,audit:ref,tickets:Object.fromEntries(Object.entries(next.tasks).map(([r,t])=>[r,t.ticket]))});
+  }catch(e){result.rejected.push({gtin:p.gtin,reason:String(e.message)})}
+ }
+ if(batch.request_admission===true){const a=admit(q,source,now);q=a.queue;result.admitted=a.admitted}
+ q.updated_at=now;
+ fs.writeFileSync(queuePath,JSON.stringify(q,null,2)+'\n');
+ writeNew(receiptDir+'/'+name,result);
+ console.log(JSON.stringify(result));
+}
