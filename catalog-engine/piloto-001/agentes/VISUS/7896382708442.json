@@ -1,0 +1,35 @@
+{
+  "gtin": "7896382708442",
+  "role": "VISUS",
+  "observed_at": "2026-12-03",
+  "status": "rejected_candidate",
+  "evidence": [
+    {
+      "url": "https://www.audifarmadroguerias.com/verzenio-50-tabletas-recubiertas",
+      "source_kind": "public_product_image",
+      "excerpt": "Prévia mostra marca Verzenio sem S e embalagem em espanhol, embora dose e quantidade coincidam; mercado e identidade não confirmados. Buscar alternativa brasileira."
+    }
+  ],
+  "image_reference": "https://www.audifarmadroguerias.com/media/catalog/product/cache/603e3b9767b50683aad4e11f58325dee/v/e/verzenio_50.jpg",
+  "visual_checks": {
+    "front": true,
+    "complete": true,
+    "isolated": true,
+    "background": "white",
+    "identity": false
+  },
+  "reason": "Prévia mostra marca Verzenio sem S e embalagem em espanhol, embora dose e quantidade coincidam; mercado e identidade não confirmados. Buscar alternativa brasileira.",
+  "rights": {
+    "status": "not_verified"
+  },
+  "dimensions": null,
+  "sha256": null,
+  "peer_report_revision": "224ec232cf64ce760ff746eb4da7903088364ee8",
+  "blockers": [
+    "rights",
+    "original_resolution",
+    "exact_identity"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
