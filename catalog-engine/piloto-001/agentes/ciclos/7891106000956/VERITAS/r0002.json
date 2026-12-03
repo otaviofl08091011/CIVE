@@ -1,0 +1,79 @@
+{
+  "gtin": "7891106000956",
+  "round": 2,
+  "observed_at": "2026-12-03",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+      "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
+      "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://farmacia.aspp.com.br/baycuten-n-creme-dermatologico-40g/375-01",
+      "publisher_group": "ASPP",
+      "fact": "EAN exato e creme 40 g",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+      "publisher_group": "Bayer",
+      "fact": "Descontinuação definitiva anunciada em 18/04/2026; não implica ausência de estoque residual.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.contemfarma.com.br/baycuten-n-creme-clotrimazoldexametasona-com-40g-bayer/p",
+      "publisher_group": "Contém Farma",
+      "fact": "Mesmo EAN com descrição de 0,4 mg/g, divergência que não prova equivalência da fotografia.",
+      "observed_at": "2026-12-03"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "unresolved",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": false,
+      "identity_confirmed": false,
+      "presentation_confirmed": false,
+      "normalized_title": false
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": false,
+  "market_status_documented": false,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+    },
+    {
+      "owner": "NOMEN",
+      "reason": "Relatório legado sem gates estruturados e evidências datadas por fonte; classificação/mercado exigem confirmação documentada."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada.",
+    "VISUS": "Pesquisar embalagem brasileira histórica de 40 g com concentração/versão identificável, inspeção visual, resolução e autorização de uso; não repetir fotografia divergente."
+  },
+  "reason": "Auditoria real para integrar execução do redutor; nenhum produto aprovado.",
+  "role": "VERITAS",
+  "ticket": "r0002",
+  "execution_mode": "github-actions-reducer",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261203-integracao-001.json",
+    "sha": "9a58388053f455726279de1070a5430dd04f1e8a"
+  }
+}

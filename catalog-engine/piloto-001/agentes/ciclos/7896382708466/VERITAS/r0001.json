@@ -1,0 +1,75 @@
+{
+  "gtin": "7896382708466",
+  "round": 1,
+  "observed_at": "2026-12-03",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+      "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+      "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.drogasil.com.br/verzenios-100-mg-c-30-cp-907638.html",
+      "publisher_group": "RD Saúde",
+      "fact": "EAN 7896382708466, Verzenios 100 mg, 30 comprimidos revestidos; página comercial, não estoque ao vivo.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://speciality.agillemed.com.br/medicamentos-especiais/medicamentos/antineoplasicos-tratamento-do-cancer-imunomoduladores/verzenios-100mg-cx-30-comp-rev",
+      "publisher_group": "Agille",
+      "fact": "Código de barras exato e embalagem de 30 comprimidos.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://consultaremedios.com.br/verzenios/bula",
+      "publisher_group": "Eli Lilly (bula transcrita por Consulta Remédios)",
+      "fact": "Conservar a 15–30 °C em embalagem original; número do lote e validade na embalagem. Classificação operacional: não refrigerado, validade obrigatória.",
+      "observed_at": "2026-12-03"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": true,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título e classificação confirmados; estoque atual não afirmado.",
+    "VISUS": "Buscar embalagem brasileira 100 mg com 30 comprimidos em fontes novas, incluindo Drogasil/Agille ou acervo oficial, verificar visualmente foto integral e obter autorização de reutilização."
+  },
+  "reason": "Auditoria real para integrar execução do redutor; nenhum produto aprovado.",
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "execution_mode": "github-actions-reducer",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261203-integracao-001.json",
+    "sha": "9a58388053f455726279de1070a5430dd04f1e8a"
+  }
+}

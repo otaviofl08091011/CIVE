@@ -1,0 +1,49 @@
+{
+  "version": "0.4.1",
+  "batch": "batch-20261203-integracao-001.json",
+  "batch_sha": "9a58388053f455726279de1070a5430dd04f1e8a",
+  "executed_at": "2026-12-03T20:17:24.284Z",
+  "applied": [
+    {
+      "gtin": "7891106000956",
+      "state": "correcao_ambos",
+      "approved": false,
+      "audit": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
+        "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+      },
+      "tickets": {
+        "NOMEN": "r0001",
+        "VISUS": "r0002"
+      }
+    },
+    {
+      "gtin": "7896016808197",
+      "state": "correcao_ambos",
+      "approved": false,
+      "audit": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+        "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+      },
+      "tickets": {
+        "NOMEN": "r0001",
+        "VISUS": "r0002"
+      }
+    },
+    {
+      "gtin": "7896382708466",
+      "state": "correcao_visus",
+      "approved": false,
+      "audit": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0001.json",
+        "sha": "7b3b2d59a0c88e0de0d85ccbf37722bd598d3243"
+      },
+      "tickets": {
+        "NOMEN": "r0001",
+        "VISUS": "r0002"
+      }
+    }
+  ],
+  "rejected": [],
+  "admitted": []
+}
