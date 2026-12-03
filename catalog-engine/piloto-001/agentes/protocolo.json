@@ -1,9 +1,9 @@
 {
-  "version": "0.3.0-pilot",
+  "version": "0.4.0-closed-loop",
   "scope": "staging only",
   "source": "catalog-engine/piloto-001/cmed-candidatos.csv",
   "titles": "catalog-engine/piloto-001/revisao-titulos-v1.csv",
-  "reports": "catalog-engine/piloto-001/agentes/{role}/{gtin}.json",
+  "reports": "catalog-engine/piloto-001/agentes/ciclos/{gtin}/{role}/{ticket}.json",
   "roles": [
     "NOMEN",
     "VISUS",
@@ -27,6 +27,80 @@
     "rights",
     "peer_report_revision",
     "decisions",
-    "blockers"
-  ]
+    "blockers",
+    "ticket",
+    "attempt",
+    "previous_report",
+    "strategy",
+    "next_action",
+    "quality_gate"
+  ],
+  "queue": "catalog-engine/piloto-001/agentes/fila-v2.json",
+  "legacy_reports": "catalog-engine/piloto-001/agentes/{role}/{gtin}.json",
+  "coordinator": "VERITAS is sole writer of fila-v2.json; NOMEN and VISUS write immutable ticket reports only",
+  "states": [
+    "novo",
+    "em_analise",
+    "em_auditoria",
+    "correcao_nomen",
+    "correcao_visus",
+    "correcao_ambos",
+    "aguardando_evidencia",
+    "resolvido"
+  ],
+  "terminal": [
+    "resolvido"
+  ],
+  "rules": [
+    "Rejeição ou inconclusão gera ticket de correção para o agente responsável, nunca conclusão.",
+    "Cada ticket é processado uma vez; relatório imutável com GTIN, role, ticket, evidências, motivo e referências anteriores. Não sobrescrever relatórios.",
+    "VERITAS lê relatórios exatos dos tickets atuais, grava auditoria imutável com hashes Git dos relatórios e em seguida atualiza fila via SHA atual; em conflito reler e recalcular, nunca sobrescrever cegamente.",
+    "NOMEN/VISUS consultam a fila a cada rodada, priorizando tickets de correção elegíveis; não pulam GTIN por existir relatório legado.",
+    "Em caso de ausência de evidência, reabrir a tarefa com nova estratégia, evitar repetir fontes já rejeitadas. Após 3 tentativas sem progresso, manter aberto com rechecagem em 24h; após 6, rechecagem em 7 dias. Nova evidência pode antecipar retorno. Sem limite terminal de tentativas.",
+    "VERITAS pode absolver uma divergência com evidência independente, mas não dispensar identidade exata, qualidade, licença, ou rastreabilidade.",
+    "Título confirmado não equivale a produto resolvido. Mercado descontinuado é sinalizado e estoque residual avaliado, não inventar disponibilidade.",
+    "Só resolvido se título, imagem, auditoria, direitos de reutilização, identidade, qualidade e classificação de validade/perecibilidade estiverem documentados e confirmados; auditoria deve apontar hashes das versões atuais.",
+    "Se nova evidência invalidar um produto resolvido, VERITAS reabre o ticket afetado; não manter aprovação obsoleta.",
+    "No máximo 3 tickets por agente por rodada; preencher capacidade com novos GTINs sem deixar correções elegíveis indefinidamente esperando. A fila contém tarefas abertas e resolvidas; não remover pendências.",
+    "Somente staging; sem merge/deploy, sem serviços pagos, sem alterar produção."
+  ],
+  "queue_schema": {
+    "version": "0.4.0",
+    "next_csv_index": "zero-based index excluding header; increment only when GTIN admitted",
+    "items": "map GTIN -> state, audit_round, due, tasks.NOMEN/VISUS (ticket,status,attempt,previous), last_audit, blockers",
+    "ticket_status": [
+      "pending",
+      "confirmed"
+    ],
+    "ticket_format": "r0001 etc per role; increment on return; never reuse",
+    "audit_path": "catalog-engine/piloto-001/agentes/ciclos/{gtin}/VERITAS/{audit_round}.json"
+  },
+  "quality_gate": {
+    "title": [
+      "brand_confirmed",
+      "identity_confirmed",
+      "presentation_confirmed",
+      "normalized_title",
+      "evidence"
+    ],
+    "image": [
+      "identity_confirmed",
+      "actual_visual_inspection",
+      "all_visual_checks_pass",
+      "dimensions_verified",
+      "rights_verified",
+      "image_reference",
+      "evidence"
+    ],
+    "audit": [
+      "independent_evidence",
+      "current_peer_sha",
+      "title_confirmed",
+      "image_confirmed",
+      "classification_confirmed",
+      "market_status_documented",
+      "no_unresolved_blockers"
+    ]
+  },
+  "fairness": "VERITAS admits up to 3 new products per round when capacity allows, prioritizes ready audits and revisits due tasks. Workers alternate eligible corrections/new with at least one correction when available; order by due and GTIN; no more than 3 total."
 }
