@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {applyDecision,admit,validateBatch,root,roundTicket} from './closed-loop-runtime.mjs';
+import {enrollAll,queueText,dispatch} from './campaign-1000.mjs';
 const readFile=p=>fs.readFileSync(p);
 function gitBlob(buf){return createHash('sha1').update(Buffer.from('blob '+buf.length+'\0')).update(buf).digest('hex')}
 function load(p){const b=readFile(p);return {body:JSON.parse(b.toString('utf8').replace(/^\uFEFF/,'')),sha:gitBlob(b)}}
@@ -9,9 +10,16 @@ function writeNew(p,body){fs.mkdirSync(path.dirname(p),{recursive:true});fs.writ
 const queuePath=root+'/fila-v2.json',batchDir=root+'/decisoes',receiptDir=root+'/execucoes';
 if(!fs.existsSync(batchDir))fs.mkdirSync(batchDir,{recursive:true});
 const pending=fs.readdirSync(batchDir).filter(n=>/^batch-[A-Za-z0-9-]{8,100}\.json$/.test(n)&&!fs.existsSync(receiptDir+'/'+n)).sort().slice(0,20);
-if(!pending.length){console.log('No pending decision batches');process.exit(0)}
+const campaignPath=root+'/campanha-1000.json';
+const campaign=fs.existsSync(campaignPath)?load(campaignPath).body:null;
+if(!pending.length&&!campaign){console.log('No pending decision batches');process.exit(0)}
 const source=readFile('catalog-engine/piloto-001/cmed-candidatos.csv').toString('utf8').replace(/^\uFEFF/,'').trimEnd().split(/\r?\n/).slice(1).map(l=>{const m=l.match(/^"\d{13}","(\d{13})",/);if(!m)throw Error('Invalid source CSV row');return m[1]});
 let q=load(queuePath).body;
+if(campaign){
+ const x=enrollAll(q,source,gitBlob(readFile('catalog-engine/piloto-001/cmed-candidatos.csv')),campaign,new Date().toISOString());
+ q=x.queue;
+ if(x.admitted.length){q.updated_at=new Date().toISOString();console.log(JSON.stringify({campaign:campaign.id,newly_enrolled:x.admitted.length,total:Object.keys(q.items).length}));}
+}
 for(const name of pending){
  const now=new Date().toISOString(), batchRef=load(batchDir+'/'+name),batch=batchRef.body;
  const result={version:'0.4.1',batch:name,batch_sha:batchRef.sha,executed_at:now,applied:[],rejected:[],admitted:[]};
@@ -30,9 +38,19 @@ for(const name of pending){
    result.applied.push({gtin:p.gtin,state:next.state,approved:next.approved,audit:ref,tickets:Object.fromEntries(Object.entries(next.tasks).map(([r,t])=>[r,t.ticket]))});
   }catch(e){result.rejected.push({gtin:p.gtin,reason:String(e.message)})}
  }
- if(batch.request_admission===true){const a=admit(q,source,now);q=a.queue;result.admitted=a.admitted}
+ if(batch.request_admission===true&&!campaign){const a=admit(q,source,now);q=a.queue;result.admitted=a.admitted}
  q.updated_at=now;
- fs.writeFileSync(queuePath,JSON.stringify(q,null,2)+'\n');
+ if(!campaign)fs.writeFileSync(queuePath,JSON.stringify(q,null,2)+'\n');
  writeNew(receiptDir+'/'+name,result);
  console.log(JSON.stringify(result));
+}
+
+if(campaign){
+ const now=new Date().toISOString();
+ const snapshot=dispatch(q,source,now,p=>{try{return load(p)}catch(e){if(e.code==='ENOENT')return null;throw e}});
+ const progress={campaign:campaign.id,generated_at:now,source_sha:campaign.source_sha,measurement:'Unique GTINs with recorded agent reports; all_three means all 3 have recorded a pass, not necessarily approved. resolved requires all gates.',...snapshot.stats};
+ fs.writeFileSync(queuePath,queueText(q));
+ fs.writeFileSync(root+'/progresso-1000.json',JSON.stringify(progress,null,2)+'\n');
+ fs.writeFileSync(root+'/despacho-1000.json',JSON.stringify({campaign:campaign.id,generated_at:now,worklist:snapshot.worklist},null,2)+'\n');
+ console.log(JSON.stringify(progress));
 }
