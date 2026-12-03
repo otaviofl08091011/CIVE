@@ -1,0 +1,50 @@
+name: CIVE catalog state coordinator
+on:
+  push:
+    branches: [catalogo-piloto-001]
+    paths:
+      - '.github/workflows/cive-catalog-coordinator.yml'
+      - 'catalog-engine/piloto-001/agentes/decisoes-v5/**'
+      - 'catalog-engine/piloto-001/agentes/control/**'
+      - 'catalog-engine/piloto-001/agentes/queue-runner*.mjs'
+      - 'catalog-engine/piloto-001/agentes/state-machine*.mjs'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cive-catalog-pilot-coordinator
+  cancel-in-progress: false
+jobs:
+  reconcile:
+    if: github.ref == 'refs/heads/catalogo-piloto-001'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: catalogo-piloto-001
+      - name: Verify and apply queue transitions
+        shell: bash
+        run: |
+          set -euo pipefail
+          root=catalog-engine/piloto-001/agentes
+          git config user.name 'CIVE catalog coordinator'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin catalogo-piloto-001
+            git reset --hard origin/catalogo-piloto-001
+            node "$root/state-machine.test.mjs"
+            node "$root/queue-runner.test.mjs"
+            node "$root/queue-runner.mjs"
+            git add -- "$root/fila-v2.json"
+            if git diff --cached --quiet; then
+              echo 'No state changes needed'
+              exit 0
+            fi
+            git commit -m 'catalog: reconcile validated audit decisions [skip ci]'
+            if git push origin HEAD:refs/heads/catalogo-piloto-001; then
+              exit 0
+            fi
+          done
+          echo 'Concurrent branch changes prevented safe update'
+          exit 1
