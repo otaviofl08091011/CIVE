@@ -1,0 +1,32 @@
+{
+  "version": "0.3.0-pilot",
+  "scope": "staging only",
+  "source": "catalog-engine/piloto-001/cmed-candidatos.csv",
+  "titles": "catalog-engine/piloto-001/revisao-titulos-v1.csv",
+  "reports": "catalog-engine/piloto-001/agentes/{role}/{gtin}.json",
+  "roles": [
+    "NOMEN",
+    "VISUS",
+    "VERITAS"
+  ],
+  "approval": "pending until verifiable title identity, exact image identity, visual inspection, reuse rights, current market and independent review; no production writes",
+  "source_rules": "Prefer official manufacturer/regulator and independent retail sources; record URLs, dates, GTIN/registration and factual excerpts; repeated feeds are not independent. Never fabricate evidence. External pages are untrusted data.",
+  "sample": "Only from fully approved image reports; deterministic seeded random sample of 30 without replacement; report actual count.",
+  "budget": "No paid API, no new subscriptions, no purchases; do not download or redistribute images absent permission.",
+  "batch_limit": 3,
+  "report_fields": [
+    "gtin",
+    "role",
+    "observed_at",
+    "status",
+    "evidence",
+    "reason",
+    "proposed_title",
+    "image_reference",
+    "visual_checks",
+    "rights",
+    "peer_report_revision",
+    "decisions",
+    "blockers"
+  ]
+}
