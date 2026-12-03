@@ -1,0 +1,64 @@
+{
+  "gtin": "7896382708442",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T17:24:18-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front": null,
+    "complete": null,
+    "isolated": null,
+    "background": null,
+    "legibility": null,
+    "watermark_absent": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708442",
+      "publisher_group": "Sara",
+      "fact": "EAN, registro 1126001990018 e apresentação brasileira 50 mg 30 comprimidos; imagem mencionada, não inspecionada.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda/7896382708442/pdf#page=1",
+      "publisher_group": "Eli Lilly (bula hospedada Sara)",
+      "fact": "Bula brasileira identifica marca VERZENIOS e fabricante Eli Lilly do Brasil; não comprova fotografia.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/VISUS/7896382708442.json",
+    "sha": "bd12dab2b676e5b6cf6068b3befcca2cf5d041e2"
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
+      "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
+    }
+  },
+  "strategy": "Consultar páginas brasileiras por GTIN e apresentação, distinguir texto de imagem e evitar embalagem estrangeira.",
+  "blockers": [
+    "direct_image_url_unverified",
+    "actual_visual_inspection_missing",
+    "original_dimensions_unverified",
+    "reuse_permission_missing"
+  ],
+  "reason": "Identidade textual corroborada; conteúdo visual, URL direta, dimensões e licença não demonstrados. Nenhum gate fotográfico aprovado.",
+  "next_action": "Consultar acervo oficial brasileiro da Lilly e solicitar referência de embalagem por registro/EAN e licença explícita; verificar imagem original sem copiar bytes."
+}
