@@ -1,0 +1,81 @@
+{
+  "gtin": "7891045164542",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T14:25:45-03:00",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
+  "aliases": [
+    "Cibinqo 50mg 30 comprimidos",
+    "Abrocitinibe Cibinqo 50 mg 30 comprimidos"
+  ],
+  "manufacturer": "PFIZER BRASIL LTDA",
+  "registration": "1211004910013",
+  "market": "BR",
+  "market_status": "listed_stock_not_live_verified",
+  "classification": {
+    "perishable": false,
+    "expiry_policy": "required",
+    "storage": "15–30 °C, embalagem original",
+    "shelf_life_months": 36,
+    "after_opening_days": 45,
+    "interpretation": "Classificação operacional proposta: não refrigerado; validade por lote obrigatória. Controlar abertura e usar o menor prazo entre vencimento do lote e 45 dias após abertura."
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Snapshot 9b226f9038c1c6a14f40c2777661bb910ec05e9f: 7891045164542, registro 1211004910013, Cibinqo 50 mg, 30 comprimidos revestidos; comercialização declarada 2025."
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf",
+      "publisher_group": "Pfizer",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Bula aprovada em 03/06/2026, seção 7: conservação 15–30 °C, 36 meses desde fabricação, 45 dias após abertura, embalagem original; registro base 1.2110.0491."
+    },
+    {
+      "url": "https://www.pharmed.com.br/produto/cibinqo-50mg-30-comprimidos-revestidos/",
+      "publisher_group": "Pharmed",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Página comercial identifica 50 mg, 30 comprimidos, Pfizer e código de 13 dígitos; campo registro incorretamente rotulado, não usado como registro."
+    },
+    {
+      "url": "https://www.sara.com.br/produto/cibinqo-50-mg-comprimido-revestido-com-30-pfizer-7891045164542",
+      "publisher_group": "Sara",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Catálogo associa EAN, registro e apresentação; não é confirmação de estoque."
+    },
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+      "publisher_group": "SEFAZ SP",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Portaria SRE 69/2025 item 243 associa EAN à apresentação 50 mg frasco 30 comprimidos revestidos."
+    },
+    {
+      "url": "https://bula.com.br/preco/cibinqo-50mg-30-comprimidos-revestidos-7891045164542",
+      "publisher_group": "Bula.com.br (agregador)",
+      "observed_at": "2026-12-03T14:25:45-03:00",
+      "fact": "Histórico comercial até 11/11/2026; feeds não contados como fontes independentes adicionais."
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": null,
+  "last_audit": null,
+  "strategy": "Retomar ticket sem relatório; cruzar CMED local, bula e catálogo comercial independente por EAN, sem repetir alegação de estoque como fato.",
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "blockers": [
+    "current_stock_not_live_verified",
+    "image_and_independent_audit_pending"
+  ],
+  "reason": "Identidade e apresentação corroboradas; classificação operacional sujeita a auditoria. Estoque atual não verificado.",
+  "next_action": "VERITAS auditar título, classificação e mercado após VISUS; manter produto aberto."
+}
