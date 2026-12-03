@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "id": "CIVE-PILOTO-001-1000",
+  "target": 1000,
+  "source": "catalog-engine/piloto-001/cmed-candidatos.csv",
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "mode": "first-pass-plus-mandatory-corrections",
+  "scope": "staging",
+  "batch_per_agent": 3,
+  "selection": "two first-pass slots and one correction when both types exist; fill unused slots with remaining work",
+  "completion": "all 1000 have documented pass from each role; resolved only with all existing gates; unresolved remain queued",
+  "no_paid_services": true
+}
