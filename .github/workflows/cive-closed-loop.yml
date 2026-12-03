@@ -4,6 +4,9 @@ on:
     branches: [catalogo-piloto-001]
     paths:
       - 'catalog-engine/piloto-001/agentes/decisoes/**'
+      - 'catalog-engine/piloto-001/agentes/ciclos/**'
+      - 'catalog-engine/piloto-001/agentes/campaign-1000*.mjs'
+      - 'catalog-engine/piloto-001/agentes/campanha-1000.json'
       - 'catalog-engine/piloto-001/agentes/state-machine*.mjs'
       - 'catalog-engine/piloto-001/agentes/closed-loop-runtime*.mjs'
       - 'catalog-engine/piloto-001/agentes/apply-batches.mjs'
@@ -37,8 +40,12 @@ jobs:
             git clean -fd -- "$root/execucoes" "$root/ciclos"
             node "$root/state-machine.test.mjs"
             node "$root/closed-loop-runtime.test.mjs"
+            node "$root/campaign-1000.test.mjs"
             node "$root/apply-batches.mjs"
             git add -- "$root/fila-v2.json"
+            for file in progresso-1000.json despacho-1000.json; do
+              if [ -f "$root/$file" ]; then git add -- "$root/$file"; fi
+            done
             for dir in execucoes ciclos; do
               if [ -d "$root/$dir" ]; then git add -- "$root/$dir"; fi
             done
