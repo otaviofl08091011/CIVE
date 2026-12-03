@@ -1,0 +1,213 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-03",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7891106000956",
+      "round": 2,
+      "observed_at": "2026-12-03",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+          "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
+          "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://farmacia.aspp.com.br/baycuten-n-creme-dermatologico-40g/375-01",
+          "publisher_group": "ASPP",
+          "fact": "EAN exato e creme 40 g",
+          "observed_at": "2026-12-03"
+        },
+        {
+          "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+          "publisher_group": "Bayer",
+          "fact": "Descontinuação definitiva anunciada em 18/04/2026; não implica ausência de estoque residual.",
+          "observed_at": "2026-12-03"
+        },
+        {
+          "url": "https://www.contemfarma.com.br/baycuten-n-creme-clotrimazoldexametasona-com-40g-bayer/p",
+          "publisher_group": "Contém Farma",
+          "fact": "Mesmo EAN com descrição de 0,4 mg/g, divergência que não prova equivalência da fotografia.",
+          "observed_at": "2026-12-03"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "unresolved",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": false,
+          "identity_confirmed": false,
+          "presentation_confirmed": false,
+          "normalized_title": false
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": false,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+        },
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório legado sem gates estruturados e evidências datadas por fonte; classificação/mercado exigem confirmação documentada."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada.",
+        "VISUS": "Pesquisar embalagem brasileira histórica de 40 g com concentração/versão identificável, inspeção visual, resolução e autorização de uso; não repetir fotografia divergente."
+      },
+      "reason": "Auditoria real para integrar execução do redutor; nenhum produto aprovado."
+    },
+    {
+      "gtin": "7896016808197",
+      "round": 2,
+      "observed_at": "2026-12-03",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+          "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
+          "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://agillecorp.com.br/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+          "publisher_group": "Agille",
+          "fact": "EAN exato, solução SC 125 mg, quatro seringas e acessórios.",
+          "observed_at": "2026-12-03"
+        },
+        {
+          "url": "https://www.bms.com/assets/bms/brazil/documents/ORENCIA_IV_SC_Bula_Profissional_de_Saude.pdf#page=47",
+          "publisher_group": "BMS",
+          "fact": "Trecho indexado da bula profissional confirma 125 mg em 1 mL e quatro seringas preenchidas com dispositivo e extensores; documento integral ainda não revisado nesta auditoria.",
+          "observed_at": "2026-12-03"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "unresolved",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": false,
+          "identity_confirmed": false,
+          "presentation_confirmed": false,
+          "normalized_title": false
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": false,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+        },
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório legado sem gates estruturados e evidências datadas por fonte; classificação/mercado exigem confirmação documentada."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV.",
+        "VISUS": "Localizar imagem brasileira exata de quatro seringas e acessórios; verificar embalagem, resolução original e licença; rejeitar imagem estrangeira."
+      },
+      "reason": "Auditoria real para integrar execução do redutor; nenhum produto aprovado."
+    },
+    {
+      "gtin": "7896382708466",
+      "round": 1,
+      "observed_at": "2026-12-03",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+          "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+          "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogasil.com.br/verzenios-100-mg-c-30-cp-907638.html",
+          "publisher_group": "RD Saúde",
+          "fact": "EAN 7896382708466, Verzenios 100 mg, 30 comprimidos revestidos; página comercial, não estoque ao vivo.",
+          "observed_at": "2026-12-03"
+        },
+        {
+          "url": "https://speciality.agillemed.com.br/medicamentos-especiais/medicamentos/antineoplasicos-tratamento-do-cancer-imunomoduladores/verzenios-100mg-cx-30-comp-rev",
+          "publisher_group": "Agille",
+          "fact": "Código de barras exato e embalagem de 30 comprimidos.",
+          "observed_at": "2026-12-03"
+        },
+        {
+          "url": "https://consultaremedios.com.br/verzenios/bula",
+          "publisher_group": "Eli Lilly (bula transcrita por Consulta Remédios)",
+          "fact": "Conservar a 15–30 °C em embalagem original; número do lote e validade na embalagem. Classificação operacional: não refrigerado, validade obrigatória.",
+          "observed_at": "2026-12-03"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e classificação confirmados; estoque atual não afirmado.",
+        "VISUS": "Buscar embalagem brasileira 100 mg com 30 comprimidos em fontes novas, incluindo Drogasil/Agille ou acervo oficial, verificar visualmente foto integral e obter autorização de reutilização."
+      },
+      "reason": "Auditoria real para integrar execução do redutor; nenhum produto aprovado."
+    }
+  ]
+}
