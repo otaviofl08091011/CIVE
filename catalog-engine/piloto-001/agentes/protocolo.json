@@ -102,7 +102,7 @@
       "no_unresolved_blockers"
     ]
   },
-  "fairness": "VERITAS proposes up to 3 eligible audits per round and requests admission. Executor admits up to 3 new GTINs per batch while the active due window is below 12.",
+  "fairness": "Full 1000-product campaign replaces incremental admission; dispatch reserves first-pass and retry slots, with up to 3 per role per round. Cooldowns and all existing approval gates remain.",
   "executor": {
     "workflow": ".github/workflows/cive-closed-loop.yml",
     "runtime": "catalog-engine/piloto-001/agentes/closed-loop-runtime.mjs",
@@ -177,5 +177,16 @@
     },
     "report_validation": "Each evidence entry requires URL, publisher_group, fact/excerpt and observed_at/date. VISUS rights requires permission string plus source_url; image URL and dimensions.width/height >=500. Public availability does not establish reuse rights. Legacy reports may be returned for structured documentation.",
     "execution_receipt": "Decision applied only when receipt exists with matching batch SHA and applied entry. Report rejection reasons; never silently edit queue."
+  },
+  "campaign": {
+    "id": "CIVE-PILOTO-001-1000",
+    "config": "catalog-engine/piloto-001/agentes/campanha-1000.json",
+    "dispatch": "catalog-engine/piloto-001/agentes/despacho-1000.json",
+    "progress": "catalog-engine/piloto-001/agentes/progresso-1000.json",
+    "target": 1000,
+    "admission": "all distinct pinned source GTINs, preserve existing item state and history",
+    "selection": "Use executor dispatch for each role. When first passes and retries coexist, two first passes and one retry per three slots; fill spare slots. Never bypass evidence gates.",
+    "metrics": "NOMEN/VISUS/VERITAS counts unique GTINs with recorded reports; all_three distinct GTINs with a report by all 3; resolved counts only items meeting all approval gates. Queue admission not investigation.",
+    "refresh": "GitHub Actions refreshes dispatch on agent report and decision pushes. VERITAS submits heartbeat if dispatch empty while unresolved items remain due. Do not overwrite queue or dispatch."
   }
 }
