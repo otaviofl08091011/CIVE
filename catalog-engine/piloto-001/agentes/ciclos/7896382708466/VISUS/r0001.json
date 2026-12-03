@@ -1,0 +1,69 @@
+{
+  "gtin": "7896382708466",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T13:24:17-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "proposed_title": "Medicamento Verzenios 100 mg 30 comprimidos revestidos",
+  "image_reference": null,
+  "evidence": [
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-100-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708466",
+      "publisher_group": "Sara",
+      "fact": "EAN, registro e apresentação coincidem; página indica imagem sem URL direta recuperada.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-100-mg-30-cp-abemaciclibe-eli-lilly/",
+      "publisher_group": "OncoExpress",
+      "fact": "SKU exato e apresentação; sem foto recuperada.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/wp-content/uploads/2022/10/Verzenios.pdf#page=2",
+      "publisher_group": "Eli Lilly (bula espelhada)",
+      "fact": "Apresentação 100 mg com 30 comprimidos confirmada.",
+      "observed_at": "2026-12-03"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+    "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+  },
+  "last_audit": null,
+  "strategy": "Pesquisar EAN e apresentação, fontes regulatórias/fabricante e varejo; buscar alternativas visuais sem repetir candidato rejeitado.",
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "visual_checks": {
+    "candidate_inspected": false,
+    "front": null,
+    "intact": null,
+    "isolated": null,
+    "complete": null,
+    "legible": null,
+    "background": null,
+    "no_people": null,
+    "no_watermark": null
+  },
+  "rights": {
+    "status": "not_verified",
+    "permission": null
+  },
+  "dimensions": null,
+  "blockers": [
+    "exact_image_identity",
+    "new_candidate_visual_inspection",
+    "original_resolution",
+    "image_rights"
+  ],
+  "reason": "Busca visual geral e específica OncoExpress não retornou foto inspecionável da apresentação. Página Sara é nova pista, não prova visual.",
+  "next_action": "Localizar foto brasileira em acervo Lilly ou catálogo autorizado, conferir 100 mg e 30 unidades, obter licença."
+}
