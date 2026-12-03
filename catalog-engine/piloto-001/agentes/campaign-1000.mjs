@@ -1,0 +1,70 @@
+// Campaign orchestration; no semantic/image approval is inferred from queue admission.
+const root='catalog-engine/piloto-001/agentes';
+const roles=['NOMEN','VISUS','VERITAS'];
+const valid=g=>/^\d{13}$/.test(g)&&[...g].reduce((s,n,i)=>s+Number(n)*(i%2?3:1),0)%10===0;
+const clone=x=>JSON.parse(JSON.stringify(x));
+const ticket=n=>'r'+String(n).padStart(4,'0');
+export function enrollAll(queue,source,sourceSha,cfg,now){
+ if(cfg.version!=='1.0'||cfg.target!==1000||cfg.source_sha!==sourceSha||source.length!==cfg.target||new Set(source).size!==source.length||!source.every(valid))throw Error('campaign source mismatch');
+ const allowed=new Set(source),q=clone(queue);
+ if(Object.keys(q.items).some(g=>!allowed.has(g)))throw Error('queue contains product outside campaign');
+ const admitted=[];
+ for(const g of source)if(!Object.hasOwn(q.items,g)){
+  q.items[g]={state:'novo',audit_round:0,due:now,tasks:{NOMEN:{ticket:'r0001',status:'pending',attempt:1,previous:null},VISUS:{ticket:'r0001',status:'pending',attempt:1,previous:null}},last_audit:null,blockers:[],approved:false};
+  admitted.push(g);
+ }
+ q.next_csv_index=source.length;
+ q.campaign={id:cfg.id,target:cfg.target,source_sha:sourceSha};
+ return {queue:q,admitted};
+}
+export function choose(candidates,max=3){
+ const sorted=[...candidates].sort((a,b)=>a.due.localeCompare(b.due)||a.source_line-b.source_line);
+ const fresh=sorted.filter(x=>!x.retry),retry=sorted.filter(x=>x.retry),out=[];
+ if(fresh.length&&retry.length){out.push(...fresh.splice(0,Math.max(1,max-1)),retry.shift());}
+ else out.push(...fresh.splice(0,max),...retry.splice(0,max));
+ for(const x of [...fresh,...retry])if(out.length<max)out.push(x);
+ return out.slice(0,max);
+}
+export function queueText(q){
+ const {items,...metadata}=q;
+ return '{\n'+Object.entries(metadata).map(([k,v])=>JSON.stringify(k)+':'+JSON.stringify(v)+',').join('\n')+'\n"items":{\n'+Object.entries(items).map(([g,v])=>JSON.stringify(g)+':'+JSON.stringify(v)).join(',\n')+'\n}\n}\n';
+}
+// read(path) yields {body,sha} or null for non-existent file; failures other than missing must propagate.
+export function dispatch(queue,source,now,read){
+ const index=new Map(source.map((g,i)=>[g,i+2]));
+ const stats={target:source.length,enrolled:0,NOMEN:0,VISUS:0,VERITAS:0,all_three:0,resolved:0,states:{},ready:{NOMEN:0,VISUS:0,VERITAS:0}};
+ const candidates={NOMEN:[],VISUS:[],VERITAS:[]};
+ const cache=new Map();
+ function get(p,g,role,t){
+  if(!p)return null;
+  if(!cache.has(p))cache.set(p,read(p));
+  const x=cache.get(p);
+  return x&&x.body.gtin===g&&x.body.role===role&&(!t||t==='legacy'||x.body.ticket===t)?{path:p,sha:x.sha}:null;
+ }
+ for(const [g,item] of Object.entries(queue.items)){
+  if(!index.has(g))throw Error('unexpected GTIN in queue');
+  stats.enrolled++;stats.states[item.state]=(stats.states[item.state]||0)+1;
+  if(item.approved===true&&item.state==='resolvido')stats.resolved++;
+  const due=typeof item.due==='string'&&Number.isFinite(Date.parse(item.due))&&Date.parse(item.due)<=Date.parse(now)&&item.state!=='resolvido';
+  const refs={},seen={};
+  for(const role of ['NOMEN','VISUS']){
+   const t=item.tasks[role],p=t.status==='confirmed'?t.previous?.path:root+'/ciclos/'+g+'/'+role+'/'+t.ticket+'.json';
+   const current=get(p,g,role,t.ticket);
+   refs[role]=current&&(!t.previous?.sha||t.status!=='confirmed'||t.previous.sha===current.sha)?current:null;
+   const prior=get(t.previous?.path,g,role)||get(root+'/'+role+'/'+g+'.json',g,role);
+   seen[role]=!!(current||prior);
+   if(seen[role])stats[role]++;
+   // Existing malformed report is not silently overwritten; audit/admin must investigate.
+   if(due&&t.status==='pending'&&!current&&!cache.get(p)){
+    candidates[role].push({gtin:g,source_line:index.get(g),due:item.due,retry:seen[role]||t.attempt>1,ticket:t.ticket,attempt:t.attempt,report_path:p,task:t,peer_task:item.tasks[role==='NOMEN'?'VISUS':'NOMEN'],last_audit:item.last_audit});
+   }
+  }
+  const audit=get(item.last_audit?.path,g,'VERITAS');
+  seen.VERITAS=!!(audit&&audit.sha===item.last_audit.sha);
+  if(seen.VERITAS)stats.VERITAS++;
+  if(seen.NOMEN&&seen.VISUS&&seen.VERITAS)stats.all_three++;
+  if(due&&refs.NOMEN&&refs.VISUS)candidates.VERITAS.push({gtin:g,source_line:index.get(g),due:item.due,retry:seen.VERITAS,round:item.audit_round+1,peer_report_revision:refs,tasks:item.tasks,last_audit:item.last_audit,blockers:item.blockers});
+ }
+ for(const role of roles)stats.ready[role]=candidates[role].length;
+ return {stats,worklist:Object.fromEntries(roles.map(r=>[r,choose(candidates[r])]))};
+}
