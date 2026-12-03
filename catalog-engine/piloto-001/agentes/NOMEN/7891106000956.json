@@ -1,0 +1,35 @@
+{
+  "gtin": "7891106000956",
+  "role": "NOMEN",
+  "observed_at": "2026-12-03",
+  "status": "title_confirmed_market_hold",
+  "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+  "reason": "CMED, fabricante e farmácia concordam quanto à forma creme e quantidade. Fabricante comunica descontinuação definitiva; listagem comercial não comprova estoque atual. Não alterar para pomada.",
+  "evidence": [
+    {
+      "url": "https://www.bulario.bayer.com.br/cuidados-com-a-saude/baycuten",
+      "publisher_group": "Bayer",
+      "source_kind": "manufacturer",
+      "excerpt": "Creme; embalagem 40 g."
+    },
+    {
+      "url": "https://www.natusfarma.com.br/baycuten-n-bayer-creme-40g-/p",
+      "publisher_group": "Natus Farma",
+      "source_kind": "retailer",
+      "excerpt": "EAN e creme 40 g."
+    },
+    {
+      "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+      "publisher_group": "Bayer",
+      "source_kind": "manufacturer",
+      "excerpt": "Descontinuação definitiva do creme."
+    }
+  ],
+  "blockers": [
+    "image_review",
+    "rights",
+    "independent_audit"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
