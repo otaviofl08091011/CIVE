@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {applyDecision,admit,validateBatch,root} from './closed-loop-runtime.mjs';
+const g='7896382708466',now='2026-12-03T20:00:00Z',sha='a'.repeat(40),sha2='b'.repeat(40);
+const ev=[{url:'https://example.org/synthetic',publisher_group:'synthetic',fact:'test only',observed_at:now}];
+const n={brand_confirmed:true,identity_confirmed:true,presentation_confirmed:true,normalized_title:true},v={identity_confirmed:true,actual_visual_inspection:true,all_visual_checks_pass:true,dimensions_verified:true,rights_verified:true};
+const item={state:'novo',due:now,audit_round:0,tasks:{NOMEN:{ticket:'r0001',status:'pending',attempt:1},VISUS:{ticket:'r0001',status:'pending',attempt:1}}};
+const pathN=root+'/ciclos/'+g+'/NOMEN/r0001.json',pathV=root+'/ciclos/'+g+'/VISUS/r0001.json';
+const reportN={sha,body:{gtin:g,role:'NOMEN',ticket:'r0001',proposed_title:'synthetic test',evidence:ev,quality_gate:n}};
+const reportV={sha:sha2,body:{gtin:g,role:'VISUS',ticket:'r0001',image_reference:'https://example.org/synthetic.jpg',dimensions:{width:600,height:600},rights:{permission:'synthetic',source_url:'https://example.org/license'},evidence:ev,quality_gate:v}};
+const p={gtin:g,round:1,ref:{path:'synthetic',sha},peer_report_revision:{NOMEN:{path:pathN,sha},VISUS:{path:pathV,sha:sha2}},independentEvidence:ev,verdicts:{NOMEN:'confirm',VISUS:'confirm'},gates:{NOMEN:n,VISUS:v},classification_confirmed:true,market_status_documented:true,audit_confirmed:true,blockers:[]};
+const read=x=>x===pathN?reportN:reportV;const clone=x=>JSON.parse(JSON.stringify(x));let count=0;
+function t(name,f){f();count++;console.log('PASS '+name)}
+t('all gates resolve',()=>assert.equal(applyDecision(item,p,read,now).state,'resolvido'));
+t('rejection routes VISUS',()=>{const x=clone(p);x.verdicts.VISUS='reject';const o=applyDecision(item,x,read,now);assert.equal(o.state,'correcao_visus');assert.equal(o.tasks.VISUS.ticket,'r0002')});
+t('missing image rights cannot be overridden',()=>{const b=clone(reportV);b.body.rights.permission=null;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,false)});
+t('wrong source hash rejected',()=>{const x=clone(p);x.peer_report_revision.VISUS.sha=sha;assert.throws(()=>applyDecision(item,x,read,now))});
+t('wrong ticket rejected',()=>{const b=clone(reportV);b.body.ticket='r0000';assert.throws(()=>applyDecision(item,p,x=>x===pathN?reportN:b,now))});
+t('unsafe path rejected',()=>{const x=clone(p);x.peer_report_revision.VISUS.path='README.md';assert.throws(()=>applyDecision(item,x,read,now))});
+t('uninspected image requeued',()=>{const b=clone(reportV);b.body.quality_gate.actual_visual_inspection=false;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).state,'correcao_visus')});
+t('small image blocked',()=>{const b=clone(reportV);b.body.dimensions.width=499;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,false)});
+t('missing independent evidence rejected',()=>{const x=clone(p);x.independentEvidence=[];assert.throws(()=>applyDecision(item,x,read,now))});
+t('semantic absolution with evidence',()=>{const b=clone(reportV);b.body.quality_gate.identity_confirmed=false;const x=clone(p);x.verdicts.VISUS='absolve';x.absolutionEvidence={VISUS:ev};assert.equal(applyDecision(item,x,z=>z===pathN?reportN:b,now).approved,true)});
+t('duplicate audits rejected',()=>assert.throws(()=>validateBatch({version:'0.4.1',audits:[p,p]})));
+t('admission retains old tasks and cursor',()=>{const q={items:{[g]:item},next_csv_index:0,limits:{active_window:12}};const a=admit(q,[g,'7896382708480'],now);assert.equal(a.queue.next_csv_index,2);assert.equal(a.admitted.length,1);assert.deepEqual(a.queue.items[g],item)});
+t('admission respects capacity',()=>{const q={items:{[g]:item},next_csv_index:0,limits:{active_window:1}};assert.equal(admit(q,['7896382708480'],now).admitted.length,0)});
+console.log(count+' runtime tests passed; synthetic fixtures only');
