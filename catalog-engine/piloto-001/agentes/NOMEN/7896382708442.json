@@ -1,0 +1,35 @@
+{
+  "gtin": "7896382708442",
+  "role": "NOMEN",
+  "observed_at": "2026-12-03",
+  "status": "title_confirmed",
+  "proposed_title": "Medicamento Verzenios 50 mg 30 Comprimidos Revestidos",
+  "reason": "Concentração, contagem e forma concordam com CMED e dois varejistas; fabricante lista a marca. Identidade de título confirmada, não disponibilidade nem aprovação final.",
+  "evidence": [
+    {
+      "url": "https://www.drogasil.com.br/verzenios-50-mg-c-30-cp-912597.html",
+      "publisher_group": "RD Saúde",
+      "source_kind": "retailer",
+      "excerpt": "EAN, 50 mg e 30 comprimidos revestidos."
+    },
+    {
+      "url": "https://www.pharmed.com.br/produto/verzenios-50mg-caixa-com-30-comprimidos-revestidos/",
+      "publisher_group": "Pharmed",
+      "source_kind": "retailer",
+      "excerpt": "EAN, 50 mg e 30 comprimidos revestidos."
+    },
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Lilly",
+      "source_kind": "manufacturer",
+      "excerpt": "Marca Verzenios listada."
+    }
+  ],
+  "blockers": [
+    "image_review",
+    "rights",
+    "independent_audit"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
