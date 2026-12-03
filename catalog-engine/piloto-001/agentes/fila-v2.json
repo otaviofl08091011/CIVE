@@ -1,6 +1,6 @@
 {
   "version": "0.4.0",
-  "next_csv_index": 9,
+  "next_csv_index": 12,
   "items": {
     "7891106000956": {
       "state": "correcao_visus",
@@ -244,11 +244,77 @@
       "last_audit": null,
       "blockers": [],
       "approved": false
+    },
+    "7891045164559": {
+      "state": "novo",
+      "audit_round": 0,
+      "due": "2026-12-03T12:25:51-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        }
+      },
+      "last_audit": null,
+      "blockers": [],
+      "approved": false
+    },
+    "7891045164566": {
+      "state": "novo",
+      "audit_round": 0,
+      "due": "2026-12-03T12:25:51-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        }
+      },
+      "last_audit": null,
+      "blockers": [],
+      "approved": false
+    },
+    "7894916503754": {
+      "state": "novo",
+      "audit_round": 0,
+      "due": "2026-12-03T12:25:51-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        }
+      },
+      "last_audit": null,
+      "blockers": [],
+      "approved": false
     }
   },
   "limits": {
     "batch": 3,
     "active_window": 12
   },
-  "updated_at": "2026-12-03T11:25:24-03:00"
+  "updated_at": "2026-12-03T12:25:51-03:00"
 }
