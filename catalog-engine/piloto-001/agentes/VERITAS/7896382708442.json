@@ -1,0 +1,36 @@
+{
+  "gtin": "7896382708442",
+  "role": "VERITAS",
+  "observed_at": "2026-12-03",
+  "status": "review_required",
+  "reason": "Panvel e Consulta Remédios confirmam EAN, marca brasileira Verzenios, 50 mg e 30 comprimidos revestidos. Foto colombiana Verzenio não tem confirmação de correspondência brasileira e fica rejeitada. Não comprova disponibilidade atual nem autorização de uso.",
+  "decision": "confirm_title_reject_image",
+  "decisions": {
+    "NOMEN": "confirm",
+    "VISUS": "reject"
+  },
+  "peer_report_revision": {
+    "NOMEN": "224ec232cf64ce760ff746eb4da7903088364ee8",
+    "VISUS": "bd12dab2b676e5b6cf6068b3befcca2cf5d041e2"
+  },
+  "evidence": [
+    {
+      "url": "https://www.panvel.com/panvel/verzenios-abemaciclibe-50mg-30-comprimidos-revestidos/p-113805",
+      "publisher_group": "Panvel",
+      "excerpt": "EAN e apresentação."
+    },
+    {
+      "url": "https://consultaremedios.com.br/verzenios/50mg-caixa-com-30-comprimidos-revestidos/p",
+      "publisher_group": "Consulta Remédios",
+      "excerpt": "EAN e apresentação."
+    }
+  ],
+  "blockers": [
+    "exact_image_identity",
+    "image_rights",
+    "original_resolution",
+    "market_and_perishability_review"
+  ],
+  "approved": false,
+  "execution_mode": "manual_inline_test"
+}
