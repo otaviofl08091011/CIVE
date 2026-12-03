@@ -1,0 +1,122 @@
+{
+  "version": "0.4.0",
+  "next_csv_index": 3,
+  "items": {
+    "7891106000956": {
+      "state": "correcao_visus",
+      "audit_round": 1,
+      "due": "2026-12-03T09:58:00-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "legacy",
+          "status": "confirmed",
+          "attempt": 0,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+            "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+          }
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/VISUS/7891106000956.json",
+            "sha": "fe18303aa17f5a99ffe04c954dac3efc396c1c58"
+          },
+          "reason": "A bula do fabricante informa 0,443 mg de acetato de dexametasona por g equivalentes a 0,040 g de dexametasona por 100 g (0,40 mg/g). Isso explica a relação numérica, mas não confirma a foto: o rótulo visível atribui 0,40 mg/g ao acetato. Não modificar o título nem aprovar a fotografia até confirmação da versão da embalagem. Descontinuação definitiva comunicada em 18/04/2026, estoque residual possível."
+        }
+      },
+      "last_audit": {
+        "path": "catalog-engine/piloto-001/agentes/VERITAS/7891106000956.json",
+        "sha": "e98f1e7e5273056ade0b09a34f67f70f7394a17d"
+      },
+      "blockers": [
+        "exact_image_identity",
+        "image_rights",
+        "original_resolution",
+        "market_and_perishability_review"
+      ],
+      "approved": false
+    },
+    "7896016808197": {
+      "state": "correcao_visus",
+      "audit_round": 1,
+      "due": "2026-12-03T09:58:00-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "legacy",
+          "status": "confirmed",
+          "attempt": 0,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+            "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
+          }
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/VISUS/7896016808197.json",
+            "sha": "eda5ba94a909ec91ce5f9eaf07345dbb56e6fcb6"
+          },
+          "reason": "Fontes novas Mevo e Venancio vinculam EAN a 4 seringas; bula transcrita por Nova Esperança confirma SC, 125 mg em 1 mL, dispositivo e extensores. Algumas páginas de varejo chamam de intravenoso; isso não prevalece sobre apresentação CMED e bula. Não equiparar embalagem espanhola à brasileira. Armazenamento a confirmar para classificação de perecibilidade."
+        }
+      },
+      "last_audit": {
+        "path": "catalog-engine/piloto-001/agentes/VERITAS/7896016808197.json",
+        "sha": "6ad6a5341c49615ce88db4c5348b87d4b834b27c"
+      },
+      "blockers": [
+        "exact_image_identity",
+        "image_rights",
+        "original_resolution",
+        "market_and_perishability_review"
+      ],
+      "approved": false
+    },
+    "7896382708442": {
+      "state": "correcao_visus",
+      "audit_round": 1,
+      "due": "2026-12-03T09:58:00-03:00",
+      "tasks": {
+        "NOMEN": {
+          "ticket": "legacy",
+          "status": "confirmed",
+          "attempt": 0,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
+            "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
+          }
+        },
+        "VISUS": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/VISUS/7896382708442.json",
+            "sha": "bd12dab2b676e5b6cf6068b3befcca2cf5d041e2"
+          },
+          "reason": "Panvel e Consulta Remédios confirmam EAN, marca brasileira Verzenios, 50 mg e 30 comprimidos revestidos. Foto colombiana Verzenio não tem confirmação de correspondência brasileira e fica rejeitada. Não comprova disponibilidade atual nem autorização de uso."
+        }
+      },
+      "last_audit": {
+        "path": "catalog-engine/piloto-001/agentes/VERITAS/7896382708442.json",
+        "sha": "a47d48d62d35bd8c61641e97dd1adbb1b0c404cd"
+      },
+      "blockers": [
+        "exact_image_identity",
+        "image_rights",
+        "original_resolution",
+        "market_and_perishability_review"
+      ],
+      "approved": false
+    }
+  },
+  "limits": {
+    "batch": 3,
+    "active_window": 12
+  },
+  "updated_at": "2026-12-03T09:58:00-03:00"
+}
