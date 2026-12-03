@@ -1,0 +1,74 @@
+{
+  "gtin": "7896382708466",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T12:25:47-03:00",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Verzenios 100 mg 30 comprimidos revestidos",
+  "aliases": [
+    "Verzenios 100mg 30 comprimidos",
+    "Abemaciclibe Verzenios 100 mg 30 comprimidos"
+  ],
+  "manufacturer": "ELI LILLY DO BRASIL LTDA",
+  "registration": "1126001990034",
+  "ggrem": "507619060022102",
+  "market": "BR",
+  "market_status": "listed_recently_stock_not_live_verified",
+  "classification": {
+    "perishable": false,
+    "expiry_policy": "required",
+    "storage": "15–30 °C, embalagem original",
+    "shelf_life_months": 36,
+    "interpretation": "Não refrigerado; validade obrigatória por lote, não inferir data de vencimento."
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "observed_at": "2026-12-03T12:25:47-03:00",
+      "fact": "Snapshot local cmed-candidatos.csv blob 9b226f9038c1c6a14f40c2777661bb910ec05e9f: EAN 7896382708466, registro 1126001990034, GGREM 507619060022102, 100 MG COM REV CT BL AL AL X 30; comercialização declarada 2025."
+    },
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Eli Lilly",
+      "observed_at": "2026-12-03T12:25:47-03:00",
+      "fact": "Catálogo brasileiro de outubro de 2026 lista Verzenios (abemaciclibe)."
+    },
+    {
+      "url": "https://pill-dev-site-pro-bula-pro.s3.us-east-2.amazonaws.com/7896382708497.pdf#page=13",
+      "publisher_group": "Eli Lilly (bula espelhada)",
+      "observed_at": "2026-12-03T12:25:47-03:00",
+      "fact": "Bula profissional informa conservação 15–30 °C na embalagem original e validade nominal de 36 meses."
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-100-mg-30-cp-abemaciclibe-eli-lilly/",
+      "publisher_group": "OncoExpress",
+      "observed_at": "2026-12-03T12:25:47-03:00",
+      "fact": "Página comercial indexada identifica EAN 7896382708466, Verzenios 100 mg e 30 comprimidos; disponibilidade anunciada, não testada em tempo real."
+    },
+    {
+      "url": "https://bula.com.br/preco/verzenios-100mg-30-comprimidos-revestidos-7896382708466",
+      "publisher_group": "Bula.com.br (agregador)",
+      "observed_at": "2026-12-03T12:25:47-03:00",
+      "fact": "EAN e apresentação coincidem; histórico comercial de outubro/novembro de 2026. Feeds de farmácias não contados como fontes independentes adicionais."
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": null,
+  "strategy": "Cruzar snapshot regulatório com catálogo do fabricante, bula e varejista direto independente; separar estoque anunciado de disponibilidade verificada.",
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "blockers": [
+    "current_stock_not_live_verified",
+    "image_and_independent_audit_pending"
+  ],
+  "reason": "Identidade, marca, dose, forma e quantidade corroboradas. Classificação de perecibilidade inferida operacionalmente da conservação ambiente; validade por lote obrigatória. Sem confirmação de estoque atual.",
+  "next_action": "VERITAS auditar título, classificação e mercado com fontes independentes após relatório VISUS."
+}
