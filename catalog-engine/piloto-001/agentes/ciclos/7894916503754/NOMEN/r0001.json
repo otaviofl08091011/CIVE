@@ -1,0 +1,73 @@
+{
+  "gtin": "7894916503754",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T15:24:08-03:00",
+  "status": "candidate_confirmed",
+  "proposed_title": "Medicamento Aglucose 50 mg 30 comprimidos",
+  "aliases": [
+    "Aglucose 50mg 30 comprimidos"
+  ],
+  "registration": "1356900350024",
+  "manufacturer": "EMS SIGMA PHARMA LTDA",
+  "active_ingredient": "acarbose",
+  "market": "BR",
+  "market_status": "listed_recently_stock_unverified",
+  "expiry_policy": "required",
+  "shelf_life_months": 24,
+  "after_opening_days": null,
+  "perishable": "ambient_temperature_expiry_control",
+  "classification": {
+    "storage_celsius": [
+      15,
+      30
+    ],
+    "refrigeration_required": false,
+    "protect_light_moisture": true,
+    "classification_provisional": true
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "date": "2026-12-03",
+      "gtin": "7894916503754",
+      "registration": "1356900350024",
+      "fact": "Snapshot local cmed-candidatos.csv: 7894916503754, registro 1356900350024, Aglucose 50 mg, 30 comprimidos; comercialização declarada em 2025."
+    },
+    {
+      "url": "https://bula.com.br/preco/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "publisher_group": "Bula.com.br",
+      "date": "2026-12-03",
+      "gtin": "7894916503754",
+      "registration": "1356900350024",
+      "fact": "Página comercial associa EAN exato à apresentação; histórico de ofertas 02/12 de 2026, não confirma estoque atual."
+    },
+    {
+      "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Aglucose-Profissional-Consulta-Remedios.pdf#page=4",
+      "publisher_group": "EMS (bula reproduzida por Consulta Remédios)",
+      "date": "2026-12-03",
+      "gtin": "7894916503754",
+      "registration": "1356900350024",
+      "fact": "Bula profissional reproduzida: 15–30 °C, proteção contra luz e umidade, validade de 24 meses."
+    }
+  ],
+  "previous_report": null,
+  "strategy": "Cruzar snapshot CMED, bula profissional e EAN comercial; distinguir validade nominal de prazo após abertura.",
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "blockers": [
+    "current_stock_unverified",
+    "independent_classification_review",
+    "manufacturer_hosted_current_leaflet_unverified"
+  ],
+  "reason": "Identidade e apresentação corroboradas; disponibilidade atual e auditoria independente permanecem abertas.",
+  "next_action": "VERITAS revisar evidências e classificação; VISUS buscar imagem exata e direitos.",
+  "approved": false
+}
