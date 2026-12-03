@@ -1,0 +1,46 @@
+{
+  "gtin": "7896016808197",
+  "role": "VERITAS",
+  "observed_at": "2026-12-03",
+  "status": "review_required",
+  "reason": "Fontes novas Mevo e Venancio vinculam EAN a 4 seringas; bula transcrita por Nova Esperança confirma SC, 125 mg em 1 mL, dispositivo e extensores. Algumas páginas de varejo chamam de intravenoso; isso não prevalece sobre apresentação CMED e bula. Não equiparar embalagem espanhola à brasileira. Armazenamento a confirmar para classificação de perecibilidade.",
+  "decision": "confirm_title_reject_image",
+  "decisions": {
+    "NOMEN": "confirm",
+    "VISUS": "reject"
+  },
+  "peer_report_revision": {
+    "NOMEN": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6",
+    "VISUS": "eda5ba94a909ec91ce5f9eaf07345dbb56e6fcb6"
+  },
+  "evidence": [
+    {
+      "url": "https://www.mevofarma.com.br/orencia-125mg-ml-solucao-injetavel---4-seringas-com-1-ml-136/p",
+      "publisher_group": "Mevo",
+      "excerpt": "EAN e quatro seringas de 1 mL."
+    },
+    {
+      "url": "https://www.drogariavenancio.com.br/orencia-125-mg-ml-solucao-injetavel-4-seringas-preenchidas-vidro-transparente/p",
+      "publisher_group": "Venancio",
+      "excerpt": "EAN e apresentação."
+    },
+    {
+      "url": "https://www.drogarianovaesperanca.com.br/bulas/bula-orencia/",
+      "publisher_group": "Nova Esperança",
+      "excerpt": "Transcrição da bula: SC, 4 seringas, acessórios."
+    },
+    {
+      "url": "https://integralmed.com.br/loja/ortopedia/orencia-sc-125mg-ml-caixa-com-4-seringas-preenchidas-com-solucao-de-uso-intravenoso-dispositivo-ultrasafe-extensores-de-apoio/",
+      "publisher_group": "Integralmed",
+      "excerpt": "URL comercial contém via intravenosa conflitante; não usar como prova."
+    }
+  ],
+  "blockers": [
+    "exact_image_identity",
+    "image_rights",
+    "original_resolution",
+    "market_and_perishability_review"
+  ],
+  "approved": false,
+  "execution_mode": "manual_inline_test"
+}
