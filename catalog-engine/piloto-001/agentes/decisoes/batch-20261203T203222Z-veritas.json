@@ -1,0 +1,230 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-03T20:32:22Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7896382708480",
+      "round": 1,
+      "observed_at": "2026-12-03T20:32:22Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+          "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0001.json",
+          "sha": "e2a3823ad4db94c35e7d166d3fea6eac6bb30844"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+          "publisher_group": "Eli Lilly",
+          "fact": "Catálogo brasileiro de outubro de 2026 lista Verzenios.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://www.sara.com.br/bula-do-paciente-verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda/7896382708442/pdf#page=4",
+          "publisher_group": "Eli Lilly",
+          "fact": "Bula hospedada por Sara: conservação ambiente 15–30 °C, validade e lote na embalagem.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+          "publisher_group": "Elixdata",
+          "fact": "Consulta secundária ao registro lista apresentações 1126001990018, 1126001990050 e 1126001990069.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://www.sampharma.com.br/verzenios-150mg-caixa-com-30-comprimidos-revestidos-57",
+          "publisher_group": "Sampharma",
+          "fact": "EAN 7896382708480, 150 mg, 30 comprimidos; anúncio comercial, estoque não verificado.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e classificação; não afirmar estoque ao vivo.",
+        "VISUS": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+      }
+    },
+    {
+      "gtin": "7896382708497",
+      "round": 1,
+      "observed_at": "2026-12-03T20:32:22Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+          "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
+          "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+          "publisher_group": "Eli Lilly",
+          "fact": "Catálogo brasileiro de outubro de 2026 lista Verzenios.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://www.sara.com.br/bula-do-paciente-verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda/7896382708442/pdf#page=4",
+          "publisher_group": "Eli Lilly",
+          "fact": "Bula hospedada por Sara: conservação ambiente 15–30 °C, validade e lote na embalagem.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+          "publisher_group": "Elixdata",
+          "fact": "Consulta secundária ao registro lista apresentações 1126001990018, 1126001990050 e 1126001990069.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-150-mg-60-cp-abemaciclibe-eli-lilly/",
+          "publisher_group": "OncoExpress",
+          "fact": "SKU 7896382708497, 150 mg, 60 comprimidos; anúncio comercial, estoque não verificado.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e classificação; não afirmar estoque ao vivo.",
+        "VISUS": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+      }
+    },
+    {
+      "gtin": "7896382708442",
+      "round": 2,
+      "observed_at": "2026-12-03T20:32:22Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
+          "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0001.json",
+          "sha": "ad9f5d0353c1d7134a9bf5449d16dde26780862b"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+          "publisher_group": "Eli Lilly",
+          "fact": "Catálogo brasileiro de outubro de 2026 lista Verzenios.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://www.sara.com.br/bula-do-paciente-verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda/7896382708442/pdf#page=4",
+          "publisher_group": "Eli Lilly",
+          "fact": "Bula hospedada por Sara: conservação ambiente 15–30 °C, validade e lote na embalagem.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+          "publisher_group": "Elixdata",
+          "fact": "Consulta secundária ao registro lista apresentações 1126001990018, 1126001990050 e 1126001990069.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        },
+        {
+          "url": "https://www.agillemed.com.br/verzenios-50mg-cx-30-comp-rev",
+          "publisher_group": "Agille",
+          "fact": "EAN 7896382708442, Lilly, 30 comprimidos e conservação ambiente; anúncio comercial.",
+          "observed_at": "2026-12-03T20:32:22Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "unresolved",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": false,
+          "identity_confirmed": false,
+          "presentation_confirmed": false,
+          "normalized_title": false
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+        },
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório legado sem gates e evidências datadas estruturadas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Atualizar relatório estruturado de 50 mg 30 comprimidos com classificação, fontes datadas e registro.",
+        "VISUS": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+      }
+    }
+  ]
+}
