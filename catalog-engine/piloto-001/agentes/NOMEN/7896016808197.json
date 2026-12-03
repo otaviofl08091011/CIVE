@@ -1,0 +1,29 @@
+{
+  "gtin": "7896016808197",
+  "role": "NOMEN",
+  "observed_at": "2026-12-03",
+  "status": "title_proposed",
+  "proposed_title": "Medicamento Orencia 125 mg/mL Solução Injetável Subcutânea 4 Seringas Preenchidas de 1 mL com Dispositivo UltraSafe Passive e Extensores de Apoio",
+  "reason": "A apresentação CMED e descrição comercial coincidem. A prévia indexada da bula do fabricante confirma 125 mg por seringa de 1 mL, quatro seringas e acessórios; leitura integral não realizada. Manter proposta pendente de confirmação integral.",
+  "evidence": [
+    {
+      "url": "https://speciality.agillemed.com.br/medicamentos-especiais/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+      "publisher_group": "Agille",
+      "source_kind": "retailer",
+      "excerpt": "EAN e quatro seringas preenchidas."
+    },
+    {
+      "url": "https://www.bms.com/assets/bms/brazil/documents/ORENCIA_IV_SC_Bula_Profissional_de_Saude.pdf",
+      "publisher_group": "BMS",
+      "source_kind": "manufacturer",
+      "excerpt": "Prévia indexada: 125 mg em 1 mL, quatro seringas e acessórios."
+    }
+  ],
+  "blockers": [
+    "image_review",
+    "rights",
+    "independent_audit"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
