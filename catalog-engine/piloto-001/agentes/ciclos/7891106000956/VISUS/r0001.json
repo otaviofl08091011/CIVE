@@ -1,0 +1,81 @@
+{
+  "gtin": "7891106000956",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T13:24:17-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+  "image_reference": "https://vfarma5.vannonecommerce.com.br/BACKOFFICE/Uploads/Produto/Normal/2_fml_.jpg",
+  "evidence": [
+    {
+      "url": "https://vfarma5.vannonecommerce.com.br/baycuten-n-creme-dermatologico-40g/113664-01",
+      "publisher_group": "VFarma",
+      "fact": "Página indexada associa EAN e referência relativa de imagem 2_fml_.jpg; imagem não inspecionada.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.farmasesi.com.br/produto/3424-baycuten-n-creme-40g",
+      "publisher_group": "FarmaSESI",
+      "fact": "EAN e creme 40 g, página indica imagem sem URL direta recuperada.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.bulario.bayer.com.br/cuidados-com-a-saude/baycuten",
+      "publisher_group": "Bayer",
+      "fact": "Bula confirma 0,443 mg/g de acetato, equivalente a 0,40 mg/g de dexametasona.",
+      "observed_at": "2026-12-03"
+    },
+    {
+      "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+      "publisher_group": "Bayer",
+      "fact": "Descontinuação definitiva em 18/04/2026, estoque residual possível.",
+      "observed_at": "2026-12-03"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/VISUS/7891106000956.json",
+    "sha": "fe18303aa17f5a99ffe04c954dac3efc396c1c58"
+  },
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+    "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/VERITAS/7891106000956.json",
+    "sha": "e98f1e7e5273056ade0b09a34f67f70f7394a17d"
+  },
+  "strategy": "Pesquisar EAN e apresentação, fontes regulatórias/fabricante e varejo; buscar alternativas visuais sem repetir candidato rejeitado.",
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "visual_checks": {
+    "candidate_inspected": false,
+    "front": null,
+    "intact": null,
+    "isolated": null,
+    "complete": null,
+    "legible": null,
+    "background": null,
+    "no_people": null,
+    "no_watermark": null
+  },
+  "rights": {
+    "status": "not_verified",
+    "permission": null
+  },
+  "dimensions": null,
+  "blockers": [
+    "exact_image_identity",
+    "new_candidate_visual_inspection",
+    "original_resolution",
+    "image_rights"
+  ],
+  "reason": "Alternativa VFarma identificada por referência relativa, não confirmada visualmente; busca visual retornou a mesma imagem Santa Lucia já rejeitada. Não usar essa imagem como solução.",
+  "next_action": "Buscar arte histórica oficial com confirmação de versão e autorização Bayer; verificar referência VFarma e dimensões."
+}
