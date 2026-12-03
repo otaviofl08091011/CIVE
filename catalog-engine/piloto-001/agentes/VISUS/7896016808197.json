@@ -1,0 +1,34 @@
+{
+  "gtin": "7896016808197",
+  "role": "VISUS",
+  "observed_at": "2026-12-03",
+  "status": "rejected_candidate",
+  "evidence": [
+    {
+      "url": "https://www.sefh.es/escuela-de-pacientes-pediatria-medicamento-detalle.php?id=134",
+      "source_kind": "public_product_image",
+      "excerpt": "Prévia mostra embalagem em espanhol e ângulo elevado; não há comprovação de correspondência ao GTIN brasileiro. Buscar alternativa."
+    }
+  ],
+  "image_reference": "https://www.sefh.es/administrador/catalogo-medicamentos/imagenes/publicado/orencia-jeringa.jpg",
+  "visual_checks": {
+    "front": false,
+    "complete": true,
+    "isolated": true,
+    "identity": false
+  },
+  "reason": "Prévia mostra embalagem em espanhol e ângulo elevado; não há comprovação de correspondência ao GTIN brasileiro. Buscar alternativa.",
+  "rights": {
+    "status": "not_verified"
+  },
+  "dimensions": null,
+  "sha256": null,
+  "peer_report_revision": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6",
+  "blockers": [
+    "rights",
+    "original_resolution",
+    "exact_identity"
+  ],
+  "execution_mode": "manual_inline_test",
+  "approved": false
+}
