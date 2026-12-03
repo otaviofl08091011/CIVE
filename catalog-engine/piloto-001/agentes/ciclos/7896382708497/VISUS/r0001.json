@@ -1,0 +1,67 @@
+{
+  "gtin": "7896382708497",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T17:24:18-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front": null,
+    "complete": null,
+    "isolated": null,
+    "background": null,
+    "legibility": null,
+    "watermark_absent": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.farmasesi.com.br/produto/100286-verzenios-150mg-60-comprimidos",
+      "publisher_group": "FarmaSesi",
+      "fact": "EAN e 60 comprimidos de 150 mg; página menciona imagens, sem inspeção visual.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-150-mg-60-cp-abemaciclibe-eli-lilly/",
+      "publisher_group": "OncoExpress",
+      "fact": "SKU coincide com GTIN e apresentação 150 mg 60 comprimidos.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    },
+    {
+      "url": "https://www.pharmed.com.br/produto/verzenios-150mg-caixa-com-60-comprimidos-revestidos/",
+      "publisher_group": "Pharmed",
+      "fact": "Página apresenta fabricante divergente Schering-Plough; não usar como confirmação fotográfica.",
+      "observed_at": "2026-12-03T17:24:18-03:00"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+      "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+    }
+  },
+  "strategy": "Consultar páginas brasileiras por GTIN e apresentação, distinguir texto de imagem e evitar embalagem estrangeira.",
+  "blockers": [
+    "direct_image_url_unverified",
+    "actual_visual_inspection_missing",
+    "original_dimensions_unverified",
+    "reuse_permission_missing"
+  ],
+  "reason": "Identidade textual corroborada; conteúdo visual, URL direta, dimensões e licença não demonstrados. Nenhum gate fotográfico aprovado.",
+  "next_action": "Consultar acervo oficial brasileiro da Lilly e solicitar referência de embalagem por registro/EAN e licença explícita; verificar imagem original sem copiar bytes."
+}
