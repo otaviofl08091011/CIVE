@@ -1,0 +1,55 @@
+name: cive-catalog-workers
+x-worker: &worker
+  build: .
+  restart: unless-stopped
+  init: true
+  environment:
+    CIVE_SEARCH_URL: http://search:8080
+    CIVE_MODEL_URL: http://ollama:11434
+    CIVE_MODEL: ${CIVE_MODEL:-qwen3-vl:8b}
+    CIVE_POLL_SECONDS: "60"
+    CIVE_WRITE: ${CIVE_WRITE:-0}
+    CIVE_ALLOWED_DOMAINS: ${CIVE_ALLOWED_DOMAINS:-}
+    CIVE_TOKEN_FILE: /run/secrets/github_token
+    CIVE_RIGHTS_FILE: /config/rights.json
+  secrets: [github_token]
+  volumes:
+    - ./rights.json:/config/rights.json:ro
+  depends_on: [search, ollama]
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  read_only: true
+  tmpfs: [/tmp]
+  logging:
+    driver: json-file
+    options: {max-size: "10m", max-file: "3"}
+services:
+  nomen:
+    <<: *worker
+    command: ["NOMEN"]
+  visus:
+    <<: *worker
+    command: ["VISUS"]
+  veritas:
+    <<: *worker
+    command: ["VERITAS"]
+  search:
+    image: searxng/searxng:latest
+    restart: unless-stopped
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?generate a local secret}
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    volumes:
+      - ollama:/root/.ollama
+secrets:
+  github_token:
+    file: ./secrets/github_token
+volumes:
+  ollama:
