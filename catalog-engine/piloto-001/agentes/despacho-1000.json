@@ -1,30 +1,8 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T13:24:46.336Z",
+  "generated_at": "2026-12-04T13:27:20.372Z",
   "worklist": {
     "NOMEN": [
-      {
-        "gtin": "7891317181604",
-        "source_line": 16,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/NOMEN/r0001.json",
-        "task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "peer_task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "last_audit": null
-      },
       {
         "gtin": "7891317181611",
         "source_line": 17,
@@ -55,6 +33,28 @@
         "ticket": "r0001",
         "attempt": 1,
         "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241959/NOMEN/r0001.json",
+        "task": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "last_audit": null
+      },
+      {
+        "gtin": "7898109241935",
+        "source_line": 19,
+        "due": "2026-12-03T20:23:22.147Z",
+        "retry": false,
+        "ticket": "r0001",
+        "attempt": 1,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241935/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
