@@ -15,6 +15,19 @@
         "Omitir tipo de embalagem quando não altera identidade, variante, quantidade ou utilização e a forma já está indicada."
       ],
       "limits": "Não generalizar para omitir marca comercial identificadora ou embalagens que diferenciem SKUs ou uso; manter metadados verificáveis; não implica aprovação de foto, direitos ou produto completo."
+    },
+    {
+      "case_id": "CIVE-PROVAO-002",
+      "role": "VERITAS",
+      "gtin": "7891106000956",
+      "decision": "accept_image_correspondence",
+      "owner_justification": null,
+      "recorded_date": "2026-12-04",
+      "scope": "image_correspondence_calibration_only",
+      "derived_guidance": [
+        "Considerar a equivalência documentada entre concentração do sal e da base como possível explicação de divergências numéricas, em vez de rejeitar automaticamente."
+      ],
+      "limits": "Usuário aceitou correspondência no cenário apresentado, sem justificar. Não inferir tolerância geral a concentrações diferentes; confirmar a substância e a equivalência em fonte oficial e a identidade exata da apresentação. A leitura visual da embalagem e os direitos e dimensões continuam não comprovados. Não alterar gates ou fila."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
