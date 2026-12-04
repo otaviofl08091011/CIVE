@@ -116,6 +116,21 @@
         "Manter separadas apresentações de dosagem distinta."
       ],
       "limits": "Aprovação do modelo de associação, condicionada à comprovação da identidade de cada código e adequação da foto. Não confirma os códigos alternativos nem a foto desta candidata por si só; implementação técnica e gates continuam pendentes. Nenhuma alteração na produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "role": "VISUS",
+      "gtin": "7896382708497",
+      "decision": "allow_quantity_variant_photo_fallback_after_retries",
+      "owner_justification": "Se na primeira análise não encontrar uma foto adequada que mostre a quantidade de comprimidos para cada um, colocar uma foto provisória, podendo ser a mesma para ambos na primeira, segunda análise etc. Se já foi procurado umas cinco, seis vezes e não encontrou, deixar a mesma foto para ambos. Se encontrar, colocar a foto adequada para cada um.",
+      "recorded_date": "2026-12-04",
+      "scope": "quantity_only_photo_fallback",
+      "derived_guidance": [
+        "Manter cadastros, títulos, quantidades e GTINs distintos.",
+        "Se faltar foto exata, permitir referência provisória da mesma marca, formulação, concentração e forma, divergindo apenas na quantidade.",
+        "Após aproximadamente 5–6 buscas efetivas e distintas sem sucesso, aceitar permanência da foto alternativa; substituir pela exata quando localizada."
+      ],
+      "limits": "Não registrar imagem de quantidade diferente como correspondência exata. Identificar claramente como ilustrativa/de outra quantidade para evitar induzir a erro; manter registro de tentativas e possibilidade de substituição. Não estender a dose, formulação ou via distintas. Direitos, inspeção, legibilidade e resolução continuam exigidos. Implementação de estados e gates exige revisão técnica; nenhum produto ou fotografia aprovado definitivamente nesta rodada."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
