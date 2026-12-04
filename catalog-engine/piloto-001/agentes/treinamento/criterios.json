@@ -1,0 +1,16 @@
+{
+  "version": "1.0",
+  "purpose": "Calibração por decisões explícitas do proprietário; exemplos recuperáveis, não fine-tuning",
+  "scope": "staging",
+  "decision_file": "catalog-engine/piloto-001/agentes/treinamento/decisoes.json",
+  "case_file": "catalog-engine/piloto-001/agentes/treinamento/casos.json",
+  "rules": [
+    "Separar avaliação de título, estética da foto, identidade do produto, direitos e auditoria. Aprovação estética não comprova GTIN ou licença.",
+    "Aplicar decisões apenas quando explicitamente registradas pelo proprietário; não inventar preferências nem extrapolar exceção sem contexto.",
+    "Em caso parecido, comparar atributos e citar case_id e diferenças. Evidências oficiais e gates do protocolo permanecem obrigatórios.",
+    "Se o usuário rejeitar, registrar motivo e correção pedida; se dúvida, registrar inconclusivo, não rejeição definitiva.",
+    "Revisões posteriores preservam histórico e substituem decisão somente por aprovação explícita.",
+    "Não contam como produtos resolvidos nem alteram fila. Casos de treinamento não são autorização de uso de imagens.",
+    "Usar casos aprovados/rejeitados como exemplos few-shot; separar futuramente casos inéditos de validação e medir concordância, falsos positivos, falsos negativos e devoluções."
+  ]
+}
