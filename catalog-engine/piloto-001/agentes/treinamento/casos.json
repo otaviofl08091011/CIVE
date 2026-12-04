@@ -393,9 +393,10 @@
         }
       ],
       "identified_issue": "Auditoria real mantém classificação pendente e exige confirmação de conservação para Orencia. Snapshot marca expiry_policy required, mas a auditoria ainda não confirmou classificação. A regra recém-aprovada separa validade de conservação; é necessário definir se ausência de dados de armazenamento deve bloquear cadastro quando existência de validade e identidade forem confirmadas.",
-      "proposal": "Se presença de validade impressa for comprovada e demais requisitos de identidade/cadastro estiverem aprovados, classificar como perecível e não bloquear por ausência de temperatura de armazenamento; preservar pendências factuais sem inventar datas ou condições de conservação.",
+      "proposal": "Se a existência de validade for comprovada por data de vencimento ou prazo declarado desde a fabricação (inclusive instruções de conservação), classificar como perecível e não bloquear por ausência de temperatura de armazenamento. Não exigir pesquisas de conservação sem relação com a confirmação da validade; conservar prazo nominal quando for a evidência de validade. Não inventar vencimentos. Aguardando aprovação do caso 017.",
       "evidence_limit": "Relatório real ainda pendente de atualização textual. Cenário de identidade e validade comprovadas é condição hipotética para a decisão; não afirmar que todas as verificações deste produto já foram concluídas.",
-      "status": "awaiting_user"
+      "status": "awaiting_user",
+      "calibration_addendum": "CIVE-PROVAO-016-ADENDO-01"
     }
   ]
 }
