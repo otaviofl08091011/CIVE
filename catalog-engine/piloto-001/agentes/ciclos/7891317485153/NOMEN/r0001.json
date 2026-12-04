@@ -1,0 +1,97 @@
+{
+  "gtin": "7891317485153",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Filinar G 5 mg/mL Gel Oral 120 mL + Colher Dosadora",
+  "aliases": [
+    "Filinar G acebrofilina 5 mg/mL gel oral 120 mL",
+    "Filinar G 25 mg/5 mL gel oral 120 mL"
+  ],
+  "manufacturer": "Eurofarma Laboratórios S.A.",
+  "registration": "1004310860022",
+  "market": "BR",
+  "market_status": "Anúncios comerciais encontrados; estoque físico e situação regulatória atual não verificados. CMED snapshot declara comercialização 2025.",
+  "classification": {
+    "category": "medicamento com controle obrigatório de vencimento",
+    "perishability": "estável em temperatura ambiente sob condições da bula; prazo reduzido após abertura",
+    "shelf_life_months": 24,
+    "after_opening_days": 60,
+    "storage_celsius": [
+      15,
+      30
+    ],
+    "protect_from_light": true,
+    "lot_expiry": null,
+    "criterion": "Prazo nominal e após abertura documentados em bula; vencimento real depende do lote e da abertura."
+  },
+  "previous_report": null,
+  "strategy": "Cruzar linha 15 do snapshot CMED (SHA 9b226f9038c1c6a14f40c2777661bb910ec05e9f), revisão de título, documento fiscal oficial, bula do fabricante reproduzida e varejistas independentes. Não contar republicações da mesma bula como fontes independentes.",
+  "reason": "Identidade e apresentação de 120 mL corroboradas por documento fiscal e bula, além de varejistas. Divergência isolada de 130 mL em feed comercial não supera essas fontes; titular indicado por Formosa diverge da bula, que distingue fabricante e comercializador.",
+  "next_action": "VERITAS confirmar situação regulatória atual e avaliar divergências comerciais; VISUS verificar embalagem brasileira exata e direitos.",
+  "blockers": [
+    "Estoque físico não verificado",
+    "Consulta regulatória atual direta não realizada",
+    "Feed Drogal informa 130 mL para o mesmo EAN; Formosa atribui titularidade a Supera, em desacordo com bula reproduzida"
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Omitir fabricante redundante e abreviações de embalagem do título.",
+      "differences": "A colher dosadora interfere na utilização e permanece explícita; decisão original é apenas sobre Baycuten N, não aprovação deste produto."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202507/25114843-lista-fixacao-pmpfrs-2c21.pdf#page=16",
+      "publisher_group": "Receita Estadual RS",
+      "fact": "EAN 7891317485153 associado a Filinar G 5 mg/mL, frasco 120 mL gel oral com colher medida.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://devstatic.visaogrupo.com.br/bulas/7891317485153.pdf#page=3",
+      "publisher_group": "Eurofarma (bula reproduzida por Visão Grupo)",
+      "fact": "Bula versão 05: 15–30 °C, proteção da luz, 60 dias após abertura, validade nominal 24 meses.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://devstatic.visaogrupo.com.br/bulas/7891317485153.pdf#page=6",
+      "publisher_group": "Eurofarma (bula reproduzida por Visão Grupo)",
+      "fact": "Bula aprovada em 05/09/2023, registro 1.0043.1086, Eurofarma registra e produz; Supera RX comercializa.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/filinar-g-120ml/675670/bula",
+      "publisher_group": "Eurofarma (bula reproduzida por Panvel)",
+      "fact": "Acebrofilina 5 mg/mL, gel oral, um frasco 120 mL e colher graduada.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.formosa.com.br/filinar-g-5mg-ml-gel-oral-120ml8237/p?skuId=11790",
+      "publisher_group": "Grupo Formosa",
+      "fact": "Anúncio associa EAN, registro completo, concentração e volume; atribuição de titularidade a Supera diverge da bula.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.farmaciasdiariamente.com.br/filinar-g-mgml-gel-oral-m-47030",
+      "publisher_group": "Rede Diariamente",
+      "fact": "Anúncio com EAN exato, gel oral 120 mL e colher-medida; estoque físico não verificado.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://bula.com.br/drogal/p/filinar-g-5mgml-gel-frasco-com-130-ml-7891317485153",
+      "publisher_group": "Bula.com.br (feed Drogal)",
+      "fact": "Anúncio divergente de 130 mL para o EAN; não adotado.",
+      "observed_at": "2026-12-04"
+    }
+  ]
+}
