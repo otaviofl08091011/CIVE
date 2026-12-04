@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "role": "NOMEN",
+      "gtin": "7891106000956",
+      "category": "medicamento",
+      "task": "Avaliar formato do título comercial, sem julgar licença, fotografia ou disponibilidade",
+      "source_record": {
+        "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+        "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+      },
+      "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+      "context": "Caso real do lote CMED: fabricante Bayer S.A.; nome comercial Baycuten N; forma creme dermatológico; bisnaga 40 g. A proposta não inclui fabricante nem a palavra bisnaga. Concentrações mantidas do registro. Avaliar nomenclatura; situação comercial e imagem são investigações separadas.",
+      "status": "awaiting_user"
+    }
+  ]
+}
