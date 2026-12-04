@@ -1,0 +1,94 @@
+{
+  "gtin": "7891106000956",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-04T10:24:08-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "candidate_inspected": false,
+    "front": null,
+    "intact": null,
+    "isolated": null,
+    "complete": null,
+    "legible": null,
+    "background": null,
+    "no_people": null,
+    "no_watermark": null,
+    "no_objects": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://app.farmaciasindependente.com.br/baycuten-n-creme-40g",
+      "publisher_group": "Farmácias Independente",
+      "fact": "Nova referência comercial: Bayer, creme 40 g, EAN exato; retorno textual contém marcador de imagem sem URL direta ou pixels.",
+      "observed_at": "2026-12-04T10:24:08-03:00"
+    },
+    {
+      "url": "https://app.farmaciapermanente.com.br/baycuten-n-bayer-caixa-40g",
+      "publisher_group": "Farmácia Permanente",
+      "fact": "Nova referência comercial: caixa 40 g, Bayer, EAN exato; não comprova identidade da fotografia.",
+      "observed_at": "2026-12-04T10:24:08-03:00"
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/copy_of_WEBINARMONITORAMENTODOMERCADODEMEDICAMENTOSVERSOFINAL.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "fact": "Exemplo histórico PMVG associa EAN, registro 1705600230032 e Bayer.",
+      "observed_at": "2026-12-04T10:24:08-03:00"
+    },
+    {
+      "url": "https://www.fazenda.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-03/pmpf_pr_20260313.pdf#page=15",
+      "publisher_group": "SEFAZ-PR",
+      "fact": "Tabela histórica de março de 2026 associa EAN a 10 mg/g + 0,443 mg/g, bisnaga 40 g.",
+      "observed_at": "2026-12-04T10:24:08-03:00"
+    },
+    {
+      "url": "https://farmacia.aspp.com.br/baycuten-n-creme-dermatologico-40g/375-01",
+      "publisher_group": "ASPP",
+      "fact": "Página declara fotografias meramente ilustrativas; não constitui licença.",
+      "observed_at": "2026-12-04T10:24:08-03:00"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
+    "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+  },
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/NOMEN/r0001.json",
+    "sha": "234a67ef08ed6f41fe63c80f64a81ee860c32e3a"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
+    "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Mesmo GTIN e apresentação de creme 40 g.",
+      "differences": "Decisão aprova exclusivamente título; não avalia fotografia, concentração impressa ou licença."
+    }
+  ],
+  "strategy": "Buscar novas redes varejistas e registros históricos oficiais por EAN; excluir Santa Lucia (divergência de concentração) e VFarma (referência não inspecionada) como soluções.",
+  "blockers": [
+    "URL direta de nova fotografia não recuperada",
+    "pixels não inspecionados",
+    "dimensões originais desconhecidas",
+    "licença não comprovada"
+  ],
+  "reason": "Identidade documental corroborada, mas retorno da pesquisa web apenas textual; nenhuma fotografia nova verificável. Não repetir candidata rejeitada nem inferir equivalência visual.",
+  "next_action": "Buscar acervo histórico de embalagem junto à Bayer ou distribuidor autorizado, com confirmação da concentração impressa e licença explícita; verificar original >=500x500 sem copiar bytes antes de autorização."
+}
