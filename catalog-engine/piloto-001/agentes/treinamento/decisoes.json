@@ -213,6 +213,20 @@
         "Manter a tarefa de fotografia pendente e permitir contribuição de lojas; separar aprovação textual, disponibilidade no catálogo e conclusão integral da pesquisa."
       ],
       "limits": "Não declarar fotografia aprovada, não dispensar verificações de identidade e outros requisitos, não confundir disponibilidade no catálogo com estoque de loja. Implementação no redutor e aplicativo ainda pendente; nenhuma publicação em produção nesta rodada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-014",
+      "role": "VERITAS",
+      "gtin": "7891045164542",
+      "decision": "approve_temporarily_unavailable_products_in_catalog",
+      "owner_justification": "Perfeito, faça isso",
+      "recorded_date": "2026-12-04",
+      "scope": "catalog_eligibility_temporary_supply_shortage",
+      "derived_guidance": [
+        "Produtos temporariamente indisponíveis podem integrar o catálogo global quando os demais requisitos de cadastro forem aprovados.",
+        "Não exigir comprovação de estoque comercial em tempo real; registrar desabastecimento documentado sem afirmar disponibilidade física."
+      ],
+      "limits": "Aprovação da política de cadastro, não de estoque, situação sanitária ou produto específico sem demais verificações. Não altera produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
