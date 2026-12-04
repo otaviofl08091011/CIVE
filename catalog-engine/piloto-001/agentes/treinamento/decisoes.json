@@ -311,6 +311,22 @@
         "Manter regra do caso 007: múltiplos GTINs para um único produto comprovadamente idêntico são permitidos."
       ],
       "limits": "A aprovação é condicional à distinção documental dos dois produtos, sustentada pelos relatórios NOMEN existentes; anúncio isolado com nome divergente não prova colisão real de GTIN. Não há revalidação externa, aprovação integral ou alteração na produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-019",
+      "role": "NOMEN",
+      "gtin": "7891317181611",
+      "decision": "normalize_liquid_mass_concentration_per_ml",
+      "owner_justification": "Sempre priorize o por ML, não tipo por 5ml ou 10ml",
+      "recorded_date": "2026-12-04",
+      "scope": "liquid_concentration_display_title",
+      "approved_title": "Medicamento Filinar 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+      "derived_guidance": [
+        "Priorizar concentração por 1 mL nos títulos, em vez de por 5 mL, 10 mL ou outros volumes, quando equivalência matemática exata e identidade forem comprovadas.",
+        "Preservar expressão original na evidência e, quando útil, como alias de pesquisa.",
+        "Não confundir concentração com quantidade total de princípio ativo por embalagem, dose unitária ou volume total. Não arredondar de modo a alterar concentração."
+      ],
+      "limits": "Não converter unidades incompatíveis nem deduzir concentração sem informação suficiente; não modificar dados clínicos, instruções de administração ou produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
