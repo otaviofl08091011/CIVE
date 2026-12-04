@@ -1,0 +1,100 @@
+{
+  "gtin": "7891106000956",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T23:26:15-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+  "aliases": [
+    "Baycuten N creme 40 g",
+    "Baycuten N clotrimazol + acetato de dexametasona 40 g"
+  ],
+  "manufacturer": {
+    "registration_holder": "Bayer S.A.",
+    "producer": "GP Grenzach Produktions GmbH"
+  },
+  "registration": "1705600230032",
+  "market": "BR",
+  "market_status": "descontinuado_estoque_residual_possivel; estoque real não verificado; situação regulatória atual pendente",
+  "classification": {
+    "category": "medicamento",
+    "perishability": "estável em temperatura ambiente sob condições da bula, sujeito a vencimento obrigatório",
+    "storage": "15–30 °C, proteger da luz e umidade",
+    "expiry_required": true,
+    "shelf_life_months": null,
+    "after_opening": null,
+    "criterion": "Bula exige respeito à validade impressa e conservação controlada; não inferir prazo nominal nem data do lote."
+  },
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+    "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
+    "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+  },
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
+    "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Mesmo GTIN e título explicitamente aprovado.",
+      "differences": "Relatório atual acrescenta metadados e evidências; decisão somente de título, não de registro atual, validade ou imagem."
+    }
+  ],
+  "strategy": "Confrontar snapshot CMED fixo, bula reproduzida, comunicado primário Bayer e varejo com EAN e registro; distinguir sal de base e descontinuação de estoque.",
+  "reason": "Identidade e apresentação corroboradas; título preservado. Divergência temporal entre comunicado Bayer e agregador regulatório impede afirmar situação atual. Prazo nominal não comprovado.",
+  "next_action": "Consultar registro diretamente na Anvisa e bula profissional para prazo nominal; VERITAS revisar evidências; VISUS continua independente.",
+  "blockers": [
+    "situação regulatória atual não confirmada diretamente",
+    "prazo nominal e após abertura não confirmados"
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+      "publisher_group": "Bayer",
+      "fact": "Comunicado de 18/04/2026 anuncia descontinuação definitiva do creme; regularização declarada naquela data e estoque residual possível.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    },
+    {
+      "url": "https://farmacia.aspp.com.br/baycuten-n-creme-dermatologico-40g/375-01",
+      "publisher_group": "ASPP",
+      "fact": "EAN 7891106000956, Bayer, creme 40 g, MS 1705600230032; página recuperada indica indisponível, sem verificação de estoque ao vivo.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    },
+    {
+      "url": "https://img.drogasil.com.br/raiadrogasil_bula/BaycutenN.pdf#page=2",
+      "publisher_group": "Bayer (bula reproduzida por Drogasil)",
+      "fact": "Creme 40 g, clotrimazol 10 mg/g e acetato de dexametasona 0,443 mg/g equivalente a 0,40 mg/g de dexametasona.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-baycuten-n-10-mgg-0443-mgg-creme-dermatologica-com-40-g-bayer-sa/7891106000956/pdf?_rsc=DY6Q4k3WFzvpztX8#page=3",
+      "publisher_group": "Bayer (bula reproduzida por Sara)",
+      "fact": "Conservar 15–30 °C, proteger da luz e umidade; validade impressa na embalagem.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-baycuten-n-10-mgg-0443-mgg-creme-dermatologica-com-40-g-bayer-sa/7891106000956/pdf?_rsc=DY6Q4k3WFzvpztX8#page=4",
+      "publisher_group": "Bayer (bula reproduzida por Sara)",
+      "fact": "Registro base 1.7056.0023; produzido por GP Grenzach Produktions GmbH, importado e registrado por Bayer S.A.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    },
+    {
+      "url": "https://www.consultaanvisa.com.br/produto/clotrimazol-acetato-dexametasona",
+      "publisher_group": "Consulta Anvisa (agregador independente)",
+      "fact": "Registro base 170560023 marcado inativo, atualização indicada 13/10/2026; situação atual exige consulta regulatória direta.",
+      "observed_at": "2026-12-03T23:26:15-03:00"
+    }
+  ]
+}
