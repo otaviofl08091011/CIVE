@@ -1,0 +1,129 @@
+{
+  "gtin": "7891317181611",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04T23:25:32Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Filinar 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+  "aliases": [
+    "Filinar Adulto 120 mL",
+    "Filinar 50 mg/5 mL Xarope Adulto 120 mL"
+  ],
+  "manufacturer": {
+    "name": "Eurofarma Laboratórios S.A.",
+    "commercialized_by": "Supera RX Medicamentos Ltda."
+  },
+  "registration": {
+    "ms": "1004311580023",
+    "ggrem": "508015901138411",
+    "category": "Similar",
+    "current_status": "ativo segundo fonte derivada; consulta direta pendente"
+  },
+  "market": "BR",
+  "market_status": "oferta comercial anunciada em dois varejistas; estoque físico não verificado",
+  "classification": {
+    "perishable": true,
+    "criterion": "validade na embalagem conforme bula transcrita; definição operacional CIVE",
+    "storage": "15–30 °C, proteger da luz",
+    "nominal_shelf_life": null,
+    "lot_expiry": null
+  },
+  "previous_report": null,
+  "strategy": "Conferir snapshot fixo, fila e despacho; cruzar documentos fiscais oficiais, bula do fabricante e varejistas independentes.",
+  "reason": "Identidade e apresentação corroboradas. Filinar G é divergência de feed, não alias. Supera comercializa, Eurofarma produz. Categoria similar preservada conforme snapshot e fonte derivada.",
+  "next_action": "Confirmar registro vigente diretamente na Anvisa e prazo nominal na bula profissional do registro atual; verificar código alternativo sem fundir cadastros; encaminhar auditoria e imagem.",
+  "blockers": [
+    "Consulta regulatória direta e prazo nominal atual não confirmados; estoque físico não verificado; imagem e direitos fora do escopo NOMEN."
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+      "publisher_group": "SEFAZ SP",
+      "fact": "GTIN exato, FILINAR 10 mg/mL xarope 120 mL com copo, frasco vidro âmbar.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202507/25111112-20250527160301lista-fixacao-pmpfrs-2c24-retificada.pdf#page=18",
+      "publisher_group": "Receita RS",
+      "fact": "GTIN exato, xarope adulto 120 mL com copo medidor; outro código 7891317004439 listado com mesma descrição.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://www.drogariacatarinense.com.br/_v/leaflet/download/MzczMDE3#page=6",
+      "publisher_group": "Eurofarma (bula V08 hospedada por varejista)",
+      "fact": "Registro base 1.0043.1158; produzido e registrado pela Eurofarma, comercializado por Supera RX; atualização conforme bula padrão de 13/03/2025.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/filinar/bula",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Bula transcrita atualizada em 18/03/2025: 15–30 °C, proteção da luz, validade na embalagem, xarope adulto 50 mg/5 mL.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://www.drogariamn.com.br/produto/7891317181611",
+      "publisher_group": "Drogaria MN",
+      "fact": "GTIN, registro completo 1004311580023, acebrofilina, 10 mg/mL, 120 mL e oferta anunciada; categoria referência diverge do snapshot.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://www.drogariasminasmais.com.br/filinar-xarope-aduto-120ml-supera/p",
+      "publisher_group": "Drogarias Minas Mais",
+      "fact": "Oferta de Filinar adulto 120 mL com GTIN exato; campo fabricante Supera diverge da bula.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/filinar-10-mg-ml-xarope-eurofarma-508015901138411/",
+      "publisher_group": "Olho no Remédio (dados derivados Anvisa)",
+      "fact": "Registro completo e GGREM correspondem ao snapshot; informa registro ativo até 09/2035, categoria similar; não é consulta regulatória direta.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    },
+    {
+      "url": "https://bula.com.br/drogal/p/filinar-g-10mgml-xpe-fr-120-mlcopo-med-7891317181611",
+      "publisher_group": "Bula.com.br (feed Drogal)",
+      "fact": "Nome comercial divergente Filinar G associado ao GTIN; não corroborado pelos documentos oficiais.",
+      "observed_at": "2026-12-04T23:25:32Z"
+    }
+  ],
+  "source_revision": {
+    "source_line": 17,
+    "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+    "queue_sha": "c5bff7bb73193ec80e6b092ed9721212b4498418",
+    "dispatch_generated_at": "2026-12-04T22:25:38.748Z"
+  },
+  "calibration": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Omitir material do frasco e fabricante redundantes no título.",
+      "differences": "Xarope com copo, não creme em bisnaga."
+    },
+    {
+      "case_id": "CIVE-PROVAO-009",
+      "similarities": "Acessório dosador comprovado e volume 120 mL.",
+      "differences": "Filinar xarope adulto 10 mg/mL com copo, não Filinar G gel 5 mg/mL com colher."
+    },
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "similarities": "Validade declarada na embalagem implica perecibilidade operacional.",
+      "differences": "Prazo nominal do registro atual não confirmado; não inferir vencimento."
+    },
+    {
+      "case_id": "CIVE-PROVAO-003",
+      "similarities": "Não exigir validade após abertura no catálogo.",
+      "differences": "Xarope em vez de comprimidos."
+    },
+    {
+      "case_id": "CIVE-PROVAO-007",
+      "similarities": "Código alternativo listado em documento fiscal.",
+      "differences": "Não há comprovação suficiente para associação definitiva do código alternativo."
+    }
+  ]
+}
