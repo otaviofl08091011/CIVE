@@ -56,6 +56,29 @@
       "alternative_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos — validade após abertura: 45 dias",
       "proposal": "Avaliar se prazo após abertura pertence ao título, aos metadados de validade ou a ambos; não confundir prazo geral de fabricação com data real do lote.",
       "evidence_limit": "Dados de conservação e validade constam do relatório do agente, que referencia bula Pfizer e CMED; não houve nova verificação externa nesta rodada.",
+      "status": "owner_evaluated",
+      "owner_decision": "keep_title_without_post_opening_expiry"
+    },
+    {
+      "case_id": "CIVE-PROVAO-004",
+      "role": "VISUS",
+      "gtin": "7896016808197",
+      "category": "medicamento",
+      "task": "Avaliar fotografia estrangeira de apresentação semelhante sem comprovação de identidade brasileira.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/VISUS/7896016808197.json",
+          "sha": "eda5ba94a909ec91ce5f9eaf07345dbb56e6fcb6"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+          "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
+        }
+      ],
+      "identified_issue": "VISUS relata embalagem em espanhol, ângulo elevado e falta de comprovação de correspondência ao GTIN brasileiro; embalagem inteira e isolada segundo o relatório.",
+      "image_reference": "https://www.sefh.es/administrador/catalogo-medicamentos/imagenes/publicado/orencia-jeringa.jpg",
+      "proposal": "Rejeitar candidata e buscar fotografia da apresentação brasileira exata, com quatro seringas preenchidas de 1 mL e acessórios correspondentes.",
+      "evidence_limit": "Observações visuais do relatório existente, sem nova inspeção nesta rodada; dimensões e direitos não comprovados. Aprovação de idioma/enquadramento não equivale a comprovação de identidade.",
       "status": "awaiting_user"
     }
   ]
