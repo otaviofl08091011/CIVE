@@ -395,8 +395,31 @@
       "identified_issue": "Auditoria real mantém classificação pendente e exige confirmação de conservação para Orencia. Snapshot marca expiry_policy required, mas a auditoria ainda não confirmou classificação. A regra recém-aprovada separa validade de conservação; é necessário definir se ausência de dados de armazenamento deve bloquear cadastro quando existência de validade e identidade forem confirmadas.",
       "proposal": "Se a existência de validade for comprovada por data de vencimento ou prazo declarado desde a fabricação (inclusive instruções de conservação), classificar como perecível e não bloquear por ausência de temperatura de armazenamento. Não exigir pesquisas de conservação sem relação com a confirmação da validade; conservar prazo nominal quando for a evidência de validade. Não inventar vencimentos. Aguardando aprovação do caso 017.",
       "evidence_limit": "Relatório real ainda pendente de atualização textual. Cenário de identidade e validade comprovadas é condição hipotética para a decisão; não afirmar que todas as verificações deste produto já foram concluídas.",
-      "status": "awaiting_user",
-      "calibration_addendum": "CIVE-PROVAO-016-ADENDO-01"
+      "status": "owner_evaluated",
+      "calibration_addendum": "CIVE-PROVAO-016-ADENDO-01",
+      "owner_decision": "restrict_storage_research_to_expiry_evidence"
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "role": "NOMEN",
+      "gtin": "7891317181611",
+      "category": "medicamento",
+      "task": "Distinguir Filinar de Filinar G quando fonte comercial atribui sufixo divergente ao mesmo GTIN.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181611/NOMEN/r0001.json",
+          "sha": "eca44dd11f0c6dee82507636b81e3fae82e30954"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/NOMEN/r0001.json",
+          "sha": "6b8647058ca40a41b1fe7a0695f63edace3c3bcc"
+        }
+      ],
+      "identified_issue": "SEFAZ SP e Receita RS identificam 7891317181611 como Filinar xarope adulto 10 mg/mL 120 mL com copo dosador, enquanto feed Drogal associa Filinar G ao mesmo EAN. Outro cadastro documentado, Filinar G gel oral 5 mg/mL 120 mL com colher dosadora, tem GTIN 7891317485153. O sufixo G não é respaldado pelas fontes documentais do xarope.",
+      "proposed_title": "Medicamento Filinar 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+      "proposal": "Preservar Filinar sem G no título do xarope, manter Filinar G gel como produto distinto, registrar a divergência comercial como evidência rejeitada para nomenclatura, sem incluir Filinar G como alias do xarope; conservar copo dosador comprovado.",
+      "evidence_limit": "Caso extraído de relatórios reais NOMEN, fontes externas não revalidadas nesta rodada. Nenhuma identidade fotográfica ou aprovação integral afirmada.",
+      "status": "awaiting_user"
     }
   ]
 }
