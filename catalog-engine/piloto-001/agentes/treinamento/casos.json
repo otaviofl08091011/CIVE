@@ -127,6 +127,32 @@
       "conflicting_source": "https://integralmed.com.br/loja/ortopedia/orencia-sc-125mg-ml-caixa-com-4-seringas-preenchidas-com-solucao-de-uso-intravenoso-dispositivo-ultrasafe-extensores-de-apoio/",
       "proposal": "Manter via subcutânea conforme fontes documentais citadas, registrar divergência do varejista e não usar o anúncio conflitante como comprovação de identidade; investigar se necessário.",
       "evidence_limit": "Caso dos relatórios existentes; sem nova verificação externa. Não é orientação de administração de medicamento. Não há segundo EAN divergente documentado neste caso.",
+      "status": "owner_evaluated",
+      "owner_decision": "approve_simplified_title"
+    },
+    {
+      "case_id": "CIVE-PROVAO-007",
+      "role": "VERITAS",
+      "gtin": "7894916503761",
+      "category": "medicamento",
+      "task": "Aplicar a orientação de múltiplos códigos de barras a um caso real com duas dosagens e códigos alternativos na mesma fonte.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/cmed-candidatos.csv",
+          "sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+          "lines": [
+            13,
+            14
+          ]
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+          "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+        }
+      ],
+      "identified_issue": "O snapshot CMED guarda um EAN principal por linha e outros EANs nas notas. Aglucose 50 mg x30 possui 7894916503754 e 7896004771793; Aglucose 100 mg x30 possui 7894916503761 e 7896004771809. O título do NOMEN 100 mg identifica a dose, mas o relatório não valida o segundo código. Risco de perder códigos alternativos ou fundir dosagens.",
+      "proposal": "Manter dois produtos distintos por dose; registrar os dois códigos de cada apresentação como candidatos a vínculo e confirmar o segundo EAN e a imagem correspondente antes de validar a associação compartilhada.",
+      "evidence_limit": "Os quatro EANs estão no snapshot real; não houve nova confirmação externa do segundo código nem de fotografia neste caso. Não inventar discrepância entre farmácias.",
       "status": "awaiting_user"
     }
   ]
