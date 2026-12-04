@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-03T23:25:14.960Z",
+  "generated_at": "2026-12-04T02:25:55.577Z",
   "worklist": {
     "NOMEN": [
       {
@@ -83,13 +83,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7896382708503",
-        "source_line": 8,
+        "gtin": "7896382708510",
+        "source_line": 9,
         "due": "2026-12-03T11:25:24-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -105,13 +105,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7896382708510",
-        "source_line": 9,
+        "gtin": "7891045164542",
+        "source_line": 10,
         "due": "2026-12-03T11:25:24-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -160,6 +160,40 @@
         }
       }
     ],
-    "VERITAS": []
+    "VERITAS": [
+      {
+        "gtin": "7896382708503",
+        "source_line": 8,
+        "due": "2026-12-03T11:25:24-03:00",
+        "retry": false,
+        "round": 1,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+            "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
+            "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          },
+          "VISUS": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          }
+        },
+        "last_audit": null,
+        "blockers": []
+      }
+    ]
   }
 }
