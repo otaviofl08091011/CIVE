@@ -1,0 +1,112 @@
+{
+  "gtin": "7896016808197",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-04T15:29:20Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "candidate_inspected": false,
+    "front": null,
+    "intact": null,
+    "isolated": null,
+    "complete": null,
+    "legible": null,
+    "background": null,
+    "no_people": null,
+    "no_watermark": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.bms.com/assets/bms/brazil/documents/ORENCIA_SOL_INJ_VP_Rev0917.pdf#page=1",
+      "publisher_group": "BMS",
+      "fact": "Bula SC confirma quatro seringas de 1 mL, 125 mg, UltraSafe Passive e extensores.",
+      "observed_at": "2026-12-04T15:29:20Z"
+    },
+    {
+      "url": "https://integralmed.com.br/loja/oftalmologia/orencia-sc-125mg-ml-caixa-com-4-seringas-preenchidas-com-solucao-de-uso-intravenoso-dispositivo-ultrasafe-extensores-de-apoio/",
+      "publisher_group": "Integralmed",
+      "fact": "Galeria indexada e registro 1018003900078; título SC e bula SC, mas slug diz intravenoso. Foto não inspecionada.",
+      "observed_at": "2026-12-04T15:29:20Z"
+    },
+    {
+      "url": "https://farmaindex.com/orencia/15916",
+      "publisher_group": "Farmaindex",
+      "fact": "EAN 7896016808197, registro 1018003900078, quatro seringas e via SC; agregador não comprova pixels nem independência do feed.",
+      "observed_at": "2026-12-04T15:29:20Z"
+    },
+    {
+      "url": "https://remediobarato.com/orencia/7896016808197",
+      "publisher_group": "Remédio Barato",
+      "fact": "EAN exato, oferta Medicom com descrição contraditória intravenosa; referência não validada.",
+      "observed_at": "2026-12-04T15:29:20Z"
+    },
+    {
+      "url": "https://www.sar.com.br/orencia-sc-125mg-mgml-4-serext/p/03266",
+      "publisher_group": "SAR",
+      "fact": "Descrição de quatro seringas e quatro extensores para SC; não comprova fotografia.",
+      "observed_at": "2026-12-04T15:29:20Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
+    "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
+  },
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
+    "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+    "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+  },
+  "source_reference": {
+    "path": "catalog-engine/piloto-001/cmed-candidatos.csv",
+    "sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+    "source_line": 3
+  },
+  "calibration": [
+    {
+      "case_id": "CIVE-PROVAO-004",
+      "similarities": "Mesmo GTIN e necessidade de equivalência exata.",
+      "differences": "Novas referências brasileiras textuais, não a foto espanhola; equivalência visual ainda não demonstrada.",
+      "scope": "Não dispensa gates."
+    },
+    {
+      "case_id": "CIVE-PROVAO-006",
+      "similarities": "Mesmo GTIN e título simplificado.",
+      "differences": "Via e acessórios omitidos do título continuam essenciais para identidade fotográfica.",
+      "scope": "Somente título."
+    },
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "similarities": "Inspeção visual obrigatória.",
+      "differences": "Não observado EAN alternativo nesta busca; divergência é de via.",
+      "scope": "Não validar vínculo sem prova."
+    }
+  ],
+  "strategy": "Buscar galerias brasileiras por registro e EAN, incluindo Integralmed, Farmaindex e Medicom; não repetir candidata SEFH.",
+  "blockers": [
+    "exact_image_identity",
+    "actual_visual_inspection",
+    "original_resolution",
+    "image_rights",
+    "contradictory_route_metadata"
+  ],
+  "reason": "Busca web retornou texto e descrições de imagens, não pixels ou dimensões originais. Registro e EAN documentais não comprovam fotografia. Sem autorização explícita, nenhum byte copiado. Candidata SEFH anterior não reutilizada.",
+  "next_action": "Solicitar ao titular BMS ou distribuidor material de embalagem SC com quatro seringas e extensores, resolução original e autorização escrita; confrontar metadados divergentes antes de vincular."
+}
