@@ -255,7 +255,20 @@
         "Controlar a data de vencimento impressa na embalagem de cada lote; não inferir datas a partir do prazo nominal.",
         "Avaliação de deterioração por armazenamento inadequado não integra o escopo operacional definido pelo proprietário."
       ],
-      "limits": "Definição interna do CIVE, não classificação técnica ou jurídica universal. Não interpretar como garantia de segurança do produto até a data impressa nem como exclusão de responsabilidade legal. Quando existência da validade for desconhecida, não classificar automaticamente como não perecível. Não alterar produção."
+      "limits": "Definição interna do CIVE, não classificação técnica ou jurídica universal. Não interpretar como garantia de segurança do produto até a data impressa nem como exclusão de responsabilidade legal. Quando existência da validade for desconhecida, não classificar automaticamente como não perecível. Não alterar produção.",
+      "addenda": [
+        {
+          "id": "CIVE-PROVAO-016-ADENDO-01",
+          "recorded_date": "2026-12-04",
+          "owner_statement": "Só reforçando a ultima analise, existem produtos que não tem uma área escrita exatamente a validade, mas no modo de conservação do próprio produto diz que ele é válido até por exemplo, 3 anos após a fabricação, isso tambem conta como validade",
+          "derived_guidance": [
+            "Classificar como perecível também o produto cujo fabricante declara prazo de validade relativo à fabricação, mesmo sem campo explícito de vencimento.",
+            "Aceitar instruções de conservação como fonte de evidência de validade quando declaram expressamente a duração a partir da fabricação; não confundir com recomendação de armazenamento nem prazo após abertura.",
+            "Se não houver vencimento impresso, prazo e data de fabricação comprovados do lote podem fundamentar cálculo de vencimento, identificado como calculado; sem ambos, não inventar data."
+          ],
+          "limits": "A classificação é explícita; cálculo por lote é proposta técnica derivada, não autorização para mudar produção ou estimar datas. Preservar regra de não exigir prazo após abertura do caso 003."
+        }
+      ]
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
