@@ -1,0 +1,104 @@
+{
+  "gtin": "7896382708480",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-04T22:24:57Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front": null,
+    "complete": null,
+    "isolated": null,
+    "background": null,
+    "legibility": null,
+    "watermark_absent": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/copy_of_WEBINARMONITORAMENTODOMERCADODEMEDICAMENTOSVERSOFINAL.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "fact": "Relaciona GTIN 7896382708480 ao registro 1126001990050 e distingue GTIN 7896382708497.",
+      "observed_at": "2026-12-04T22:24:57Z"
+    },
+    {
+      "url": "https://www.gov.br/saude/pt-br/acesso-a-informacao/licitacoes-e-contratos/inexigibilidade-de-licitacao/2025/inexigibilidade-de-licitacao-619-2025-processo-no-25000-066607-2025-40/termo-de-referencia#page=1",
+      "publisher_group": "Ministério da Saúde",
+      "fact": "Registro 1126001990050 corresponde a 150 mg, 30 comprimidos revestidos.",
+      "observed_at": "2026-12-04T22:24:57Z"
+    },
+    {
+      "url": "https://farmaindex.com/verzenios/43287",
+      "publisher_group": "Farmaindex",
+      "fact": "Página com referência textual de imagem, EAN e registro exatos; pixels não acessados.",
+      "observed_at": "2026-12-04T22:24:57Z"
+    },
+    {
+      "url": "https://bula.com.br/pague-menos/p/verzenios-150mg-30-comprimidos-revestidos-7896382708480",
+      "publisher_group": "Bula.com.br / feed Pague Menos",
+      "fact": "Nova página com referência textual de imagem e EAN exato; não comprova conteúdo visual ou licença.",
+      "observed_at": "2026-12-04T22:24:57Z"
+    },
+    {
+      "url": "https://appcentral.centraldecompras.pb.gov.br/appls/sgc/sgc_anexos17.nsf/B9BFD5F2932549EE03258B8E0031A2B0/%24file/25.%20proposta%20adequada%20oncoexo.pdf#page=42",
+      "publisher_group": "Governo da Paraíba / consulta Anvisa reproduzida",
+      "fact": "Registro 1126001990050, apresentação de 30 comprimidos de 150 mg, validade 36 meses.",
+      "observed_at": "2026-12-04T22:24:57Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0001.json",
+    "sha": "e2a3823ad4db94c35e7d166d3fea6eac6bb30844"
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+      "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+    }
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VERITAS/r0001.json",
+    "sha": "d0dacec586a38fb41f03b6ddb019d0f8f0ed2946"
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "similarity": "Mesma marca e dose de 150 mg, variante de quantidade.",
+      "difference": "Alvo 30 e exemplo 60; nenhuma foto alternativa inspecionada ou licenciada; não aplicar fallback como identidade exata."
+    },
+    {
+      "case_id": "CIVE-PROVAO-010",
+      "similarity": "Não substituir por foto de outra concentração.",
+      "difference": "Exemplo Cibinqo; aqui Verzenios, sem foto comprovada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "similarity": "Validade nominal de 36 meses documentada.",
+      "difference": "Exemplo Aglucose; NOMEN atual de Verzenios registra perishable false, sinalizar revisão sem editar."
+    }
+  ],
+  "strategy": "Cruzar registro com documentos públicos e buscar referências novas em Farmaindex e feed Pague Menos, em vez de repetir Sara e Nova Medicamentos. Pesquisa web retornou apenas texto e alt de imagem, não pixels ou dimensões.",
+  "blockers": [
+    "direct_image_url_unverified",
+    "actual_visual_inspection_missing",
+    "original_dimensions_unverified",
+    "reuse_permission_missing",
+    "NOMEN_perishability_review_needed"
+  ],
+  "reason": "Identidade textual confirmada, mas não identidade fotográfica. Nenhuma licença explícita encontrada nas fontes consultadas.",
+  "next_action": "Consultar acervo de embalagem da Lilly por registro e GTIN, obter autorização expressa e referência original verificável; se indisponível, manter aberto e buscar contribuição autorizada de loja. Sinalizar classificação ao VERITAS."
+}
