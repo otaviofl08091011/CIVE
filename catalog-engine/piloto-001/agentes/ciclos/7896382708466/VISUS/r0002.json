@@ -1,0 +1,103 @@
+{
+  "gtin": "7896382708466",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-04T14:26:43-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "candidate_inspected": false,
+    "front": null,
+    "intact": null,
+    "isolated": null,
+    "complete": null,
+    "legible": null,
+    "background": null,
+    "no_people": null,
+    "no_watermark": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.agillemed.com.br/verzenios-100mg-cx-30-comp-rev",
+      "publisher_group": "Agille",
+      "fact": "EAN exato, registro 1126001990034, 100 mg e 30 comprimidos; marcador textual de imagem, sem pixels.",
+      "observed_at": "2026-12-04T14:26:43-03:00"
+    },
+    {
+      "url": "https://www.drogasil.com.br/verzenios-100-mg-c-30-cp-907638.html",
+      "publisher_group": "RD Saúde/4BIO",
+      "fact": "EAN exato, 100 mg, 30 comprimidos revestidos; marcador de imagem sem inspeção.",
+      "observed_at": "2026-12-04T14:26:43-03:00"
+    },
+    {
+      "url": "https://www.coad.com.br/imagensMat/port271mt2023.pdf#page=348",
+      "publisher_group": "Diário Oficial MT (espelho COAD)",
+      "fact": "Tabela distingue 100 mg 30 unidades EAN 7896382708466 de 100 mg 60 unidades EAN 7896382708459.",
+      "observed_at": "2026-12-04T14:26:43-03:00"
+    },
+    {
+      "url": "https://bula.com.br/extrafarma/p/verzenios-100mg-com-30-comprimidos-revestidos-7896382708466",
+      "publisher_group": "Bula (feed Extrafarma)",
+      "fact": "Nova pista comercial com EAN exato; não conta como inspeção nem fonte independente do feed.",
+      "observed_at": "2026-12-04T14:26:43-03:00"
+    },
+    {
+      "url": "https://www.normasbrasil.com.br/norma/portaria-69-2025-sp_486243.html",
+      "publisher_group": "SEFAZ-SP (espelho Normas Brasil)",
+      "fact": "Portaria 69/2025 lista EAN e caixa de 30 comprimidos de 100 mg.",
+      "observed_at": "2026-12-04T14:26:43-03:00"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+    "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
+  },
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+    "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0001.json",
+    "sha": "7b3b2d59a0c88e0de0d85ccbf37722bd598d3243"
+  },
+  "strategy": "Seguir auditoria com Drogasil e Agille, ampliar para feed Extrafarma e tabelas regulatórias que distinguem quantidades; não reutilizar Sara/OncoExpress como solução.",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-013",
+      "similarity": "Mesmo GTIN, cadastro textual independente da foto.",
+      "difference": "Implementação pendente; não aprova fotografia nem resolve ticket."
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "similarity": "Mesma família Verzenios com quantidades distintas.",
+      "difference": "Caso original 150 mg; aqui 100 mg, nenhuma foto alternativa inspecionada ou licenciada; gate exato permanece."
+    },
+    {
+      "case_id": "CIVE-PROVAO-010",
+      "similarity": "Risco de confundir concentrações.",
+      "difference": "Produto diferente de Cibinqo; nenhuma foto de outra dose utilizada."
+    }
+  ],
+  "blockers": [
+    "exact_image_identity",
+    "actual_visual_inspection",
+    "original_resolution",
+    "image_rights"
+  ],
+  "reason": "Identidade documental confirmada pelo CSV linha 5 SHA 9b226f9038c1c6a14f40c2777661bb910ec05e9f e fontes comerciais; busca web retornou somente marcadores textuais, não pixels nem URL direta ou licença. Nenhuma foto validada.",
+  "next_action": "Buscar acervo de embalagem Lilly ou contribuição autorizada de loja, confirmar 100 mg e 30 unidades, resolução e licença; manter aberto."
+}
