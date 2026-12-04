@@ -38,6 +38,24 @@
       "image_reference": "https://santaluciadrogaria.vtexassets.com/arquivos/ids/155545/7891106000956.png?v=637637929069830000",
       "evidence_limit": "Leitura do rótulo e equivalência são relatadas pelos agentes; não houve nova inspeção visual nesta rodada. Direitos e resolução pendentes.",
       "proposal": "Manter título aprovado e investigar versão exata da foto antes de confirmar identidade.",
+      "status": "owner_evaluated",
+      "owner_decision": "accept_image_correspondence"
+    },
+    {
+      "case_id": "CIVE-PROVAO-003",
+      "role": "NOMEN",
+      "gtin": "7891045164542",
+      "category": "medicamento",
+      "task": "Avaliar padronização do título quando o prazo após abertura é relevante para controle de validade.",
+      "source_record": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+        "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+      },
+      "identified_issue": "Relatório NOMEN classifica como não perecível, armazenamento 15–30 °C, validade por lote obrigatória, prazo de 45 dias após abertura; título não comunica esse prazo. Não é erro de identidade, mas há risco de controle incompleto se prazo de abertura não for registrado separadamente.",
+      "proposed_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
+      "alternative_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos — validade após abertura: 45 dias",
+      "proposal": "Avaliar se prazo após abertura pertence ao título, aos metadados de validade ou a ambos; não confundir prazo geral de fabricação com data real do lote.",
+      "evidence_limit": "Dados de conservação e validade constam do relatório do agente, que referencia bula Pfizer e CMED; não houve nova verificação externa nesta rodada.",
       "status": "awaiting_user"
     }
   ]
