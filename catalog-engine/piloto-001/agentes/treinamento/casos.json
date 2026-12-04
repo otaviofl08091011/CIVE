@@ -13,7 +13,9 @@
       },
       "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
       "context": "Caso real do lote CMED: fabricante Bayer S.A.; nome comercial Baycuten N; forma creme dermatológico; bisnaga 40 g. A proposta não inclui fabricante nem a palavra bisnaga. Concentrações mantidas do registro. Avaliar nomenclatura; situação comercial e imagem são investigações separadas.",
-      "status": "awaiting_user"
+      "status": "awaiting_user",
+      "identified_issue": "O título omite a embalagem (bisnaga), apesar de constar na apresentação CMED. Também omite o fabricante Bayer, que não é necessariamente a marca comercial Baycuten N. Precisamos definir se ambos são exigidos na padronização; nenhuma divergência factual de concentração ou forma foi confirmada neste caso de título.",
+      "issue_type": "padronizacao_e_completude"
     }
   ]
 }
