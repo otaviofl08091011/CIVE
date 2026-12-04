@@ -56,6 +56,21 @@
         "Priorizar comprovação de identidade exata: formulação, dose, quantidade, forma e dispositivo/acessórios quando relevantes."
       ],
       "limits": "A equivalência desta candidata ainda não foi comprovada; não declarar aprovação definitiva, não dispensar resolução, integridade, legibilidade ou direitos, e não alterar gates/produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "role": "VISUS",
+      "gtin": "7891045164559",
+      "decision": "require_visual_inspection_and_record_divergent_codes",
+      "owner_justification": "Se o codigo não bater, vc registra os 2 codigos apresentados, o utilizado pelas farmacias e aquele que vc encontrou em relação a esse medicamento, e anexa os 2 a imagem correspondente ao produto.",
+      "recorded_date": "2026-12-04",
+      "scope": "photo_inspection_and_barcode_mapping",
+      "derived_guidance": [
+        "Exigir inspeção visual da fotografia antes de aceitar a correspondência.",
+        "Se o código da farmácia divergir do código encontrado na investigação, preservar ambos com suas fontes e associá-los à referência da imagem correspondente como candidatos a vínculo.",
+        "Confirmar que ambos identificam exatamente a mesma apresentação antes de validar um vínculo compartilhado; caso contrário preservar como divergência pendente ou separar os produtos."
+      ],
+      "limits": "Neste caso específico não houve divergência de EAN observada: a orientação sobre dois códigos é condicional. Não fundir GTINs de doses, quantidades ou apresentações distintas; não validar código incorreto como alias; não substituir inspeção, direitos ou resolução. Não alterar produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
