@@ -1,0 +1,88 @@
+{
+  "gtin": "7896382708510",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04T05:33:40Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front_or_slight_side": false,
+    "whole": false,
+    "intact": false,
+    "isolated": false,
+    "legible": false,
+    "white_or_black_background": false,
+    "no_hands": false,
+    "no_people": false,
+    "no_objects": false,
+    "no_watermark": false,
+    "brazilian_variant": false,
+    "dose": false,
+    "form": false,
+    "quantity": false,
+    "sharpness": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://pill.com.br/products/verzenios-200mg-60-unidades-comprimido",
+      "publisher_group": "Pill",
+      "fact": "Página identifica EAN 7896382708510, RMS 1126001990085, 200 mg e 60 unidades; contém referências a imagens, sem inspeção dos pixels.",
+      "observed_at": "2026-12-04T05:33:40Z"
+    },
+    {
+      "url": "https://blog.novamedicamentos.com.br/medicamentos/verzenios-200mg-c-60-cprs-revestidos-7896382708510",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Catálogo identifica EAN e apresentação exatos e anuncia imagem; URL direta e conteúdo visual não comprovados.",
+      "observed_at": "2026-12-04T05:33:40Z"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-verzenios-200-mg-comprimido-revestido-com-60-eli-lilly-do-brasil-ltda/7896382708510/pdf?_rsc=mf0fm#page=2",
+      "publisher_group": "Eli Lilly (bula espelhada pela Sara)",
+      "fact": "Bula CDS20ABR23 confirma apresentação 200 mg em 60 comprimidos revestidos.",
+      "observed_at": "2026-12-04T05:33:40Z"
+    },
+    {
+      "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+      "publisher_group": "Elixdata",
+      "fact": "Registro 1126001990085 corresponde a 200 mg, 60 comprimidos em blister AL AL.",
+      "observed_at": "2026-12-04T05:33:40Z"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/NOMEN/r0001.json",
+      "sha": "ac27853a1a11903ed0b9d88a5475f1b91a913952"
+    }
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Medicamento com apresentação explícita no título.",
+      "differences": "Baycuten creme versus Verzenios comprimidos; decisão exclusivamente textual, não comprova imagem ou licença."
+    }
+  ],
+  "strategy": "Cruzar snapshot e NOMEN com catálogo Pill e Nova Medicamentos e bula do fabricante; buscar referências distintas da distribuidora SAR.",
+  "blockers": [
+    "direct_image_url_unverified",
+    "visual_inspection_not_performed",
+    "original_dimensions_unverified",
+    "reuse_permission_unverified"
+  ],
+  "reason": "Identidade cadastral corroborada, mas nenhuma fotografia exata comprovada. Busca web retornou texto e descrições de imagens, não pixels ou dimensões originais. Nenhum byte de imagem copiado.",
+  "next_action": "Consultar acervo institucional da Lilly Brasil e referências de imagem originais da Pill/Nova; verificar visualmente embalagem brasileira 200 mg 60 comprimidos e obter autorização explícita antes de copiar."
+}
