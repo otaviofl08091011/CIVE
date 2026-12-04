@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T17:27:21.916Z",
+  "generated_at": "2026-12-04T21:26:48.457Z",
   "worklist": {
     "NOMEN": [
       {
@@ -116,36 +116,35 @@
         "last_audit": null
       },
       {
-        "gtin": "7896382708442",
-        "source_line": 4,
+        "gtin": "7896382708480",
+        "source_line": 6,
         "due": "2026-12-03T20:33:02.877Z",
         "retry": true,
         "ticket": "r0002",
         "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0002.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0002.json",
         "task": {
           "ticket": "r0002",
           "attempt": 2,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0001.json",
-            "sha": "ad9f5d0353c1d7134a9bf5449d16dde26780862b"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0001.json",
+            "sha": "e2a3823ad4db94c35e7d166d3fea6eac6bb30844"
           },
           "reason": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
         },
         "peer_task": {
           "ticket": "r0001",
+          "status": "confirmed",
           "attempt": 1,
-          "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
-            "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
-          },
-          "reason": "Atualizar relatório estruturado de 50 mg 30 comprimidos com classificação, fontes datadas e registro."
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+            "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+          }
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VERITAS/r0002.json",
-          "sha": "fe7a1b431115b206dd57a52f2b0ca72ac6d34040"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VERITAS/r0001.json",
+          "sha": "d0dacec586a38fb41f03b6ddb019d0f8f0ed2946"
         }
       }
     ],
