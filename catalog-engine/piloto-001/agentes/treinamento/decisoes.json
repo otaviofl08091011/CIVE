@@ -327,6 +327,20 @@
         "Não confundir concentração com quantidade total de princípio ativo por embalagem, dose unitária ou volume total. Não arredondar de modo a alterar concentração."
       ],
       "limits": "Não converter unidades incompatíveis nem deduzir concentração sem informação suficiente; não modificar dados clínicos, instruções de administração ou produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-020",
+      "role": "VERITAS",
+      "gtin": "7891317181611",
+      "decision": "regulatory_category_not_required_for_commercial_catalog",
+      "owner_justification": "Exatamente, não interfere, vai na base comercial",
+      "recorded_date": "2026-12-04",
+      "scope": "commercial_catalog_scope_and_regulatory_category",
+      "derived_guidance": [
+        "Não exigir classificação como genérico, similar ou referência para cadastro na base comercial quando identidade e validade e demais requisitos relevantes estiverem confirmados.",
+        "Não incluir categoria regulatória no título como requisito; preservar evidências divergentes sem afirmar classificação não confirmada."
+      ],
+      "limits": "Não dispensa verificação de identidade, nem equivale a autorização de venda ou uso; restrições sanitárias e conflitos que afetam a identidade requerem tratamento separado. Nenhuma alteração em produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
