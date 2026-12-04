@@ -1,0 +1,105 @@
+{
+  "gtin": "7896382708442",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-04T21:26:00Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front": null,
+    "complete": null,
+    "isolated": null,
+    "background": null,
+    "legibility": null,
+    "watermark_absent": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.gov.br/saude/pt-br/acesso-a-informacao/licitacoes-e-contratos/inexigibilidade-de-licitacao/2025/inexigibilidade-de-licitacao-619-2025-processo-no-25000-066607-2025-40/termo-de-referencia#page=1",
+      "publisher_group": "Ministério da Saúde",
+      "fact": "Registro 1126001990018 e apresentação 50 mg, 30 comprimidos revestidos; distingue registro da dose 100 mg.",
+      "observed_at": "2026-12-04T21:26:00Z"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/verzenios-abemaciclibe-50mg-30-comprimidos-revestidos/p-113805",
+      "publisher_group": "Panvel",
+      "fact": "EAN 7896382708442 e dose 50 mg, anúncio da apresentação de 30 comprimidos.",
+      "observed_at": "2026-12-04T21:26:00Z"
+    },
+    {
+      "url": "https://www.sar.com.br/verzenios-50mg-c-30-comp-rev/p/110762",
+      "publisher_group": "SAR",
+      "fact": "Página menciona imagem e confirma registro 1126001990018 e 30 comprimidos; pixels não inspecionados.",
+      "observed_at": "2026-12-04T21:26:00Z"
+    },
+    {
+      "url": "https://www.qualfarma.com.br/verzenios-50mg-30-comprimidos/p",
+      "publisher_group": "Qualfarma",
+      "fact": "Página menciona imagem e confirma EAN e registro; agregador, não prova independência da fotografia.",
+      "observed_at": "2026-12-04T21:26:00Z"
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/copy_of_WEBINARMONITORAMENTODOMERCADODEMEDICAMENTOSVERSOFINAL.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "fact": "Tabela exemplifica vínculo entre EAN, GGREM 507619060021902 e registro 1126001990018.",
+      "observed_at": "2026-12-04T21:26:00Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0001.json",
+    "sha": "ad9f5d0353c1d7134a9bf5449d16dde26780862b"
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/NOMEN/r0001.json",
+      "sha": "2d3fb253564f2054c5c37fe7e288b526d7e31f6e"
+    }
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VERITAS/r0002.json",
+    "sha": "fe7a1b431115b206dd57a52f2b0ca72ac6d34040"
+  },
+  "source_line": 4,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "strategy": "Cruzar registro em contratação pública e Anvisa com novos canais Panvel, SAR e Qualfarma, em vez de repetir Sara; buscar referência da apresentação exata.",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "similarities": "Mesma família Verzenios, risco de divergência de quantidade.",
+      "differences": "Alvo 50 mg 30; nenhuma alternativa de mesma dose visualmente verificada. Não aplicar fallback."
+    },
+    {
+      "case_id": "CIVE-PROVAO-010",
+      "similarities": "Risco de confundir concentrações.",
+      "differences": "Verzenios em vez de Cibinqo; manter sem foto, não usar outra dose."
+    },
+    {
+      "case_id": "CIVE-PROVAO-013",
+      "similarities": "Verzenios sem fotografia validada.",
+      "differences": "50 mg em vez de 100 mg; disponibilidade textual depende de revisão independente, não aprovação VISUS."
+    }
+  ],
+  "blockers": [
+    "direct_image_url_unverified",
+    "actual_visual_inspection_missing",
+    "original_dimensions_unverified",
+    "reuse_permission_missing"
+  ],
+  "reason": "Identidade textual corroborada por novas fontes. Busca web retornou texto e menções de imagens, não pixels ou dimensões originais; nenhuma licença explícita encontrada nos resultados. Não copiar bytes nem aprovar.",
+  "next_action": "Investigar acervo de rotulagem do titular por registro e solicitar autorização explícita em etapa autorizada; verificar URL original, dimensões e embalagem. Sinalizar ao NOMEN que classificação perishable false do relatório atual conflita com CIVE-PROVAO-016, sem alterar relatório."
+}
