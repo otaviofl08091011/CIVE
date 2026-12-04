@@ -437,6 +437,24 @@
       "identified_issue": "Relatório NOMEN registra Filinar xarope adulto como 10 mg/mL no documento fiscal e 50 mg/5 mL na bula transcrita. As expressões são matematicamente equivalentes para mesma substância e apresentação; não constituem por si só divergência de dose. O relatório mantém a segunda expressão como alias.",
       "proposal": "Usar no título a concentração de 10 mg/mL respaldada pelos documentos fiscais, registrar 50 mg/5 mL como alias de pesquisa quando equivalência e identidade estiverem comprovadas, sem criar outro cadastro. Avaliar se proprietário prefere priorizar expressão da embalagem ou unidade padronizada quando equivalentes.",
       "evidence_limit": "Expressões e alias constam no relatório real. A apresentação gráfica exata da embalagem não foi inspecionada nem revalidada externamente. Não generalizar equivalência a substâncias, formas ou apresentações distintas.",
+      "status": "owner_evaluated",
+      "owner_decision": "normalize_liquid_mass_concentration_per_ml"
+    },
+    {
+      "case_id": "CIVE-PROVAO-020",
+      "role": "VERITAS",
+      "gtin": "7891317181611",
+      "category": "medicamento",
+      "task": "Delimitar necessidade de classificação regulatória complementar para cadastro de estoque.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181611/NOMEN/r0001.json",
+          "sha": "eca44dd11f0c6dee82507636b81e3fae82e30954"
+        }
+      ],
+      "identified_issue": "O relatório NOMEN de Filinar xarope 10 mg/mL registra categoria Similar no snapshot e em fonte derivada de dados Anvisa, enquanto anúncio Drogaria MN informa categoria Referência. Identidade, concentração, forma, volume e GTIN têm evidência convergente; consulta regulatória direta ainda pendente.",
+      "proposal": "Não incluir categoria regulatória similar/referência no título nem exigir resolução dessa divergência como condição de aprovação do cadastro quando identidade, validade e demais requisitos necessários estiverem independentemente comprovados. Preservar a divergência em evidências, não apresentar classificação regulatória inconclusiva como fato; se afetar a identidade ou houver restrição sanitária, encaminhar revisão.",
+      "evidence_limit": "Divergência registrada no relatório real, não revalidada externamente nesta rodada. A proposta não dispensa confirmação de identidade nem autoriza venda ou uso.",
       "status": "awaiting_user"
     }
   ]
