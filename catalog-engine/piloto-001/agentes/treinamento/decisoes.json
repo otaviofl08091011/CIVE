@@ -170,6 +170,21 @@
         ]
       },
       "limits": "Os cuidados de implementação são propostas técnicas, não avaliações explícitas do proprietário. Não há foto validada neste caso. Nenhuma mudança na produção nem implementação do compartilhamento nesta rodada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-011",
+      "role": "VISUS",
+      "gtin": "7891106000956",
+      "decision": "accept_store_photo_with_hand_or_shelf_if_product_intact",
+      "owner_justification": "Se preocupe apenas em ser o produto, estar com uma mão segurando ou pratileiras ao fundo não importa, o produto só não pode estar danificado ou qualquer outra coisa",
+      "recorded_date": "2026-12-04",
+      "scope": "store_contributed_photo_visual_calibration",
+      "derived_guidance": [
+        "Para fotos contribuídas por lojas, priorizar identidade correta do produto e integridade da embalagem/produto.",
+        "Mão segurando e prateleira ao fundo não são motivos de rejeição por si só; não exigir remoção de fundo nem nova foto exclusivamente por estética.",
+        "Rejeitar produto danificado; manter visibilidade suficiente para confirmar identidade."
+      ],
+      "limits": "Escopo do caso: contribuições de lojas. Não inferir automaticamente mudança do padrão de pesquisa de imagens externas. Preservar autorização de compartilhamento e proteção de dados privados; não publicar imagem que exponha dados pessoais ou impeça confirmação do produto. Nenhuma foto real validada ou implementação em produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
