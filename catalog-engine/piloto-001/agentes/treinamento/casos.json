@@ -325,6 +325,25 @@
       "proposed_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
       "proposal": "Manter elegível ao catálogo global após validação dos demais requisitos, registrar desabastecimento temporário como metadado e não exigir disponibilidade comercial em tempo real; não afirmar estoque de loja.",
       "evidence_limit": "Comunicado e situação de mercado descritos nos relatórios existentes, não revalidados externamente nesta rodada. Estoque residual é possibilidade, não fato confirmado.",
+      "status": "owner_evaluated",
+      "owner_decision": "approve_temporarily_unavailable_products_in_catalog"
+    },
+    {
+      "case_id": "CIVE-PROVAO-015",
+      "role": "VERITAS",
+      "gtin": "7891106000956",
+      "category": "medicamento",
+      "task": "Definir elegibilidade de produto com descontinuação definitiva, distinguindo de desabastecimento temporário e de recolhimento sanitário.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/VERITAS/7891106000956.json",
+          "sha": "e98f1e7e5273056ade0b09a34f67f70f7394a17d"
+        }
+      ],
+      "identified_issue": "Relatório VERITAS registra descontinuação definitiva de Baycuten N comunicada em 18/04/2026; unidades remanescentes são possíveis, não verificadas. Ao contrário de falta temporária, não há previsão de retomada indicada.",
+      "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+      "proposal": "Manter produtos descontinuados elegíveis ao catálogo para identificar unidades remanescentes, após validação dos demais requisitos; registrar condição de descontinuação sem afirmar estoque ou autorização de venda. Tratar eventual recolhimento ou restrição sanitária separadamente.",
+      "evidence_limit": "Descontinuação conforme relatório existente, não revalidada externamente nesta rodada. Não há confirmação de estoque residual nem relato de recolhimento no caso.",
       "status": "awaiting_user"
     }
   ]
