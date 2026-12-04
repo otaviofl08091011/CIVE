@@ -1,0 +1,108 @@
+{
+  "gtin": "7896382708442",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Verzenios 50 mg 30 Comprimidos Revestidos",
+  "aliases": [
+    "Verzenios 50 mg 30 comprimidos",
+    "Verzenios abemaciclibe 50 mg x 30"
+  ],
+  "manufacturer": {
+    "registration_holder": "Eli Lilly do Brasil Ltda.",
+    "manufacturing_site": null
+  },
+  "registration": {
+    "ms": "1126001990018",
+    "ggrem": "507619060021902",
+    "status": "ativo segundo fontes secundárias; consulta direta pendente"
+  },
+  "market": "BR",
+  "market_status": {
+    "status": "listado pelo titular e anunciado comercialmente",
+    "stock_verified": false
+  },
+  "classification": {
+    "category": "medicamento",
+    "perishable": false,
+    "criterion": "Comprimido estável em temperatura ambiente, sem exigência de cadeia fria; controle de vencimento obrigatório, não equivale a ausência de validade.",
+    "expiry_control_required": true,
+    "nominal_shelf_life_months": 36,
+    "storage": "15–30 °C, embalagem original",
+    "lot_expiry": null,
+    "after_opening": null,
+    "packaging": "caixa com blister alumínio/alumínio, 30 comprimidos revestidos"
+  },
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
+    "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VERITAS/r0002.json",
+    "sha": "fe7a1b431115b206dd57a52f2b0ca72ac6d34040"
+  },
+  "source_line": 4,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "strategy": "Revalidar GTIN e registro em fontes comerciais distintas, catálogo do titular e bula profissional; estruturar gates e datas.",
+  "reason": "Snapshot e fontes concordam em marca, dose, forma e quantidade. Título legado preservado. Registro atual apenas corroborado por fontes secundárias.",
+  "next_action": "VERITAS revisar hashes e evidências; confirmar situação regulatória diretamente na Anvisa e unidade fabril específica; VISUS verificar imagem e direitos.",
+  "blockers": [
+    "consulta regulatória direta pendente",
+    "unidade fabril específica não confirmada",
+    "estoque físico não verificado",
+    "imagem, direitos e auditoria pendentes"
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "calibration": {
+    "case_id": "CIVE-PROVAO-001",
+    "similarities": "Nome comercial e forma identificam produto; fabricante redundante no título.",
+    "differences": "Comprimidos em blister, não creme em bisnaga; material preservado em metadados, quantidade e dose no título.",
+    "scope": "Referência de título apenas, sem aprovação nova nem evidência factual."
+  },
+  "evidence": [
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-50-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708442",
+      "publisher_group": "Sara",
+      "fact": "GTIN 7896382708442, registro 1126001990018, abemaciclibe 50 mg, 30 comprimidos revestidos, oral, 15–30 °C.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.agillemed.com.br/verzenios-50mg-cx-30-comp-rev",
+      "publisher_group": "Agille",
+      "fact": "Mesmo GTIN, registro e quantidade; anúncio indica disponibilidade em um dia útil, não estoque físico verificado.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Eli Lilly",
+      "fact": "Catálogo brasileiro datado de outubro de 2026 lista Verzenios (abemaciclibe).",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://bula.gratis/eli_lilly_do_brasil_ltda/1/verzenios/profissional",
+      "publisher_group": "Eli Lilly (bula reproduzida)",
+      "fact": "Validade nominal 36 meses em embalagem original a 15–30 °C; lote e vencimento na embalagem; comprimido de 50 mg oval bege.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/verzenios-50-mg-comprimido-revestido-x30-eli-507619060021902/",
+      "publisher_group": "Olho no Remédio (dados Anvisa)",
+      "fact": "Registro 1126001990018, EAN exato, caixa com blister alumínio/alumínio, registro indicado ativo até março de 2029; fonte secundária.",
+      "observed_at": "2026-12-04"
+    },
+    {
+      "url": "https://precoremedio.com/med/verzenios-50-mg-com-rev-ct-bl-al-al-x-30",
+      "publisher_group": "Preço Remédio (dados CMED)",
+      "fact": "Tabela de 12/09/2026 reproduz registro ativo, EAN exato e apresentação; não independente da base regulatória anterior.",
+      "observed_at": "2026-12-04"
+    }
+  ]
+}
