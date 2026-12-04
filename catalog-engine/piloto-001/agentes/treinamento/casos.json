@@ -103,6 +103,30 @@
       "source_page": "https://www.sampharma.com.br/cibinqo-100mg-com-30-comprimidos-revestidos-213-pfizer-7891045164559",
       "proposal": "Manter a referência comercial como candidata de pesquisa e continuar procurando imagem original inspecionável; não confirmar identidade fotográfica apenas pelo EAN da página.",
       "evidence_limit": "Caso extraído dos relatórios reais; sem inspeção adicional desta imagem. Dimensões e direitos também não verificados.",
+      "status": "owner_evaluated",
+      "owner_decision": "require_visual_inspection_and_record_divergent_codes"
+    },
+    {
+      "case_id": "CIVE-PROVAO-006",
+      "role": "VERITAS",
+      "gtin": "7896016808197",
+      "category": "medicamento",
+      "task": "Arbitrar conflito entre via de administração em anúncio comercial e apresentação documentada.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+          "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/VERITAS/7896016808197.json",
+          "sha": "6ad6a5341c49615ce88db4c5348b87d4b834b27c"
+        }
+      ],
+      "identified_issue": "Segundo VERITAS, uma página comercial descreve uso intravenoso em anúncio de Orencia SC 125 mg/mL, 4 seringas de 1 mL, enquanto CMED e bula citados indicam via subcutânea. Divergência de via de administração é relevante à identidade.",
+      "proposed_title": "Medicamento Orencia 125 mg/mL Solução Injetável Subcutânea 4 Seringas Preenchidas de 1 mL com Dispositivo UltraSafe Passive e Extensores de Apoio",
+      "conflicting_source": "https://integralmed.com.br/loja/ortopedia/orencia-sc-125mg-ml-caixa-com-4-seringas-preenchidas-com-solucao-de-uso-intravenoso-dispositivo-ultrasafe-extensores-de-apoio/",
+      "proposal": "Manter via subcutânea conforme fontes documentais citadas, registrar divergência do varejista e não usar o anúncio conflitante como comprovação de identidade; investigar se necessário.",
+      "evidence_limit": "Caso dos relatórios existentes; sem nova verificação externa. Não é orientação de administração de medicamento. Não há segundo EAN divergente documentado neste caso.",
       "status": "awaiting_user"
     }
   ]
