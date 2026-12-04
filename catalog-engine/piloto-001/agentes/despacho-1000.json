@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T02:25:55.577Z",
+  "generated_at": "2026-12-04T02:27:01.601Z",
   "worklist": {
     "NOMEN": [
       {
@@ -48,36 +48,36 @@
         "last_audit": null
       },
       {
-        "gtin": "7891106000956",
-        "source_line": 2,
+        "gtin": "7896016808197",
+        "source_line": 3,
         "due": "2026-12-03T20:17:24.284Z",
         "retry": true,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/NOMEN/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "attempt": 1,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
-            "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+            "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
           },
-          "reason": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada."
+          "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
         },
         "peer_task": {
           "ticket": "r0002",
           "attempt": 2,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
-            "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
+            "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
           },
-          "reason": "Pesquisar embalagem brasileira histórica de 40 g com concentração/versão identificável, inspeção visual, resolução e autorização de uso; não repetir fotografia divergente."
+          "reason": "Localizar imagem brasileira exata de quatro seringas e acessórios; verificar embalagem, resolução original e licença; rejeitar imagem estrangeira."
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
-          "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+          "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
         }
       }
     ],
