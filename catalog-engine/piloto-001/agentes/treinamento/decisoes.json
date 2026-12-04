@@ -28,6 +28,20 @@
         "Considerar a equivalência documentada entre concentração do sal e da base como possível explicação de divergências numéricas, em vez de rejeitar automaticamente."
       ],
       "limits": "Usuário aceitou correspondência no cenário apresentado, sem justificar. Não inferir tolerância geral a concentrações diferentes; confirmar a substância e a equivalência em fonte oficial e a identidade exata da apresentação. A leitura visual da embalagem e os direitos e dimensões continuam não comprovados. Não alterar gates ou fila."
+    },
+    {
+      "case_id": "CIVE-PROVAO-003",
+      "role": "NOMEN",
+      "gtin": "7891045164542",
+      "decision": "keep_title_without_post_opening_expiry",
+      "approved_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
+      "owner_justification": "Essa questão de duração apos a abertura do produto não é com a gente, isso é informado pelo vendedor ou farmaceutico ou deve estar na propria embalagem.",
+      "recorded_date": "2026-12-04",
+      "scope": "catalog_title_and_post_opening_expiry_feature",
+      "derived_guidance": [
+        "Não inserir prazo após abertura no título ou exigir seu registro como campo do catálogo CIVE. Priorizar identificação comercial e validade do lote fechado."
+      ],
+      "limits": "Decisão de escopo do catálogo; não implica que o prazo após abertura seja irrelevante para uso seguro, nem autoriza contrariar a bula, omitir alertas obrigatórios, alterar registros históricos, ou modificar regras de produção sem revisão."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
