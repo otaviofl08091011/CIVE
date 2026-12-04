@@ -185,6 +185,20 @@
         "Rejeitar produto danificado; manter visibilidade suficiente para confirmar identidade."
       ],
       "limits": "Escopo do caso: contribuições de lojas. Não inferir automaticamente mudança do padrão de pesquisa de imagens externas. Preservar autorização de compartilhamento e proteção de dados privados; não publicar imagem que exponha dados pessoais ou impeça confirmação do produto. Nenhuma foto real validada ou implementação em produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-012",
+      "role": "VISUS",
+      "gtin": "7896382708497",
+      "decision": "allow_authorized_external_photo_with_nonuniform_background",
+      "owner_justification": "Pode utilizar",
+      "recorded_date": "2026-12-04",
+      "scope": "external_photo_visual_calibration",
+      "derived_guidance": [
+        "Aplicar também às fotografias externas autorizadas a tolerância estética: prateleiras e outros produtos ao fundo não impedem uso se o produto correto estiver intacto e identificável.",
+        "Não exigir fundo branco ou preto como condição obrigatória neste cenário."
+      ],
+      "limits": "O proprietário autorizou o uso; não especificou se deve continuar procurando imagem esteticamente superior. Manter identidade, inspeção visual, integridade, legibilidade, autorização de reutilização e proteção de dados. Nenhuma fotografia real validada ou alteração de produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
