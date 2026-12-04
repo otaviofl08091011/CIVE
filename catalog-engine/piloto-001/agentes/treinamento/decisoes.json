@@ -42,6 +42,20 @@
         "Não inserir prazo após abertura no título ou exigir seu registro como campo do catálogo CIVE. Priorizar identificação comercial e validade do lote fechado."
       ],
       "limits": "Decisão de escopo do catálogo; não implica que o prazo após abertura seja irrelevante para uso seguro, nem autoriza contrariar a bula, omitir alertas obrigatórios, alterar registros históricos, ou modificar regras de produção sem revisão."
+    },
+    {
+      "case_id": "CIVE-PROVAO-004",
+      "role": "VISUS",
+      "gtin": "7896016808197",
+      "decision": "accept_foreign_packaging_only_with_exact_equivalence",
+      "owner_justification": "O angulo e o texto não muda muita coisa, o mais preocupante é se corresponde ao brasileiro.",
+      "recorded_date": "2026-12-04",
+      "scope": "photo_identity_and_visual_calibration",
+      "derived_guidance": [
+        "Idioma estrangeiro e ângulo elevado não são motivos automáticos de rejeição quando a apresentação brasileira correspondente é comprovadamente equivalente e a foto permanece inteligível, inteira e adequada.",
+        "Priorizar comprovação de identidade exata: formulação, dose, quantidade, forma e dispositivo/acessórios quando relevantes."
+      ],
+      "limits": "A equivalência desta candidata ainda não foi comprovada; não declarar aprovação definitiva, não dispensar resolução, integridade, legibilidade ou direitos, e não alterar gates/produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
