@@ -284,6 +284,33 @@
         "Preservar evidência de prazo nominal quando necessário para comprovar validade; não inventar data de lote."
       ],
       "limits": "Aprovação da proposta revisada, não de condições de armazenamento ou segurança física, nem dos demais gates do produto Orencia. Mudança operacional ainda não implementada; nenhuma alteração na produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "role": "NOMEN",
+      "gtin": "7891317181611",
+      "decision": "separate_confirmed_distinct_products_and_block_gtin_identity_conflicts",
+      "owner_justification": "São os mesmos produtos? Se for, tudo bem escolher o titulo pelos documentos fiscais, se foram produtos diferentes, é um titulo vai pra qual ele condiz e outro vai pro outro que ele condiz, se não condizer, ele não recebe titulo nenhum e não é aprovado, são dois codigos de barras diferentes? Por que se for, tudo bem, se não for, for um codigo de barras pra 2 produtos, ele não é aprovado, pq 2 produtos não podem ter o mesmo codigo de barras, e isso deve ser analisado manualmente",
+      "recorded_date": "2026-12-04",
+      "scope": "title_identity_and_gtin_collision_manual_review",
+      "approved_titles": [
+        {
+          "gtin": "7891317181611",
+          "title": "Medicamento Filinar 10 mg/mL Xarope Adulto 120 mL + Copo Dosador"
+        },
+        {
+          "gtin": "7891317485153",
+          "title": "Medicamento Filinar G 5 mg/mL Gel Oral 120 mL + Colher Dosadora"
+        }
+      ],
+      "derived_guidance": [
+        "Se fontes divergem apenas no nome do mesmo produto comprovado, aceitar nomenclatura respaldada por documentos fiscais.",
+        "Produtos distintos com GTINs distintos recebem exclusivamente os títulos que correspondem a cada identidade comprovada.",
+        "Se título não corresponder à identidade, não atribuir título aprovado nem aprovar cadastro.",
+        "Se um GTIN estiver efetivamente associado a duas identidades distintas ou o conflito de identidade permanecer inconclusivo, bloquear aprovação automática e encaminhar para análise manual; preservar evidências conflitantes.",
+        "Manter regra do caso 007: múltiplos GTINs para um único produto comprovadamente idêntico são permitidos."
+      ],
+      "limits": "A aprovação é condicional à distinção documental dos dois produtos, sustentada pelos relatórios NOMEN existentes; anúncio isolado com nome divergente não prova colisão real de GTIN. Não há revalidação externa, aprovação integral ou alteração na produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
