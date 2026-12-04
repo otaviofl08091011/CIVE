@@ -370,6 +370,31 @@
       "identified_issue": "Relatórios NOMEN usam classificação de perecibilidade inconsistente: Aglucose não refrigerado sujeito a vencimento, Verzenios perishable=false com expiry_policy=required e Cibinqo ambient_temperature_expiry_control. Todos informam conservação 15–30 °C; ausência de refrigeração não equivale à ausência de validade.",
       "proposal": "Separar obrigatoriedade de controle de validade da classificação operacional de perecibilidade e conservação. Padronizar para os três como validade obrigatória e conservação ambiente, com vencimento real informado por lote pela loja. Definir com proprietário se rótulo perecível deve incluir todo produto sujeito a vencimento ou apenas os de deterioração rápida.",
       "evidence_limit": "Dados de conservação são dos relatórios existentes; não revalidados externamente. Não assumir prazo de validade de lote a partir do prazo nominal. Não alterar regras de produção.",
+      "status": "owner_evaluated",
+      "owner_decision": "classify_as_perishable_if_has_expiry"
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "role": "VERITAS",
+      "gtin": "7896016808197",
+      "category": "medicamento",
+      "task": "Delimitar tratamento de pendências documentais sobre conservação quando existência de validade está confirmada.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+          "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+        },
+        {
+          "path": "catalog-engine/piloto-001/cmed-candidatos.csv",
+          "sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+          "lines": [
+            3
+          ]
+        }
+      ],
+      "identified_issue": "Auditoria real mantém classificação pendente e exige confirmação de conservação para Orencia. Snapshot marca expiry_policy required, mas a auditoria ainda não confirmou classificação. A regra recém-aprovada separa validade de conservação; é necessário definir se ausência de dados de armazenamento deve bloquear cadastro quando existência de validade e identidade forem confirmadas.",
+      "proposal": "Se presença de validade impressa for comprovada e demais requisitos de identidade/cadastro estiverem aprovados, classificar como perecível e não bloquear por ausência de temperatura de armazenamento; preservar pendências factuais sem inventar datas ou condições de conservação.",
+      "evidence_limit": "Relatório real ainda pendente de atualização textual. Cenário de identidade e validade comprovadas é condição hipotética para a decisão; não afirmar que todas as verificações deste produto já foram concluídas.",
       "status": "awaiting_user"
     }
   ]
