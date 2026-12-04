@@ -153,6 +153,40 @@
       "identified_issue": "O snapshot CMED guarda um EAN principal por linha e outros EANs nas notas. Aglucose 50 mg x30 possui 7894916503754 e 7896004771793; Aglucose 100 mg x30 possui 7894916503761 e 7896004771809. O título do NOMEN 100 mg identifica a dose, mas o relatório não valida o segundo código. Risco de perder códigos alternativos ou fundir dosagens.",
       "proposal": "Manter dois produtos distintos por dose; registrar os dois códigos de cada apresentação como candidatos a vínculo e confirmar o segundo EAN e a imagem correspondente antes de validar a associação compartilhada.",
       "evidence_limit": "Os quatro EANs estão no snapshot real; não houve nova confirmação externa do segundo código nem de fotografia neste caso. Não inventar discrepância entre farmácias.",
+      "status": "owner_evaluated",
+      "owner_decision": "approve_multiple_barcodes_same_product_same_photo"
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "role": "VISUS",
+      "gtin": "7896382708497",
+      "category": "medicamento",
+      "task": "Avaliar reutilização de fotografia de apresentação de 30 unidades para cadastro de 60 unidades.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+          "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+          "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+        }
+      ],
+      "identified_issue": "As duas apresentações reais de Verzenios têm mesma marca e dose, 150 mg, mas quantidades e registros distintos (30 e 60 comprimidos). Reutilizar a fotografia de 30 no cadastro de 60 poderia identificar a quantidade errada.",
+      "products": [
+        {
+          "title": "Medicamento Verzenios 150 mg 30 comprimidos revestidos",
+          "gtin": "7896382708480",
+          "registration": "1126001990050"
+        },
+        {
+          "title": "Medicamento Verzenios 150 mg 60 comprimidos revestidos",
+          "gtin": "7896382708497",
+          "registration": "1126001990069"
+        }
+      ],
+      "proposal": "Manter dois cadastros e buscar fotografias que correspondam a cada quantidade. Avaliar com o proprietário se foto da apresentação de 30 unidades pode servir provisoriamente para a de 60.",
+      "evidence_limit": "As duas apresentações e códigos constam nos relatórios reais. O cenário de reaproveitamento é um teste de decisão, não uma ocorrência fotográfica confirmada; relatórios legados VISUS consultados não encontrados. Não declarar foto verificada.",
       "status": "awaiting_user"
     }
   ]
