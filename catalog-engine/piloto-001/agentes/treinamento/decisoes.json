@@ -199,6 +199,20 @@
         "Não exigir fundo branco ou preto como condição obrigatória neste cenário."
       ],
       "limits": "O proprietário autorizou o uso; não especificou se deve continuar procurando imagem esteticamente superior. Manter identidade, inspeção visual, integridade, legibilidade, autorização de reutilização e proteção de dados. Nenhuma fotografia real validada ou alteração de produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-013",
+      "role": "VERITAS",
+      "gtin": "7896382708466",
+      "decision": "approve_catalog_text_availability_without_validated_photo",
+      "owner_justification": "Perfeito, faça assim",
+      "recorded_date": "2026-12-04",
+      "scope": "catalog_availability_and_partial_approval",
+      "derived_guidance": [
+        "Permitir disponibilização no catálogo global dos produtos com dados textuais e demais requisitos de cadastro aprovados independentemente, mesmo sem fotografia validada.",
+        "Manter a tarefa de fotografia pendente e permitir contribuição de lojas; separar aprovação textual, disponibilidade no catálogo e conclusão integral da pesquisa."
+      ],
+      "limits": "Não declarar fotografia aprovada, não dispensar verificações de identidade e outros requisitos, não confundir disponibilidade no catálogo com estoque de loja. Implementação no redutor e aplicativo ainda pendente; nenhuma publicação em produção nesta rodada."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
