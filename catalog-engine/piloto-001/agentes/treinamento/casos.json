@@ -455,6 +455,28 @@
       "identified_issue": "O relatório NOMEN de Filinar xarope 10 mg/mL registra categoria Similar no snapshot e em fonte derivada de dados Anvisa, enquanto anúncio Drogaria MN informa categoria Referência. Identidade, concentração, forma, volume e GTIN têm evidência convergente; consulta regulatória direta ainda pendente.",
       "proposal": "Não incluir categoria regulatória similar/referência no título nem exigir resolução dessa divergência como condição de aprovação do cadastro quando identidade, validade e demais requisitos necessários estiverem independentemente comprovados. Preservar a divergência em evidências, não apresentar classificação regulatória inconclusiva como fato; se afetar a identidade ou houver restrição sanitária, encaminhar revisão.",
       "evidence_limit": "Divergência registrada no relatório real, não revalidada externamente nesta rodada. A proposta não dispensa confirmação de identidade nem autoriza venda ou uso.",
+      "status": "owner_evaluated",
+      "owner_decision": "regulatory_category_not_required_for_commercial_catalog"
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "role": "NOMEN",
+      "gtin": "7896658047084",
+      "category": "medicamento",
+      "task": "Definir se capacidade de acessório dosador deve constar no título comercial.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/cmed-candidatos.csv",
+          "sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+          "lines": [
+            20,
+            22
+          ]
+        }
+      ],
+      "identified_issue": "A base piloto registra Melysse 10 mg/mL xarope 120 mL + copo de 10 mL (GTIN 7896658047084) e variante 60 mL + copo de 10 mL (GTIN 7896658046919). Capacidade do copo é distinta do volume do medicamento e aparece explicitamente na descrição bruta. Dúvida de padronização, não conflito factual detectado.",
+      "proposal": "Usar Medicamento Melysse 10 mg/mL Xarope 120 mL + Copo Dosador, omitindo capacidade do copo no título por não diferenciar as apresentações observadas; manter capacidade em evidência e volume do frasco explícito. Avaliar se proprietário prefere incluir capacidade do copo.",
+      "evidence_limit": "Linhas reais do snapshot candidato; relatório NOMEN específico ainda não localizado. Título é proposta preliminar, não identidade verificada nem cadastro aprovado.",
       "status": "awaiting_user"
     }
   ]
