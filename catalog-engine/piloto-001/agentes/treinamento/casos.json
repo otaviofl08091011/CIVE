@@ -207,6 +207,42 @@
       "conflicting_source": "https://bula.com.br/drogal/p/filinar-g-5mgml-gel-frasco-com-130-ml-7891317485153",
       "proposal": "Manter 120 mL conforme documentação e registrar 130 mL como divergência comercial não confirmada, sem criar novo cadastro ou alterar quantidade por conta do anúncio.",
       "evidence_limit": "Caso real extraído do relatório NOMEN; fontes externas não revalidadas nesta rodada. Foto não avaliada.",
+      "status": "owner_evaluated",
+      "owner_decision": "approve_120ml_and_dosing_spoon"
+    },
+    {
+      "case_id": "CIVE-PROVAO-010",
+      "role": "VISUS",
+      "gtin": "7891045164566",
+      "category": "medicamento",
+      "task": "Delimitar se a exceção de fotografia alternativa para quantidade se estende a concentrações diferentes.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+          "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0001.json",
+          "sha": "928437906f9eea2184e44f2e2b007509e36c835d"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+          "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+        }
+      ],
+      "identified_issue": "Cibinqo 100 mg x30 e 200 mg x30 têm nome, forma e quantidade iguais, mas concentrações e GTINs distintos. O relatório VISUS de 100 mg não conseguiu inspecionar foto e alerta contra usar variantes de 50/200 mg como equivalentes.",
+      "products": [
+        {
+          "title": "Medicamento Cibinqo 100 mg 30 comprimidos revestidos",
+          "gtin": "7891045164559"
+        },
+        {
+          "title": "Medicamento Cibinqo 200 mg 30 comprimidos revestidos",
+          "gtin": "7891045164566"
+        }
+      ],
+      "proposal": "Não reutilizar foto que exiba outra concentração, mesmo após 5–6 tentativas; se faltar foto exata, manter campo sem foto ou placeholder neutro, sem misturar doses.",
+      "evidence_limit": "Apresentações e ausência de imagem inspecionada de 100 mg são reais. A hipótese de encontrar somente fotografia de 100 mg para a versão 200 mg é um teste de calibração, não ocorrência observada. Nenhuma fotografia validada.",
       "status": "awaiting_user"
     }
   ]
