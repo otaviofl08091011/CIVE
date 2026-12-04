@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "purpose": "Calibração por decisões explícitas do proprietário; exemplos recuperáveis, não fine-tuning",
   "scope": "staging",
   "decision_file": "catalog-engine/piloto-001/agentes/treinamento/decisoes.json",
@@ -11,6 +11,15 @@
     "Se o usuário rejeitar, registrar motivo e correção pedida; se dúvida, registrar inconclusivo, não rejeição definitiva.",
     "Revisões posteriores preservam histórico e substituem decisão somente por aprovação explícita.",
     "Não contam como produtos resolvidos nem alteram fila. Casos de treinamento não são autorização de uso de imagens.",
-    "Usar casos aprovados/rejeitados como exemplos few-shot; separar futuramente casos inéditos de validação e medir concordância, falsos positivos, falsos negativos e devoluções."
+    "Usar casos aprovados/rejeitados como exemplos few-shot; separar futuramente casos inéditos de validação e medir concordância, falsos positivos, falsos negativos e devoluções.",
+    "Em todo caso do provão, apresentar explicitamente o problema, a incongruência ou a dúvida encontrada, com os fatos/evidências que a sustentam e o que está em avaliação. Se nenhum problema foi detectado, declarar isso; não inventar defeitos. Distinguir omissão de padronização de divergência factual confirmada."
+  ],
+  "case_presentation": [
+    "Identificador e competência",
+    "Produto e fatos verificados",
+    "Problema ou incongruência encontrada (ou nenhum identificado)",
+    "Evidências e limites",
+    "Proposta em avaliação",
+    "Decisão do proprietário e justificativa"
   ]
 }
