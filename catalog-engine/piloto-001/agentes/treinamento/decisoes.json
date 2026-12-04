@@ -131,6 +131,21 @@
         "Após aproximadamente 5–6 buscas efetivas e distintas sem sucesso, aceitar permanência da foto alternativa; substituir pela exata quando localizada."
       ],
       "limits": "Não registrar imagem de quantidade diferente como correspondência exata. Identificar claramente como ilustrativa/de outra quantidade para evitar induzir a erro; manter registro de tentativas e possibilidade de substituição. Não estender a dose, formulação ou via distintas. Direitos, inspeção, legibilidade e resolução continuam exigidos. Implementação de estados e gates exige revisão técnica; nenhum produto ou fotografia aprovado definitivamente nesta rodada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-009",
+      "role": "VERITAS",
+      "gtin": "7891317485153",
+      "decision": "approve_120ml_and_dosing_spoon",
+      "approved_title": "Medicamento Filinar G 5 mg/mL Gel Oral 120 mL + Colher Dosadora",
+      "owner_justification": "Perfeito, se tiver colher dosadora, ta mais do que permitido",
+      "recorded_date": "2026-12-04",
+      "scope": "title_and_source_conflict_calibration",
+      "derived_guidance": [
+        "Preservar 120 mL quando sustentado por documentação; registrar 130 mL como divergência comercial não comprovada, sem criar novo cadastro sem evidência.",
+        "É permitido informar colher dosadora no título quando ela efetivamente acompanha o produto."
+      ],
+      "limits": "Não generalizar como exigência de listar todos os acessórios. Confirmar o conteúdo da embalagem e a identidade exata; não alterar produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
