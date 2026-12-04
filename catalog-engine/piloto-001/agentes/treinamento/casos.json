@@ -79,6 +79,30 @@
       "image_reference": "https://www.sefh.es/administrador/catalogo-medicamentos/imagenes/publicado/orencia-jeringa.jpg",
       "proposal": "Rejeitar candidata e buscar fotografia da apresentação brasileira exata, com quatro seringas preenchidas de 1 mL e acessórios correspondentes.",
       "evidence_limit": "Observações visuais do relatório existente, sem nova inspeção nesta rodada; dimensões e direitos não comprovados. Aprovação de idioma/enquadramento não equivale a comprovação de identidade.",
+      "status": "owner_evaluated",
+      "owner_decision": "accept_foreign_packaging_only_with_exact_equivalence"
+    },
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "role": "VISUS",
+      "gtin": "7891045164559",
+      "category": "medicamento",
+      "task": "Avaliar evidência documental de fotografia sem inspeção efetiva dos pixels.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+          "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+          "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+        }
+      ],
+      "identified_issue": "O EAN e a apresentação 100 mg x30 coincidem em páginas comerciais, mas VISUS encontrou apenas descrições textuais da imagem e não inspecionou os pixels. Não há URL original de fotografia verificada. Há variantes 50 e 200 mg.",
+      "proposed_title": "Medicamento Cibinqo 100 mg 30 comprimidos revestidos",
+      "source_page": "https://www.sampharma.com.br/cibinqo-100mg-com-30-comprimidos-revestidos-213-pfizer-7891045164559",
+      "proposal": "Manter a referência comercial como candidata de pesquisa e continuar procurando imagem original inspecionável; não confirmar identidade fotográfica apenas pelo EAN da página.",
+      "evidence_limit": "Caso extraído dos relatórios reais; sem inspeção adicional desta imagem. Dimensões e direitos também não verificados.",
       "status": "awaiting_user"
     }
   ]
