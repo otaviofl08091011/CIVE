@@ -419,6 +419,24 @@
       "proposed_title": "Medicamento Filinar 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
       "proposal": "Preservar Filinar sem G no título do xarope, manter Filinar G gel como produto distinto, registrar a divergência comercial como evidência rejeitada para nomenclatura, sem incluir Filinar G como alias do xarope; conservar copo dosador comprovado.",
       "evidence_limit": "Caso extraído de relatórios reais NOMEN, fontes externas não revalidadas nesta rodada. Nenhuma identidade fotográfica ou aprovação integral afirmada.",
+      "status": "owner_evaluated",
+      "owner_decision": "separate_confirmed_distinct_products_and_block_gtin_identity_conflicts"
+    },
+    {
+      "case_id": "CIVE-PROVAO-019",
+      "role": "NOMEN",
+      "gtin": "7891317181611",
+      "category": "medicamento",
+      "task": "Padronizar concentração equivalente expressa em unidades diferentes no título.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181611/NOMEN/r0001.json",
+          "sha": "eca44dd11f0c6dee82507636b81e3fae82e30954"
+        }
+      ],
+      "identified_issue": "Relatório NOMEN registra Filinar xarope adulto como 10 mg/mL no documento fiscal e 50 mg/5 mL na bula transcrita. As expressões são matematicamente equivalentes para mesma substância e apresentação; não constituem por si só divergência de dose. O relatório mantém a segunda expressão como alias.",
+      "proposal": "Usar no título a concentração de 10 mg/mL respaldada pelos documentos fiscais, registrar 50 mg/5 mL como alias de pesquisa quando equivalência e identidade estiverem comprovadas, sem criar outro cadastro. Avaliar se proprietário prefere priorizar expressão da embalagem ou unidade padronizada quando equivalentes.",
+      "evidence_limit": "Expressões e alias constam no relatório real. A apresentação gráfica exata da embalagem não foi inspecionada nem revalidada externamente. Não generalizar equivalência a substâncias, formas ou apresentações distintas.",
       "status": "awaiting_user"
     }
   ]
