@@ -227,6 +227,20 @@
         "Não exigir comprovação de estoque comercial em tempo real; registrar desabastecimento documentado sem afirmar disponibilidade física."
       ],
       "limits": "Aprovação da política de cadastro, não de estoque, situação sanitária ou produto específico sem demais verificações. Não altera produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-015",
+      "role": "VERITAS",
+      "gtin": "7891106000956",
+      "decision": "retain_discontinued_products_in_catalog",
+      "owner_justification": "Mantenha ainda sim, pq ainda pode ter ele em algum lugar",
+      "recorded_date": "2026-12-04",
+      "scope": "catalog_eligibility_discontinued_products",
+      "derived_guidance": [
+        "Manter produtos definitivamente descontinuados elegíveis ao catálogo global, pois podem existir unidades remanescentes que necessitam de identificação e controle de validade.",
+        "Registrar a descontinuação documentada como informação interna, sem mudar o título nem exigir estoque comercial atual."
+      ],
+      "limits": "Não equivale a autorização de venda ou uso, confirmação de estoque ou liberação de produto sujeito a recolhimento sanitário. Demais requisitos de identidade e cadastro permanecem; não altera produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
