@@ -243,6 +243,24 @@
       ],
       "proposal": "Não reutilizar foto que exiba outra concentração, mesmo após 5–6 tentativas; se faltar foto exata, manter campo sem foto ou placeholder neutro, sem misturar doses.",
       "evidence_limit": "Apresentações e ausência de imagem inspecionada de 100 mg são reais. A hipótese de encontrar somente fotografia de 100 mg para a versão 200 mg é um teste de calibração, não ocorrência observada. Nenhuma fotografia validada.",
+      "status": "owner_evaluated",
+      "owner_decision": "no_cross_dose_photo_and_global_store_photo_contribution"
+    },
+    {
+      "case_id": "CIVE-PROVAO-011",
+      "role": "VISUS",
+      "gtin": "7891106000956",
+      "category": "medicamento",
+      "task": "Definir padrão visual para fotografia colaborativa enviada por uma loja quando catálogo global ainda não possui foto validada.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0002.json",
+          "sha": "7e0cdc40c4679a5ef6b1e0cd01d9dcf1aaf019f3"
+        }
+      ],
+      "identified_issue": "Relatório real de Baycuten N 40 g ainda não tem fotografia nova verificável. Cenário de calibração: loja envia foto própria, produto exato legível e inteiro, mas fundo contém prateleira e mão segurando a caixa. Deve ser avaliada a tolerância estética para colaboração global.",
+      "proposal": "Aceitar no cadastro local quando adequada e autorizada; publicar globalmente apenas após confirmação de identidade, autorização de uso compartilhado e inspeção, com tratamento de fundo ou nova foto quando necessário.",
+      "evidence_limit": "Ausência de nova fotografia verificável consta do relatório real. Foto da loja descrita é hipotética; nenhuma contribuição real foi recebida ou examinada. Não alterar dados das lojas.",
       "status": "awaiting_user"
     }
   ]
