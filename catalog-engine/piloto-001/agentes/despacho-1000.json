@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T05:27:04.328Z",
+  "generated_at": "2026-12-04T05:34:12.591Z",
   "worklist": {
     "NOMEN": [
       {
@@ -83,13 +83,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7896382708510",
-        "source_line": 9,
+        "gtin": "7891045164542",
+        "source_line": 10,
         "due": "2026-12-03T11:25:24-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -105,13 +105,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7891045164542",
-        "source_line": 10,
-        "due": "2026-12-03T11:25:24-03:00",
+        "gtin": "7891045164559",
+        "source_line": 11,
+        "due": "2026-12-03T12:25:51-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -160,6 +160,40 @@
         }
       }
     ],
-    "VERITAS": []
+    "VERITAS": [
+      {
+        "gtin": "7896382708510",
+        "source_line": 9,
+        "due": "2026-12-03T11:25:24-03:00",
+        "retry": false,
+        "round": 1,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/NOMEN/r0001.json",
+            "sha": "ac27853a1a11903ed0b9d88a5475f1b91a913952"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
+            "sha": "d7d3d35ed66e033ccbcea81c685655e02c84b193"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          },
+          "VISUS": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          }
+        },
+        "last_audit": null,
+        "blockers": []
+      }
+    ]
   }
 }
