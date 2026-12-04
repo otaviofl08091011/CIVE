@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T13:27:20.372Z",
+  "generated_at": "2026-12-04T15:30:00.232Z",
   "worklist": {
     "NOMEN": [
       {
@@ -116,36 +116,35 @@
         "last_audit": null
       },
       {
-        "gtin": "7896016808197",
-        "source_line": 3,
+        "gtin": "7896382708466",
+        "source_line": 5,
         "due": "2026-12-03T20:17:24.284Z",
         "retry": true,
         "ticket": "r0002",
         "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0002.json",
         "task": {
           "ticket": "r0002",
           "attempt": 2,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
-            "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+            "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
           },
-          "reason": "Localizar imagem brasileira exata de quatro seringas e acessórios; verificar embalagem, resolução original e licença; rejeitar imagem estrangeira."
+          "reason": "Buscar embalagem brasileira 100 mg com 30 comprimidos em fontes novas, incluindo Drogasil/Agille ou acervo oficial, verificar visualmente foto integral e obter autorização de reutilização."
         },
         "peer_task": {
           "ticket": "r0001",
+          "status": "confirmed",
           "attempt": 1,
-          "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
-            "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
-          },
-          "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+            "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+          }
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
-          "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0001.json",
+          "sha": "7b3b2d59a0c88e0de0d85ccbf37722bd598d3243"
         }
       }
     ],
