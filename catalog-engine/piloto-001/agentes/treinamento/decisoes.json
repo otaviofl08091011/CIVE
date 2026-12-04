@@ -86,6 +86,36 @@
         "Omitir via de administração e descrição extensa de dispositivos/acessórios no título deste caso quando não necessárias para distinguir a apresentação; preservar os dados verificados nos metadados."
       ],
       "limits": "Não inferir equivalência clínica entre apresentações SC e IV, nem fundir SKUs diferentes. A via e acessórios verificados continuam relevantes para identificação e auditoria; omissão no título não autoriza alterar fatos, dispensar evidências ou modificar produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-007",
+      "role": "VERITAS",
+      "gtin": "7894916503761",
+      "decision": "approve_multiple_barcodes_same_product_same_photo",
+      "owner_justification": "Perfeito, pode fazer isso daí, manter dois códigos de barras para o mesmo, no caso, dois códigos de barra para cada produto. Se os dois códigos de barras condizem ao mesmo produto, então eles podem ser anexados ao mesmo produto. Não tem problema. E a mesma foto",
+      "recorded_date": "2026-12-04",
+      "scope": "catalog_identity_and_barcode_mapping",
+      "approved_groups": [
+        {
+          "title": "Medicamento Aglucose 50 mg 30 comprimidos",
+          "candidate_gtins": [
+            "7894916503754",
+            "7896004771793"
+          ]
+        },
+        {
+          "title": "Medicamento Aglucose 100 mg 30 comprimidos",
+          "candidate_gtins": [
+            "7894916503761",
+            "7896004771809"
+          ]
+        }
+      ],
+      "derived_guidance": [
+        "Quando dois ou mais GTINs correspondem comprovadamente ao mesmo produto e apresentação, associá-los a um único cadastro e à mesma fotografia correspondente.",
+        "Manter separadas apresentações de dosagem distinta."
+      ],
+      "limits": "Aprovação do modelo de associação, condicionada à comprovação da identidade de cada código e adequação da foto. Não confirma os códigos alternativos nem a foto desta candidata por si só; implementação técnica e gates continuam pendentes. Nenhuma alteração na produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
