@@ -344,6 +344,32 @@
       "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
       "proposal": "Manter produtos descontinuados elegíveis ao catálogo para identificar unidades remanescentes, após validação dos demais requisitos; registrar condição de descontinuação sem afirmar estoque ou autorização de venda. Tratar eventual recolhimento ou restrição sanitária separadamente.",
       "evidence_limit": "Descontinuação conforme relatório existente, não revalidada externamente nesta rodada. Não há confirmação de estoque residual nem relato de recolhimento no caso.",
+      "status": "owner_evaluated",
+      "owner_decision": "retain_discontinued_products_in_catalog"
+    },
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "role": "NOMEN",
+      "gtin": "7894916503761",
+      "category": "medicamento",
+      "task": "Padronizar classificação de perecibilidade e controle de vencimento de medicamentos conservados à temperatura ambiente.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+          "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+          "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0001.json",
+          "sha": "928437906f9eea2184e44f2e2b007509e36c835d"
+        }
+      ],
+      "identified_issue": "Relatórios NOMEN usam classificação de perecibilidade inconsistente: Aglucose não refrigerado sujeito a vencimento, Verzenios perishable=false com expiry_policy=required e Cibinqo ambient_temperature_expiry_control. Todos informam conservação 15–30 °C; ausência de refrigeração não equivale à ausência de validade.",
+      "proposal": "Separar obrigatoriedade de controle de validade da classificação operacional de perecibilidade e conservação. Padronizar para os três como validade obrigatória e conservação ambiente, com vencimento real informado por lote pela loja. Definir com proprietário se rótulo perecível deve incluir todo produto sujeito a vencimento ou apenas os de deterioração rápida.",
+      "evidence_limit": "Dados de conservação são dos relatórios existentes; não revalidados externamente. Não assumir prazo de validade de lote a partir do prazo nominal. Não alterar regras de produção.",
       "status": "awaiting_user"
     }
   ]
