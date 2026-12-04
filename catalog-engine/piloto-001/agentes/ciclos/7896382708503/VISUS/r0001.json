@@ -1,0 +1,89 @@
+{
+  "gtin": "7896382708503",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-03T23:25:17-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_visual_inspection_of_candidate": false,
+    "rejected_placeholder_inspected": true,
+    "front_or_slight_angle": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background_white_or_black": null,
+    "no_hands_people_objects_watermark": null,
+    "exact_brazilian_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.lilly.com/br/medicamentos/disponiveis",
+      "publisher_group": "Eli Lilly",
+      "fact": "Catálogo brasileiro lista Verzenios, sem fotografia específica confirmada.",
+      "observed_at": "2026-12-03T23:25:17-03:00"
+    },
+    {
+      "url": "https://www.sar.com.br/verzenios-200mg-c-30-comp-rev/p/110760",
+      "publisher_group": "Oncoprod/SAR",
+      "fact": "Registro 1126001990077 e 200 mg/30; link da imagem aponta para placeholder; rodapé reserva direitos.",
+      "observed_at": "2026-12-03T23:25:17-03:00"
+    },
+    {
+      "url": "https://sar.static-content.fastchannel.com/sar/images/products/defaultImgDetail.png",
+      "publisher_group": "Oncoprod/SAR",
+      "fact": "Inspeção visual efetiva: caixa genérica SAR com aviso SEM IMAGEM, não é embalagem Verzenios. Rejeitada como candidata.",
+      "observed_at": "2026-12-03T23:25:17-03:00"
+    },
+    {
+      "url": "https://eualiria.com.br/product/verzenios-abemaciclibe-200mg-c-30cp/",
+      "publisher_group": "Alíria",
+      "fact": "EAN 7896382708503 e registro 1126001990077; imagem identificada no HTML como Caixa-de-remedio.jpg, sem inspeção visual; texto menciona frascos, divergindo do blister CMED.",
+      "observed_at": "2026-12-03T23:25:17-03:00"
+    },
+    {
+      "url": "https://consultaremedios.com.br/verzenios/200mg-caixa-com-30-comprimidos-revestidos/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "EAN e registro coincidem, mas não foi comprovada fotografia correspondente.",
+      "observed_at": "2026-12-03T23:25:17-03:00"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+      "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+    }
+  },
+  "strategy": "Primeira análise; cruzamento CSV linha 8, NOMEN, fabricante e varejo especializado; seguir link de imagem SAR e excluir placeholder observado.",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Medicamento com forma e quantidade explícitas no título.",
+      "differences": "Outro GTIN e apresentação; decisão é apenas textual e não valida foto ou licença.",
+      "applicable_to_image": false
+    }
+  ],
+  "blockers": [
+    "Nenhuma fotografia exata validada; SAR usa placeholder.",
+    "Dimensões originais de foto válida indisponíveis.",
+    "Autorização explícita não localizada."
+  ],
+  "reason": "Identidade cadastral corroborada, mas identidade fotográfica não demonstrada. Não copiar placeholder nem imagens sem licença.",
+  "next_action": "Buscar material de embalagem brasileiro junto à Lilly ou catálogo institucional com foto específica 200 mg/30 e autorização verificável; não repetir placeholder SAR."
+}
