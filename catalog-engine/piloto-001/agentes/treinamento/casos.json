@@ -302,6 +302,29 @@
       "proposed_title": "Medicamento Verzenios 100 mg 30 comprimidos revestidos",
       "proposal": "Distinguir cadastro textual disponível sem foto de conclusão integral da pesquisa: permitir disponibilizar os dados confirmados após aprovação textual independente e demais requisitos de cadastro, manter foto pendente para pesquisas e contribuições de lojas, não contar como fotografia aprovada.",
       "evidence_limit": "Relatórios reais; disponibilização sem foto é proposta de regra, não implementação. Situação comercial registrada não comprova estoque ao vivo.",
+      "status": "owner_evaluated",
+      "owner_decision": "approve_catalog_text_availability_without_validated_photo"
+    },
+    {
+      "case_id": "CIVE-PROVAO-014",
+      "role": "VERITAS",
+      "gtin": "7891045164542",
+      "category": "medicamento",
+      "task": "Definir inclusão de produto com desabastecimento temporário anunciado, mas identidade documental corroborada.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+          "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
+          "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+        }
+      ],
+      "identified_issue": "Relatório VISUS cita comunicado Pfizer de 23/10/2025 prevendo desabastecimento temporário de Cibinqo 50 mg entre maio de 2026 e maio de 2027. NOMEN corrobora EAN e apresentação, mas não confirma estoque atual. O controle de validade pode continuar relevante a unidades em estoque residual.",
+      "proposed_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
+      "proposal": "Manter elegível ao catálogo global após validação dos demais requisitos, registrar desabastecimento temporário como metadado e não exigir disponibilidade comercial em tempo real; não afirmar estoque de loja.",
+      "evidence_limit": "Comunicado e situação de mercado descritos nos relatórios existentes, não revalidados externamente nesta rodada. Estoque residual é possibilidade, não fato confirmado.",
       "status": "awaiting_user"
     }
   ]
