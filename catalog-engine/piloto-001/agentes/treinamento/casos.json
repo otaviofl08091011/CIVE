@@ -279,6 +279,29 @@
       "identified_issue": "Relatório real do Verzenios 150 mg 60 comprimidos não encontrou foto diretamente inspecionável nem autorização de reutilização. Cenário de calibração: fonte externa autorizada disponibiliza foto exata e legível da caixa intacta em prateleira, mas não há imagem isolada em fundo branco/preto.",
       "proposal": "Avaliar se foto externa com fundo de prateleira e produto intacto pode ser usada como definitiva, alternativa temporária, ou deve permanecer sujeita a padrão estético mais estrito. Manter autorização, identidade e inspeção obrigatórias.",
       "evidence_limit": "Ausência de foto validada é real; fotografia externa autorizada em prateleira é cenário hipotético, não uma descoberta efetiva.",
+      "status": "owner_evaluated",
+      "owner_decision": "allow_authorized_external_photo_with_nonuniform_background"
+    },
+    {
+      "case_id": "CIVE-PROVAO-013",
+      "role": "VERITAS",
+      "gtin": "7896382708466",
+      "category": "medicamento",
+      "task": "Definir tratamento operacional de cadastro com título confirmado e ausência de foto validada.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+          "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0001.json",
+          "sha": "7b3b2d59a0c88e0de0d85ccbf37722bd598d3243"
+        }
+      ],
+      "identified_issue": "Auditoria confirma NOMEN e classificação de Verzenios 100 mg x30, mas mantém VISUS inconclusivo por falta de fotografia inspecionada, resolução e licença. O produto não está aprovado no piloto. A política atual bloqueia conclusão integral mesmo quando os dados textuais foram confirmados.",
+      "proposed_title": "Medicamento Verzenios 100 mg 30 comprimidos revestidos",
+      "proposal": "Distinguir cadastro textual disponível sem foto de conclusão integral da pesquisa: permitir disponibilizar os dados confirmados após aprovação textual independente e demais requisitos de cadastro, manter foto pendente para pesquisas e contribuições de lojas, não contar como fotografia aprovada.",
+      "evidence_limit": "Relatórios reais; disponibilização sem foto é proposta de regra, não implementação. Situação comercial registrada não comprova estoque ao vivo.",
       "status": "awaiting_user"
     }
   ]
