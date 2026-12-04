@@ -71,6 +71,21 @@
         "Confirmar que ambos identificam exatamente a mesma apresentação antes de validar um vínculo compartilhado; caso contrário preservar como divergência pendente ou separar os produtos."
       ],
       "limits": "Neste caso específico não houve divergência de EAN observada: a orientação sobre dois códigos é condicional. Não fundir GTINs de doses, quantidades ou apresentações distintas; não validar código incorreto como alias; não substituir inspeção, direitos ou resolução. Não alterar produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-006",
+      "role": "VERITAS",
+      "gtin": "7896016808197",
+      "decision": "approve_simplified_title",
+      "approved_title": "Medicamento Orencia 125 mg/mL Solução Injetável 4 Seringas Preenchidas de 1 mL",
+      "owner_justification": "Enxugar o título: manter medicamento, Orencia 125 mg/mL, solução injetável (se aplicável às duas descrições), quatro seringas preenchidas de 1 mL; retirar subcutânea/intravenosa e dispositivo UltraSafe/extensores, pois informações estão no produto.",
+      "recorded_date": "2026-12-04",
+      "scope": "display_title_only",
+      "derived_guidance": [
+        "Manter nome comercial, concentração, forma genérica e quantidade/volume da apresentação.",
+        "Omitir via de administração e descrição extensa de dispositivos/acessórios no título deste caso quando não necessárias para distinguir a apresentação; preservar os dados verificados nos metadados."
+      ],
+      "limits": "Não inferir equivalência clínica entre apresentações SC e IV, nem fundir SKUs diferentes. A via e acessórios verificados continuam relevantes para identificação e auditoria; omissão no título não autoriza alterar fatos, dispensar evidências ou modificar produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
