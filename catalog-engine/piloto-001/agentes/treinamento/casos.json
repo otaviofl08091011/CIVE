@@ -261,6 +261,24 @@
       "identified_issue": "Relatório real de Baycuten N 40 g ainda não tem fotografia nova verificável. Cenário de calibração: loja envia foto própria, produto exato legível e inteiro, mas fundo contém prateleira e mão segurando a caixa. Deve ser avaliada a tolerância estética para colaboração global.",
       "proposal": "Aceitar no cadastro local quando adequada e autorizada; publicar globalmente apenas após confirmação de identidade, autorização de uso compartilhado e inspeção, com tratamento de fundo ou nova foto quando necessário.",
       "evidence_limit": "Ausência de nova fotografia verificável consta do relatório real. Foto da loja descrita é hipotética; nenhuma contribuição real foi recebida ou examinada. Não alterar dados das lojas.",
+      "status": "owner_evaluated",
+      "owner_decision": "accept_store_photo_with_hand_or_shelf_if_product_intact"
+    },
+    {
+      "case_id": "CIVE-PROVAO-012",
+      "role": "VISUS",
+      "gtin": "7896382708497",
+      "category": "medicamento",
+      "task": "Definir se tolerância estética de fotos colaborativas também vale para fotos obtidas de fontes externas autorizadas.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
+          "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
+        }
+      ],
+      "identified_issue": "Relatório real do Verzenios 150 mg 60 comprimidos não encontrou foto diretamente inspecionável nem autorização de reutilização. Cenário de calibração: fonte externa autorizada disponibiliza foto exata e legível da caixa intacta em prateleira, mas não há imagem isolada em fundo branco/preto.",
+      "proposal": "Avaliar se foto externa com fundo de prateleira e produto intacto pode ser usada como definitiva, alternativa temporária, ou deve permanecer sujeita a padrão estético mais estrito. Manter autorização, identidade e inspeção obrigatórias.",
+      "evidence_limit": "Ausência de foto validada é real; fotografia externa autorizada em prateleira é cenário hipotético, não uma descoberta efetiva.",
       "status": "awaiting_user"
     }
   ]
