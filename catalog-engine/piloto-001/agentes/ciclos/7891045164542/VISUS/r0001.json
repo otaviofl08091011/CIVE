@@ -1,0 +1,89 @@
+{
+  "gtin": "7891045164542",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04T06:26:40-03:00",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "frontal_or_slight_side": false,
+    "whole": false,
+    "intact": false,
+    "isolated": false,
+    "legible": false,
+    "white_or_black_background": false,
+    "no_hands_objects_people_watermark": false,
+    "exact_brazilian_presentation": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+      "publisher_group": "SEFAZ SP",
+      "fact": "Item 243 associa EAN 7891045164542 a Cibinqo 50 mg frasco 30 comprimidos revestidos.",
+      "observed_at": "2026-12-04T06:26:40-03:00"
+    },
+    {
+      "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+      "publisher_group": "Pfizer",
+      "fact": "Comunicado de 23/10/2025 prevê desabastecimento temporário de 50 mg de maio de 2026 a maio de 2027.",
+      "observed_at": "2026-12-04T06:26:40-03:00"
+    },
+    {
+      "url": "https://www.drogasil.com.br/cibinqo-50mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Catálogo identifica EAN, registro 1211004910013, Pfizer, 50 mg e 30 comprimidos; não comprova pixels ou estoque.",
+      "observed_at": "2026-12-04T06:26:40-03:00"
+    },
+    {
+      "url": "https://www.novamedicamentos.com.br/cibinqo-50mg-50mg-fr-30-comp-rev",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Página associa galeria de imagens ao EAN e apresentação; conteúdo visual original e licença não demonstrados.",
+      "observed_at": "2026-12-04T06:26:40-03:00"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/cibinqo-50mg-30-comprimidos-revestidos/",
+      "publisher_group": "OncoExpress",
+      "fact": "EAN e registro coincidem, mas fabricante descrito como Wyeth; não usar como prova de identidade fotográfica.",
+      "observed_at": "2026-12-04T06:26:40-03:00"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+      "sha": "e03bc44365e40a0a55e3d1b4f7ce5a30b69eb9"
+    }
+  },
+  "last_audit": null,
+  "source_line": 10,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Medicamento brasileiro com apresentação definida.",
+      "differences": "Baycuten creme 40 g versus Cibinqo comprimidos 50 mg x30; decisão somente textual, sem aplicação a aprovação fotográfica ou licença."
+    }
+  ],
+  "strategy": "Cruzar snapshot, NOMEN e fontes oficiais com varejo RD Saúde, Nova e OncoExpress; investigar disponibilidade histórica e divergência de fabricante.",
+  "blockers": [
+    "Pixels originais não disponibilizados nos resultados textuais consultados; inspeção não realizada.",
+    "Dimensões originais e autorização explícita não verificadas.",
+    "Desabastecimento temporário anunciado; estoque residual não confirmado."
+  ],
+  "reason": "Identidade documental confirmada, mas não há candidata visual comprovada. False indica gate não comprovado, não defeito visual observado.",
+  "next_action": "Consultar acervo de embalagens brasileiro da Pfizer e solicitar autorização ao titular por canal autorizado; localizar referência direta de imagem original em distribuidor distinto e verificar apresentação, dimensões e direitos antes de copiar."
+}
