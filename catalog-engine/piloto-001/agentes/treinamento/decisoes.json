@@ -241,6 +241,21 @@
         "Registrar a descontinuação documentada como informação interna, sem mudar o título nem exigir estoque comercial atual."
       ],
       "limits": "Não equivale a autorização de venda ou uso, confirmação de estoque ou liberação de produto sujeito a recolhimento sanitário. Demais requisitos de identidade e cadastro permanecem; não altera produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "role": "NOMEN",
+      "gtin": "7894916503761",
+      "decision": "classify_as_perishable_if_has_expiry",
+      "owner_justification": "Se tem validade, é perecível, não nos responsabilizamos por degradação por mal amarzenamento nem nada do tipo, nós focamos apenas no que esta ao nosso alcance, a validade colocada na embalagem",
+      "recorded_date": "2026-12-04",
+      "scope": "operational_perishability_definition_all_categories",
+      "derived_guidance": [
+        "Para o CIVE, produto com validade é perecível, independentemente da duração, temperatura de conservação ou velocidade de deterioração.",
+        "Controlar a data de vencimento impressa na embalagem de cada lote; não inferir datas a partir do prazo nominal.",
+        "Avaliação de deterioração por armazenamento inadequado não integra o escopo operacional definido pelo proprietário."
+      ],
+      "limits": "Definição interna do CIVE, não classificação técnica ou jurídica universal. Não interpretar como garantia de segurança do produto até a data impressa nem como exclusão de responsabilidade legal. Quando existência da validade for desconhecida, não classificar automaticamente como não perecível. Não alterar produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
