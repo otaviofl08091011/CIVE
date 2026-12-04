@@ -1,0 +1,9 @@
+{
+  "version": "0.4.1",
+  "batch": "batch-20261204T052535Z-veritas-heartbeat.json",
+  "batch_sha": "ff66432d46f3f023076f22dc5a2fb45d9e4aa906",
+  "executed_at": "2026-12-04T05:25:59.331Z",
+  "applied": [],
+  "rejected": [],
+  "admitted": []
+}
