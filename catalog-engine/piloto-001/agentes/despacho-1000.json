@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T10:31:33.190Z",
+  "generated_at": "2026-12-04T13:24:46.336Z",
   "worklist": {
     "NOMEN": [
       {
@@ -116,36 +116,36 @@
         "last_audit": null
       },
       {
-        "gtin": "7891106000956",
-        "source_line": 2,
+        "gtin": "7896016808197",
+        "source_line": 3,
         "due": "2026-12-03T20:17:24.284Z",
         "retry": true,
         "ticket": "r0002",
         "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0002.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
         "task": {
           "ticket": "r0002",
           "attempt": 2,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
-            "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
+            "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
           },
-          "reason": "Pesquisar embalagem brasileira histórica de 40 g com concentração/versão identificável, inspeção visual, resolução e autorização de uso; não repetir fotografia divergente."
+          "reason": "Localizar imagem brasileira exata de quatro seringas e acessórios; verificar embalagem, resolução original e licença; rejeitar imagem estrangeira."
         },
         "peer_task": {
           "ticket": "r0001",
           "attempt": 1,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
-            "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+            "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+            "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
           },
-          "reason": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada."
+          "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
-          "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+          "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
         }
       }
     ],
@@ -215,6 +215,59 @@
         },
         "last_audit": null,
         "blockers": []
+      },
+      {
+        "gtin": "7891106000956",
+        "source_line": 2,
+        "due": "2026-12-03T20:17:24.284Z",
+        "retry": true,
+        "round": 3,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/NOMEN/r0001.json",
+            "sha": "234a67ef08ed6f41fe63c80f64a81ee860c32e3a"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0002.json",
+            "sha": "7e0cdc40c4679a5ef6b1e0cd01d9dcf1aaf019f3"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "attempt": 1,
+            "status": "pending",
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/NOMEN/7891106000956.json",
+              "sha": "a3d3900a57c5a7c9366c5d68364a1c37861f04fe"
+            },
+            "reason": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada."
+          },
+          "VISUS": {
+            "ticket": "r0002",
+            "attempt": 2,
+            "status": "pending",
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0001.json",
+              "sha": "3c3f199b426b99e4a53129d2a097997cb8ea7adc"
+            },
+            "reason": "Pesquisar embalagem brasileira histórica de 40 g com concentração/versão identificável, inspeção visual, resolução e autorização de uso; não repetir fotografia divergente."
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0002.json",
+          "sha": "c6d89beef60c677182a0c069c68bcd8f4d1165e9"
+        },
+        "blockers": [
+          {
+            "owner": "VISUS",
+            "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
+          },
+          {
+            "owner": "NOMEN",
+            "reason": "Relatório legado sem gates estruturados e evidências datadas por fonte; classificação/mercado exigem confirmação documentada."
+          }
+        ]
       }
     ]
   }
