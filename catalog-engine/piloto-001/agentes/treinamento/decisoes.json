@@ -1,5 +1,21 @@
 {
   "version": 1,
-  "decisions": [],
-  "note": "Nenhuma decisão deste provão registrada ainda. Somente avaliações expressas pelo usuário."
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "role": "NOMEN",
+      "gtin": "7891106000956",
+      "decision": "approved_original",
+      "approved_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
+      "owner_justification": "Muitas informacoes como a marca ja serão vistas na foto do produto, e ser em bisnaga nao muda nada no produto nem na utilização, já que ali já comunica que é creme.",
+      "recorded_date": "2026-12-03",
+      "scope": "title_only",
+      "derived_guidance": [
+        "Evitar repetir a fabricante ou marca secundária quando o nome comercial já identifica adequadamente o produto e a foto exibe a informação.",
+        "Omitir tipo de embalagem quando não altera identidade, variante, quantidade ou utilização e a forma já está indicada."
+      ],
+      "limits": "Não generalizar para omitir marca comercial identificadora ou embalagens que diferenciem SKUs ou uso; manter metadados verificáveis; não implica aprovação de foto, direitos ou produto completo."
+    }
+  ],
+  "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
 }
