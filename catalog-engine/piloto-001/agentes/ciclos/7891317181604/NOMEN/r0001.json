@@ -1,0 +1,100 @@
+{
+  "gtin": "7891317181604",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04T13:26:37Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Filinar 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador",
+  "aliases": [
+    "Filinar 25 mg/5 mL Xarope Pediátrico 120 mL",
+    "Filinar Acebrofilina 5 mg/mL Xarope 120 mL"
+  ],
+  "manufacturer": "Eurofarma Laboratórios S.A. (titular no snapshot; unidade fabril atual não confirmada; Supera consta em varejo)",
+  "registration": "1004311580015",
+  "market": "BR",
+  "market_status": "Comercialização declarada em 2025 no snapshot; presença fiscal em março de 2026 e anúncios comerciais observados; estoque físico não verificado; registro ativo indicado por fonte derivada, sem confirmação direta atual.",
+  "classification": {
+    "perishable": false,
+    "expiry_policy": "required",
+    "criterion": "Não termossensível segundo bula histórica: armazenamento ambiente 15–30 °C protegido da luz; exige controle de vencimento.",
+    "nominal_shelf_life_months": 24,
+    "nominal_shelf_life_status": "histórica, requer confirmação em bula vigente",
+    "lot_expiry": null,
+    "after_opening": null
+  },
+  "previous_report": null,
+  "strategy": "Cruzar snapshot fixo com duas autoridades fiscais, bula histórica e dois grupos varejistas independentes; distinguir Filinar de Filinar G e versão adulta.",
+  "reason": "Identidade e apresentação convergem. Divergência G em agregador e fabricante Supera em varejo não substituem marca e titular do snapshot. Copo preservado por interferir na utilização; vidro âmbar mantido como metadado.",
+  "next_action": "VERITAS validar bula vigente, titularidade e registro diretamente na Anvisa; VISUS confirmar imagem exata e direitos.",
+  "blockers": [
+    "Bula vigente e validade após abertura não confirmadas",
+    "Registro atual não consultado diretamente na Anvisa",
+    "Unidade fabril atual e estoque físico não verificados",
+    "Imagem e direitos pendentes"
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-001",
+      "similarities": "Omitir fabricante redundante e material da embalagem quando não altera identidade ou uso.",
+      "differences": "Copo dosador e variante pediátrica distinguem uso/apresentação, portanto preservados. Exemplo não é evidência factual nem aprovação deste produto."
+    }
+  ],
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/catalogo-piloto-001/catalog-engine/piloto-001/cmed-candidatos.csv#L16",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN 7891317181604, FILINAR, registro 1004311580015, GGREM 508015902134418, 5 mg/mL xarope frasco vidro âmbar 120 mL + copo; Eurofarma; comercialização declarada 2025.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202507/25105619-lista-homologacao-pmpfrs-1c25.pdf#page=19",
+      "publisher_group": "Receita Estadual RS",
+      "fact": "Lista 2025 associa GTIN exato a Filinar 5 mg/mL xarope infantil 120 mL com copo medida.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://www.fazenda.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-03/pmpf_pr_20260313.pdf#page=51",
+      "publisher_group": "SEFA Paraná",
+      "fact": "Lista março 2026 confirma GTIN, marca Filinar, concentração e volume.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://www.farmacianacional.com.br/custom/content/themes/Shared/Bula/277290.pdf#page=1",
+      "publisher_group": "Eurofarma (bula histórica reproduzida por Farmácia Nacional)",
+      "fact": "Xarope infantil acebrofilina 5 mg/mL, 120 mL com copo; conservação 15–30 °C protegida da luz, validade nominal 24 meses na versão histórica; vigência atual não verificada.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://www.farmaciassaopaulo.com.br/filinar-xpe-ped-120ml/p",
+      "publisher_group": "Grupo DPSP",
+      "fact": "Anúncio Filinar 5 mg/mL xarope 120 mL com EAN exato; estoque físico não confirmado.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/filinar-xarope-expectorante-pediatrico-120ml.html",
+      "publisher_group": "RD Saúde",
+      "fact": "EAN e registro exatos, acebrofilina, 120 mL; campo fabricante Supera diverge do titular CMED.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://dadosmedicamentos.com.br/medicamento/100431158/filinar-100431158",
+      "publisher_group": "Dados Medicamentos (derivado Anvisa)",
+      "fact": "Registro base 100431158 indicado ativo até 09/2035; confirma EAN e apresentação; não é consulta direta ao regulador.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    },
+    {
+      "url": "https://bula.com.br/preco/filinar-g-5mgml-xpe-fr-120-mlcopo-med-7891317181604",
+      "publisher_group": "Bula.com.br",
+      "fact": "Anúncio com G no nome para mesmo EAN diverge do snapshot e listas fiscais; não adotado como alias.",
+      "observed_at": "2026-12-04T13:26:37Z"
+    }
+  ]
+}
