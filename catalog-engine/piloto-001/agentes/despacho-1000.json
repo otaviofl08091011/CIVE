@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-04T09:27:18.889Z",
+  "generated_at": "2026-12-04T10:25:19.330Z",
   "worklist": {
     "NOMEN": [
       {
@@ -83,13 +83,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7891045164559",
-        "source_line": 11,
+        "gtin": "7891045164566",
+        "source_line": 12,
         "due": "2026-12-03T12:25:51-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -105,13 +105,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7891045164566",
-        "source_line": 12,
+        "gtin": "7894916503754",
+        "source_line": 13,
         "due": "2026-12-03T12:25:51-03:00",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -175,6 +175,39 @@
           "VISUS": {
             "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
             "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          },
+          "VISUS": {
+            "ticket": "r0001",
+            "status": "pending",
+            "attempt": 1,
+            "previous": null
+          }
+        },
+        "last_audit": null,
+        "blockers": []
+      },
+      {
+        "gtin": "7891045164559",
+        "source_line": 11,
+        "due": "2026-12-03T12:25:51-03:00",
+        "retry": false,
+        "round": 1,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+            "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+            "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
           }
         },
         "tasks": {
