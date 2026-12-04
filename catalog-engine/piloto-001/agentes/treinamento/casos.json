@@ -187,6 +187,26 @@
       ],
       "proposal": "Manter dois cadastros e buscar fotografias que correspondam a cada quantidade. Avaliar com o proprietário se foto da apresentação de 30 unidades pode servir provisoriamente para a de 60.",
       "evidence_limit": "As duas apresentações e códigos constam nos relatórios reais. O cenário de reaproveitamento é um teste de decisão, não uma ocorrência fotográfica confirmada; relatórios legados VISUS consultados não encontrados. Não declarar foto verificada.",
+      "status": "owner_evaluated",
+      "owner_decision": "allow_quantity_variant_photo_fallback_after_retries"
+    },
+    {
+      "case_id": "CIVE-PROVAO-009",
+      "role": "VERITAS",
+      "gtin": "7891317485153",
+      "category": "medicamento",
+      "task": "Arbitrar volume divergente para o mesmo EAN em fonte comercial versus fontes documentais.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/NOMEN/r0001.json",
+          "sha": "6b8647058ca40a41b1fe7a0695f63edace3c3bcc"
+        }
+      ],
+      "identified_issue": "Documento fiscal e bula citados no relatório confirmam gel oral 120 mL com colher dosadora, enquanto feed comercial Drogal reproduzido em Bula.com.br anuncia 130 mL para o mesmo EAN 7891317485153. Não há comprovação de segunda apresentação com esse EAN.",
+      "proposed_title": "Medicamento Filinar G 5 mg/mL Gel Oral 120 mL + Colher Dosadora",
+      "conflicting_source": "https://bula.com.br/drogal/p/filinar-g-5mgml-gel-frasco-com-130-ml-7891317485153",
+      "proposal": "Manter 120 mL conforme documentação e registrar 130 mL como divergência comercial não confirmada, sem criar novo cadastro ou alterar quantidade por conta do anúncio.",
+      "evidence_limit": "Caso real extraído do relatório NOMEN; fontes externas não revalidadas nesta rodada. Foto não avaliada.",
       "status": "awaiting_user"
     }
   ]
