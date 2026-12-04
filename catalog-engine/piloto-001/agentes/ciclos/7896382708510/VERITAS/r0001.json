@@ -1,0 +1,81 @@
+{
+  "gtin": "7896382708510",
+  "round": 1,
+  "observed_at": "2026-12-04T06:33:46Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/NOMEN/r0001.json",
+      "sha": "ac27853a1a11903ed0b9d88a5475f1b91a913952"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
+      "sha": "d7d3d35ed66e033ccbcea81c685655e02c84b193"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/verzenios-200-mg-comprimido-revestido-x60-eli-507619060022602/",
+      "publisher_group": "CMED/Anvisa (dados republicados por Olho no Remédio)",
+      "fact": "EAN 7896382708510, registro 1126001990085, 200 mg, 60 comprimidos revestidos; confirmação cadastral, não fonte independente do CMED.",
+      "observed_at": "2026-12-04T06:33:46Z"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-200-mg-60-cp-abemaciclibe-eli-lilly/",
+      "publisher_group": "OncoExpress",
+      "fact": "Página comercial da apresentação 200 mg 60 comprimidos; estoque ao vivo não verificado.",
+      "observed_at": "2026-12-04T06:33:46Z"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/verzenios-200mg-60-comprimidos-revestidos/113811/bula",
+      "publisher_group": "Eli Lilly (bula republicada pela Panvel)",
+      "fact": "Conservação 15–30 °C e validade por lote na embalagem; não é grupo independente do fabricante.",
+      "observed_at": "2026-12-04T06:33:46Z"
+    },
+    {
+      "url": "https://pill.com.br/products/verzenios-200mg-60-unidades-comprimido",
+      "publisher_group": "Pill",
+      "fact": "EAN e registro exatos na página comercial; fonte já usada por VISUS, não nova fonte independente.",
+      "observed_at": "2026-12-04T06:33:46Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": true,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Sem inspeção de fotografia exata, dimensões originais e licença de reutilização."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título e classificação; validade obrigatória, não refrigerado, sem afirmar estoque ao vivo.",
+    "VISUS": "Investigar acervo institucional Lilly e referência comercial OncoExpress para a variante brasileira de 60 comprimidos; confirmar pixels, dimensões >=500 e autorização explícita; não copiar sem licença."
+  },
+  "reason": "CIVE-PROVAO-001: semelhante pela concisão do título e forma explícita; diferente por comprimidos e quantidade discriminante de SKU, que deve permanecer. Decisão apenas textual, não licença nem evidência factual. Nova fonte comercial OncoExpress, dados CMED republicados não contados como independentes.",
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "execution_mode": "github-actions-reducer",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261204T063346Z-veritas.json",
+    "sha": "d21071da0f5b1290863e30b2587589450fda257e"
+  }
+}
