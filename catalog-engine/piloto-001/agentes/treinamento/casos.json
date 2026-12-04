@@ -13,9 +13,32 @@
       },
       "proposed_title": "Medicamento Baycuten N 10 mg/g + 0,443 mg/g Creme Dermatológico 40 g",
       "context": "Caso real do lote CMED: fabricante Bayer S.A.; nome comercial Baycuten N; forma creme dermatológico; bisnaga 40 g. A proposta não inclui fabricante nem a palavra bisnaga. Concentrações mantidas do registro. Avaliar nomenclatura; situação comercial e imagem são investigações separadas.",
-      "status": "awaiting_user",
+      "status": "owner_evaluated",
       "identified_issue": "O título omite a embalagem (bisnaga), apesar de constar na apresentação CMED. Também omite o fabricante Bayer, que não é necessariamente a marca comercial Baycuten N. Precisamos definir se ambos são exigidos na padronização; nenhuma divergência factual de concentração ou forma foi confirmada neste caso de título.",
-      "issue_type": "padronizacao_e_completude"
+      "issue_type": "padronizacao_e_completude",
+      "owner_decision": "approved_original"
+    },
+    {
+      "case_id": "CIVE-PROVAO-002",
+      "role": "VERITAS",
+      "gtin": "7891106000956",
+      "category": "medicamento",
+      "task": "Avaliar divergência de concentração entre título e embalagem, independentemente de direitos e resolução.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/VISUS/7891106000956.json",
+          "sha": "fe18303aa17f5a99ffe04c954dac3efc396c1c58"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/VERITAS/7891106000956.json",
+          "sha": "e98f1e7e5273056ade0b09a34f67f70f7394a17d"
+        }
+      ],
+      "identified_issue": "O relatório VISUS descreve rótulo com 0,40 mg/g de acetato de dexametasona, enquanto título registrado informa 0,443 mg/g. A auditoria registra que 0,443 mg/g de acetato equivale a 0,40 mg/g de dexametasona base, mas o texto atribuído ao rótulo não esclarece a identidade da embalagem.",
+      "image_reference": "https://santaluciadrogaria.vtexassets.com/arquivos/ids/155545/7891106000956.png?v=637637929069830000",
+      "evidence_limit": "Leitura do rótulo e equivalência são relatadas pelos agentes; não houve nova inspeção visual nesta rodada. Direitos e resolução pendentes.",
+      "proposal": "Manter título aprovado e investigar versão exata da foto antes de confirmar identidade.",
+      "status": "awaiting_user"
     }
   ]
 }
