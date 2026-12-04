@@ -269,6 +269,21 @@
           "limits": "A classificação é explícita; cálculo por lote é proposta técnica derivada, não autorização para mudar produção ou estimar datas. Preservar regra de não exigir prazo após abertura do caso 003."
         }
       ]
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "role": "VERITAS",
+      "gtin": "7896016808197",
+      "decision": "restrict_storage_research_to_expiry_evidence",
+      "owner_justification": "Perfeito",
+      "recorded_date": "2026-12-04",
+      "scope": "expiry_classification_research_scope",
+      "derived_guidance": [
+        "Investigar instruções de conservação apenas quando relevantes para comprovar existência de validade ou prazo declarado desde a fabricação.",
+        "Não exigir temperatura, umidade, refrigeração ou avaliação de deterioração por armazenamento como gates de cadastro.",
+        "Preservar evidência de prazo nominal quando necessário para comprovar validade; não inventar data de lote."
+      ],
+      "limits": "Aprovação da proposta revisada, não de condições de armazenamento ou segurança física, nem dos demais gates do produto Orencia. Mudança operacional ainda não implementada; nenhuma alteração na produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
