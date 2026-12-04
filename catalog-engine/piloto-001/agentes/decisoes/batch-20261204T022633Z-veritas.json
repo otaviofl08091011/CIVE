@@ -1,0 +1,81 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-04T02:26:33Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7896382708503",
+      "round": 1,
+      "observed_at": "2026-12-04T02:26:33Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+          "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
+          "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogasil.com.br/verzenios-200mg-c-30-cp-907640.html",
+          "publisher_group": "RD Saúde",
+          "fact": "EAN exato 7896382708503, marca Verzenios, 200 mg e 30 comprimidos revestidos; listagem comercial, sem estoque ao vivo verificado.",
+          "observed_at": "2026-12-04T02:26:33Z"
+        },
+        {
+          "url": "https://elixdata.com.br/medicamentos/verzenios-112600199",
+          "publisher_group": "Elixdata (dados Anvisa)",
+          "fact": "Registro 1126001990077 corresponde a 200 mg, caixa blister alumínio com 30 comprimidos; registro principal ativo segundo agregador.",
+          "observed_at": "2026-12-04T02:26:33Z"
+        },
+        {
+          "url": "https://product-data.raiadrogasil.io/documents/16902580.pdf#page=4",
+          "publisher_group": "Eli Lilly (bula espelhada por RD Saúde)",
+          "fact": "Conservação 15–30 °C, validade e lote na embalagem; não refrigerado, controle de validade obrigatório.",
+          "observed_at": "2026-12-04T02:26:33Z"
+        },
+        {
+          "url": "https://www.farmaclass.com.br/produto/verzenios-200mg-com-30-comp-rev",
+          "publisher_group": "FarmaClass",
+          "fact": "Listagem brasileira de 200 mg com 30 comprimidos revestidos; não demonstra estoque ao vivo nem licença de imagem.",
+          "observed_at": "2026-12-04T02:26:33Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Relatório atual não possui fotografia candidata, dimensões ou autorização; fontes novas corroboram SKU textual, não identidade visual ou direitos."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e classificação; estoque não verificado ao vivo.",
+        "VISUS": "Investigar referências de embalagem brasileira 200 mg/30 em RD Saúde e FarmaClass ou acervo oficial Lilly; verificar visualmente variante, dimensões originais >=500 e autorização explícita. Não repetir placeholder SAR nem copiar imagem sem licença."
+      },
+      "reason": "CIVE-PROVAO-001: semelhante por explicitar forma e quantidade sem fabricante redundante; diferente por ser comprimido de outro GTIN e dosagem, não creme. Omissão de blister no título não altera identificação desta apresentação; manter metadados. Decisão humana apenas textual, não evidência factual ou licença."
+    }
+  ]
+}
