@@ -1,0 +1,109 @@
+{
+  "gtin": "7896016808197",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-04T07:27:43Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Orencia 125 mg/mL Solução Injetável Subcutânea 4 Seringas Preenchidas de 1 mL com Dispositivo UltraSafe Passive e Extensores de Apoio",
+  "aliases": [
+    "Orencia SC",
+    "Orencia abatacepte 125 mg/1 mL 4 seringas"
+  ],
+  "manufacturer": "Bristol-Myers Squibb Farmacêutica Ltda. (titular brasileiro; unidade fabril específica não confirmada)",
+  "registration": "1018003900078",
+  "market": "BR",
+  "market_status": {
+    "status": "comercialização declarada em 2025 no snapshot CMED; anúncios consultados em 2026-12-04",
+    "live_stock_verified": false,
+    "current_regulatory_status": "não confirmado diretamente",
+    "note": "Agillecorp é ambiente demonstrativo, não comprova estoque ou indisponibilidade real."
+  },
+  "classification": {
+    "category": "medicamento biológico termossensível",
+    "perishable": true,
+    "criterion": "Exige cadeia refrigerada e controle de vencimento conforme bula SC",
+    "storage": "2–8 °C, embalagem original, proteger da luz, não congelar",
+    "shelf_life_months": 30,
+    "lot_expiry": null,
+    "after_opening": null
+  },
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
+    "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
+  },
+  "strategy": "Cruzar snapshot fixo, trechos específicos da bula brasileira datada e dois grupos comerciais com EAN exato; separar SC de IV e identificar erros de metadados.",
+  "reason": "Bula BMS versão 30/07/2021 confirma apresentação e conservação SC. Sara e Agille confirmam EAN e registro, mas campos de via e conservação comercial divergem da bula. Preservar título legado e acessórios funcionais. Não usar registro divergente de AVFARMA.",
+  "next_action": "VERITAS verificar situação regulatória atual e divergência de registros; VISUS validar imagem e direitos; confirmar mercado atual com titular.",
+  "blockers": [
+    "Situação regulatória atual e estoque físico não verificados",
+    "Unidade fabril específica não confirmada",
+    "Imagem, direitos e auditoria independente pendentes"
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "calibration": {
+    "case_id": "CIVE-PROVAO-001",
+    "similarities": "Nome comercial suficiente sem repetir titular no título.",
+    "differences": "Seringas e acessórios alteram apresentação e utilização; preservar no título, ao contrário da bisnaga redundante do creme.",
+    "scope": "Referência de título apenas; não é evidência factual nem aprovação deste SKU."
+  },
+  "audit_reference": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
+    "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+  },
+  "source_reference": {
+    "path": "catalog-engine/piloto-001/cmed-candidatos.csv",
+    "sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+    "source_line": 3
+  },
+  "evidence": [
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "fact": "Snapshot fixo linha 3: GTIN, registro, apresentação SC e comercialização declarada 2025; CSV remoto não reconsultado.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://www.bms.com/assets/bms/brazil/documents/ORENCIA_IV_SC_Bula_Profissional_de_Saude.pdf#page=2",
+      "publisher_group": "BMS",
+      "fact": "Bula brasileira versão 30/07/2021: quatro seringas SC de 1 mL, 125 mg de abatacepte por seringa, dispositivo e extensores; IV é frasco de 250 mg.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://www.bms.com/assets/bms/brazil/documents/ORENCIA_IV_SC_Bula_Profissional_de_Saude.pdf#page=28",
+      "publisher_group": "BMS",
+      "fact": "SC: refrigeração 2–8 °C, proteção da luz, não congelar, validade nominal 30 meses; IV tem prazo distinto.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/orencia-125-mg-ml-solucao-injetavel-subcutanea-cartucho-4-seringa-preenchida-de-vidro-transparente-dispositivo-ultrasafe-passive-extensores-de-apoio-bristol-myers-squibb-farmaceutica-ltda-7896016808197",
+      "publisher_group": "Sara",
+      "fact": "EAN e registro exatos, quatro seringas, conservação refrigerada; campo modo de uso erroneamente IV frente à bula.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://speciality.agillemed.com.br/medicamentos-especiais/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+      "publisher_group": "Agille",
+      "fact": "EAN exato e quatro seringas; ficha contradiz bula em via IV e temperatura 15–30 °C.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://agillecorp.com.br/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+      "publisher_group": "Agille",
+      "fact": "EAN e registro exatos; site declara preços e estoque demonstrativos, sem compra efetiva.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    },
+    {
+      "url": "https://avfarma.com.br/produto/orencia-125-mg-4-seringas-contendo-1-ml-de-solucao-injetavel/",
+      "publisher_group": "AVFARMA",
+      "fact": "Quatro seringas de 1 mL refrigeradas, porém registro 1018003900035 divergente; não comprova identidade exata.",
+      "observed_at": "2026-12-04T07:27:43Z"
+    }
+  ]
+}
