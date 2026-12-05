@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
 const expected={"protocol":"2f7b637d5b6c5a8bd6cf81e1053a50769d87e3f3","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"e7d99d5bb2cd308129fc9e2d9e517e2e0e3661db"};
@@ -127,6 +128,7 @@ function main(){
   if(packet.role==='VERITAS'){for(const r of ['NOMEN','VISUS']){const ref=t.peer_report_revision[r],buf=read(ref.path);if(sha(buf)!==ref.sha)throw Error('peer changed '+t.gtin);const body=JSON.parse(buf.toString('utf8'));if(body.gtin!==t.gtin||body.role!==r||(t.tasks[r].ticket!=='legacy'&&body.ticket!==t.tasks[r].ticket))throw Error('peer identity '+t.gtin);}}
   else if(fs.existsSync(t.report_path))throw Error('report already exists '+t.gtin);
  }
+ for(const packet of packets)for(const t of packet.tasks)t.checkpoint=attachCheckpoint(packet,t,root);
  const out=path.resolve(root+'/runtime-inbox');fs.mkdirSync(out,{recursive:true});
  for(const packet of packets){const target=path.join(out,packet.role+'.json'),temp=target+'.tmp';fs.writeFileSync(temp,JSON.stringify(packet)+'\n');fs.renameSync(temp,target);}
  console.log(JSON.stringify(packets.map(p=>({role:p.role,tickets:p.tasks.length,bytes:Buffer.byteLength(JSON.stringify(p)),policy:p.policy_status}))));
