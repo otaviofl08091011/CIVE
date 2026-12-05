@@ -1,0 +1,62 @@
+{
+  "gtin": "7898109241959",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-05T13:26:03Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Lisomuc 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador",
+  "aliases": [
+    "Lisomuc 25 mg/5 mL xarope pediátrico 120 mL",
+    "Lisomuc 5 mg/mL 120 mL"
+  ],
+  "manufacturer": "Laboratório Farmacêutico Elofar Ltda.",
+  "registration": "1038501090021",
+  "market": "BR",
+  "market_status": "Produto listado pelo fabricante e em página comercial; comercialização 2025 declarada na CMED fixada; estoque atual não verificado.",
+  "classification": "Perecível CIVE: validade nominal 36 meses desde fabricação; sem data de lote, vencimento desconhecido.",
+  "previous_report": null,
+  "strategy": "Cruzar GTIN e registro da CMED com Sara, fabricante, varejo e bula profissional.",
+  "reason": "Identidade e apresentação convergentes. Casos CIVE-PROVAO-018 e 019: análogo xarope com copo, porém marca e concentração pediátrica distintas; 25/5=5 exatamente. Caso 016 e ADENDO-01: validade declarada; caso 003: não exigir prazo após abertura. Caso 014: não exigir estoque real. Casos são critérios, não evidência.",
+  "next_action": "VERITAS verificar independentemente identidade, classificação e mercado; VISUS tratar imagem separadamente.",
+  "blockers": [],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.elofar.com.br/produto/lisomuc-5mgml",
+      "publisher_group": "Elofar",
+      "fact": "Lisomuc 5 mg/mL, acebrofilina, xarope, registro 1.0385.0109; página de produto do fabricante.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/lisomuc-5-mg-ml-xarope-com-120-ml-copo-dosador-laboratorio-farmaceutico-elofar-ltda-7898109241959",
+      "publisher_group": "Sara",
+      "fact": "GTIN 7898109241959, registro 1038501090021, 120 mL com copo dosador, Elofar.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/lisomuc-5mg-120ml/693950/bula",
+      "publisher_group": "Panvel",
+      "fact": "Apresentação pediátrica 120 mL com copo de 10 mL; 25 mg/5 mL = 5 mg/mL; página comercial com bula, sem confirmação de estoque.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Lisomuc-Profissional-Consulta-Remedios.pdf#page=4",
+      "publisher_group": "Consulta Remédios (bula Elofar)",
+      "fact": "Validade nominal 36 meses desde fabricação, conservação 15–30 °C e proteção de luz e umidade; vencimento do lote na embalagem.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "fact": "Linha 18 do CSV fixado, SHA 9b226f9038c1c6a14f40c2777661bb910ec05e9f: GTIN e registro coincidentes, frasco PET âmbar 120 mL com copo, comercialização 2025 declarada; não é consulta de estoque atual.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    }
+  ]
+}
