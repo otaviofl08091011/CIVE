@@ -1,0 +1,76 @@
+{
+  "gtin": "7898109241935",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-05T13:26:03Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Lisomuc 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+  "aliases": [
+    "Lisomuc 50 mg/5 mL xarope adulto 120 mL",
+    "Lisomuc 10 mg/mL 120 mL"
+  ],
+  "manufacturer": "Laboratório Farmacêutico Elofar Ltda.",
+  "registration": "1038501090056",
+  "market": "BR",
+  "market_status": "Descontinuação temporária comunicada pelo fabricante, fabricação interrompida em 03/01/2022; CMED fixada declara comercialização 2025. Retomada não comprovada; estoque atual desconhecido.",
+  "classification": "Perecível CIVE; validade nominal 36 meses desde fabricação, vencimento por lote desconhecido.",
+  "previous_report": null,
+  "strategy": "Cruzar código exato, bula, aviso do fabricante e anúncio independente.",
+  "reason": "CIVE-PROVAO-018 e 019: xarope adulto com copo, marca diferente do Filinar; 50 mg/5 mL = 10 mg/mL. Distinto do Lisomuc pediátrico. Caso 016 e adendo 01: prazo nominal comprova perecibilidade. Casos 014 e 015: indisponibilidade não exclui cadastro; aqui descontinuação temporária, não definitiva. Caso 003: prazo após abertura não exigido.",
+  "next_action": "Auditoria independente deve verificar eventual retomada de fabricação; manter identidade separada da versão pediátrica.",
+  "blockers": [
+    "Situação de retomada comercial inconclusiva: aviso de descontinuação temporária e declaração CMED 2025 coexistem."
+  ],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.elofar.com.br/produto/lisomuc-10mgml",
+      "publisher_group": "Elofar",
+      "fact": "Xarope acebrofilina 10 mg/mL; descontinuação temporária comercial, fabricação interrompida em 03/01/2022.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/lisomuc-10-mg-ml-xarope-com-120-ml-copo-dosador-laboratorio-farmaceutico-elofar-ltda-7898109241935",
+      "publisher_group": "Sara",
+      "fact": "GTIN, registro 1038501090056, 120 mL com copo e fabricante coincidem.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/lisomuc/10mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-adulto-copo-dosador/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Apresentação adulta e código exato, registro coincidente; anúncio não comprova estoque.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-lisomuc-10-mg-ml-xarope-com-120-ml-copo-dosador-laboratorio-farmaceutico-elofar-/7898109241935/pdf#page=2",
+      "publisher_group": "Sara (bula Elofar)",
+      "fact": "50 mg por 5 mL, xarope adulto, frasco 120 mL com copo 10 mL.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://uploads.consultaremedios.com.br/drug_leaflet/pro/Bula-Lisomuc-Profissional-Consulta-Remedios.pdf#page=4",
+      "publisher_group": "Consulta Remédios (bula Elofar)",
+      "fact": "Validade 36 meses desde fabricação, 15–30 °C, proteção de luz e umidade.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "fact": "CSV fixado linha 19 SHA 9b226f9038c1c6a14f40c2777661bb910ec05e9f: PET âmbar, 120 mL, copo, comercialização 2025 declarada.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    },
+    {
+      "url": "https://farmaindex.com/lisomuc/23186",
+      "publisher_group": "Farmaindex",
+      "fact": "Código e registro coincidentes; nenhuma oferta encontrada na página, sem comprovação de estoque físico.",
+      "observed_at": "2026-12-05T13:26:03Z"
+    }
+  ]
+}
