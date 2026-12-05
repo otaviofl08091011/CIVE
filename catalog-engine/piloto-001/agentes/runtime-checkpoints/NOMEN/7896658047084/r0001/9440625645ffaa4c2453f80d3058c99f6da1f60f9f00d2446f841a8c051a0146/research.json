@@ -1,0 +1,43 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7896658047084",
+  "ticket": "r0001",
+  "context_key": "9440625645ffaa4c2453f80d3058c99f6da1f60f9f00d2446f841a8c051a0146",
+  "observed_at": "2026-12-05T22:25:20Z",
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Melysse_BU01_VP.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Bula identifica Melysse acebrofilina, xarope adulto 10 mg/mL, frascos 60 e 120 mL com copo de 10 mL; 50 mg por 5 mL equivale exatamente a 10 mg/mL.",
+      "observed_at": "2026-12-05T22:25:20Z"
+    },
+    {
+      "url": "https://app.pedpharma.com.br/melysse-50mg-5ml-xpe-adt-120ml-117671",
+      "publisher_group": "Pedpharma",
+      "fact": "EAN 7896658047084, registro 1057300190017, adulto, xarope 120 mL com copo 10 mL, conservação 15–30°C; anúncio não comprova estoque físico.",
+      "observed_at": "2026-12-05T22:25:20Z"
+    },
+    {
+      "url": "https://pill.com.br/products/melysse-10mg-ml-120-ml-xarope",
+      "publisher_group": "Pill",
+      "fact": "EAN 7896658047084, RMS 1057300190017, acebrofilina, apresentação 10 mg/mL 120 mL.",
+      "observed_at": "2026-12-05T22:25:20Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/melysse/10mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-copo-dosador-de-10ml/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "EAN e registro coincidentes, frasco 120 mL com copo 10 mL, temperatura ambiente.",
+      "observed_at": "2026-12-05T22:25:20Z"
+    }
+  ],
+  "unresolved": [
+    "Prazo de validade desde fabricação ainda não verificado nesta rodada.",
+    "Estoque físico não confirmado.",
+    "Revalidação de fila, controles e pares pendente."
+  ],
+  "next_action": "Verificar validade em bula oficial e revalidar fila, hashes e ausência de relatório antes de gravar. Aplicar CIVE-PROVAO-019 à equivalência exata 50 mg/5 mL; CIVE-PROVAO-016 exige validade declarada, sem inventar vencimento de lote."
+}
