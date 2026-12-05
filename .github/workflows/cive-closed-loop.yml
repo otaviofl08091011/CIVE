@@ -11,6 +11,8 @@ on:
       - 'catalog-engine/piloto-001/agentes/closed-loop-runtime*.mjs'
       - 'catalog-engine/piloto-001/agentes/apply-batches.mjs'
       - 'catalog-engine/piloto-001/agentes/runtime/compile-inbox.mjs'
+      - 'catalog-engine/piloto-001/agentes/runtime/checkpoint*.mjs'
+      - 'catalog-engine/piloto-001/agentes/runtime-checkpoints/**'
       - 'catalog-engine/piloto-001/agentes/protocolo.json'
       - 'catalog-engine/piloto-001/agentes/treinamento/criterios.json'
       - 'catalog-engine/piloto-001/agentes/treinamento/decisoes.json'
@@ -45,6 +47,7 @@ jobs:
             node "$root/state-machine.test.mjs"
             node "$root/closed-loop-runtime.test.mjs"
             node "$root/campaign-1000.test.mjs"
+            node --test "$root/runtime/checkpoint.test.mjs"
             node "$root/apply-batches.mjs"
             # Optional derivative: inbox failures must not block authoritative reducer.
             if node "$root/runtime/compile-inbox.mjs"; then
