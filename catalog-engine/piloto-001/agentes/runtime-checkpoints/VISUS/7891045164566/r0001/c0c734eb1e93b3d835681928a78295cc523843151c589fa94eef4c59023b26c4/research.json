@@ -1,0 +1,36 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7891045164566",
+  "ticket": "r0001",
+  "context_key": "c0c734eb1e93b3d835681928a78295cc523843151c589fa94eef4c59023b26c4",
+  "observed_at": "2026-12-05T22:24:23Z",
+  "evidence": [
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/educacaoepesquisa/webinar/medicamentos/arquivos/MONITORAMENTODOMERCADODEMEDICAMENTOS.pdf#page=17",
+      "publisher_group": "ANVISA",
+      "fact": "Tabela associa GTIN ao Cibinqo 200 mg, registro 1211004910031, Pfizer Brasil.",
+      "observed_at": "2026-12-05T22:24:23Z"
+    },
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202507/25111112-20250527160301lista-fixacao-pmpfrs-2c24-retificada.pdf#page=4",
+      "publisher_group": "Receita Estadual RS",
+      "fact": "Tabela identifica EAN e apresentação 200 mg caixa com 30 comprimidos revestidos.",
+      "observed_at": "2026-12-05T22:24:23Z"
+    },
+    {
+      "url": "https://www.facilitamedicamentos.com.br/produto/cibinqo-200mg-30-comprimidos-revestidos/",
+      "publisher_group": "Facilita Medicamentos",
+      "fact": "Página comercial identifica apresentação 200 mg 30 comprimidos revestidos e código 7891045164566; fotografia não inspecionada.",
+      "observed_at": "2026-12-05T22:24:23Z"
+    }
+  ],
+  "unresolved": [
+    "Imagem original não inspecionada; dimensões e direitos não comprovados.",
+    "Revalidar fila, relatório inexistente, hashes e NOMEN antes do relatório."
+  ],
+  "next_action": "Localizar referência fotográfica direta da apresentação brasileira, verificar identidade e resolução antes de direitos; aplicar casos CIVE-PROVAO-004, 005 e 010 sem dispensar gates."
+}
