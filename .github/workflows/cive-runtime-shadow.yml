@@ -1,0 +1,26 @@
+name: CIVE runtime shadow verification
+on:
+  push:
+    branches: [catalogo-otimizacao-runtime-001]
+    paths:
+      - 'catalog-engine/piloto-001/agentes/runtime/**'
+      - '.github/workflows/cive-runtime-shadow.yml'
+permissions:
+  contents: read
+jobs:
+  shadow:
+    if: github.repository == 'otaviofl08091011/CIVE' && github.ref == 'refs/heads/catalogo-otimizacao-runtime-001' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Run isolated tests
+        run: |
+          set -euo pipefail
+          root=catalog-engine/piloto-001/agentes
+          node "$root/state-machine.test.mjs"
+          node "$root/closed-loop-runtime.test.mjs"
+          node "$root/campaign-1000.test.mjs"
+          node --test "$root/runtime/context-core.test.mjs"
+          node "$root/runtime/compile-context.mjs" "$root/runtime-shadow"
+          git diff --exit-code
