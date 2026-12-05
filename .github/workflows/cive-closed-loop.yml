@@ -10,6 +10,10 @@ on:
       - 'catalog-engine/piloto-001/agentes/state-machine*.mjs'
       - 'catalog-engine/piloto-001/agentes/closed-loop-runtime*.mjs'
       - 'catalog-engine/piloto-001/agentes/apply-batches.mjs'
+      - 'catalog-engine/piloto-001/agentes/runtime/compile-inbox.mjs'
+      - 'catalog-engine/piloto-001/agentes/protocolo.json'
+      - 'catalog-engine/piloto-001/agentes/treinamento/criterios.json'
+      - 'catalog-engine/piloto-001/agentes/treinamento/decisoes.json'
       - '.github/workflows/cive-closed-loop.yml'
 permissions:
   contents: write
@@ -42,6 +46,16 @@ jobs:
             node "$root/closed-loop-runtime.test.mjs"
             node "$root/campaign-1000.test.mjs"
             node "$root/apply-batches.mjs"
+            # Optional derivative: inbox failures must not block authoritative reducer.
+            if node "$root/runtime/compile-inbox.mjs"; then
+              git add -- "$root/runtime-inbox/NOMEN.json" "$root/runtime-inbox/VISUS.json" "$root/runtime-inbox/VERITAS.json"
+            else
+              echo "::warning::Compact inbox unavailable; agents must use original controls."
+              for role in NOMEN VISUS VERITAS; do
+                git rm -f --ignore-unmatch -- "$root/runtime-inbox/$role.json"
+                rm -f -- "$root/runtime-inbox/$role.json" "$root/runtime-inbox/$role.json.tmp"
+              done
+            fi
             git add -- "$root/fila-v2.json"
             for file in progresso-1000.json despacho-1000.json; do
               if [ -f "$root/$file" ]; then git add -- "$root/$file"; fi
