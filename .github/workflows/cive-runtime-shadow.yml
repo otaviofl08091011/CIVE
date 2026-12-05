@@ -23,4 +23,5 @@ jobs:
           node "$root/campaign-1000.test.mjs"
           node --test "$root/runtime/context-core.test.mjs"
           node "$root/runtime/compile-context.mjs" "$root/runtime-shadow"
+          node "$root/runtime/compile-inbox.mjs"
           git diff --exit-code
