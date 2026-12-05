@@ -1,0 +1,26 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891045164542",
+  "ticket": "r0001",
+  "context_key": "13a43b30df9cd9b20dfba56fe97bb2f1134d57d198f66bd51ee1d795cc17002f",
+  "observed_at": "2026-12-05T22:26:48Z",
+  "evidence": [
+    {
+      "url": "https://www.ema.europa.eu/en/documents/product-information/cibinqo-epar-product-information_en.pdf#page=24",
+      "publisher_group": "EMA",
+      "fact": "Documento regulatório europeu, seção 6.3/6.5: validade de quatro anos e apresentação de 50 mg em frasco de 30 comprimidos revestidos. Corrobora existência de validade, não transfere prazo europeu nem comprova GTIN brasileiro. CIVE-PROVAO-016 e 017: validade declarada implica perecibilidade operacional, independentemente de conservação especial.",
+      "observed_at": "2026-12-05T22:26:48Z"
+    }
+  ],
+  "unresolved": [
+    "Prazo brasileiro de 36 meses consta no relatório NOMEN e bula Pfizer consultada, mas Pfizer já é fonte dos pares; não contar como independente nova.",
+    "Mercado brasileiro: resultados novos encontrados reproduzem CMED ou feeds já utilizados; buscar origem independente.",
+    "Foto brasileira exata, inspeção, dimensões e licença não demonstradas.",
+    "Revalidar fila, controles, pares e ausência de lote duplicado antes da proposta."
+  ],
+  "next_action": "Buscar fonte brasileira independente de CMED e dos grupos dos pares; preservar diferença entre prazo europeu e brasileiro; preparar proposta com bloqueios NOMEN e VISUS conforme gates e revalidar antes de gravar."
+}
