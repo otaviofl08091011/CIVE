@@ -1,0 +1,95 @@
+{
+  "gtin": "7896658046919",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T19:07:41.707Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null,
+    "owner_authorization_ref": "CIVE-AUT-IMAGENS-20261206",
+    "note": "GTIN coberto pela declaração; ainda não existe candidata exata para vincular a permissão."
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://farmaindex.com/_next/image?q=75&url=https%3A%2F%2Fik.imagekit.io%2FFarmaindex%2Ftr%3Aw-350%2Ch-350%2Fmockups%2Ftarja-vermelha.png&w=3840",
+      "copied": false,
+      "reason": "Imagem genérica ou variante divergente, conforme evidência."
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896658046919/NOMEN/r0001.json",
+      "sha": "44b8453e38ed3be7fad64614ce22cd2c88c5b9c1"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c231b728c6502729701486e0a52bfabcaf2379c2/catalog-engine/piloto-001/cmed-candidatos.csv#L22",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação de referência, não prova imagem.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://pill.com.br/products/melysse-10mg-ml-60-ml-xarope",
+      "publisher_group": "Pill",
+      "fact": "Página confirma EAN 7896658046919 e RMS 1057300190033; acesso ao arquivo de imagem falhou.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://pill.com.br/cdn/shop/files/ache-melysse-10mg-ml-60-ml-xarope-1132063683_large.png?v=1740002168",
+      "publisher_group": "Pill",
+      "fact": "Candidata não acessível no navegador; pixels e dimensões não confirmados.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://farmaindex.com/melysse/55118",
+      "publisher_group": "Farmaindex",
+      "fact": "Página confirma EAN e RMS, mas imagem é mockup genérico, não embalagem Melysse.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://farmaindex.com/_next/image?q=75&url=https%3A%2F%2Fik.imagekit.io%2FFarmaindex%2Ftr%3Aw-350%2Ch-350%2Fmockups%2Ftarja-vermelha.png&w=3840",
+      "publisher_group": "Farmaindex",
+      "fact": "Inspeção visual efetiva: caixa genérica escrito SEM IMAGEM, rejeitada.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 22,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Inspeção de candidato rejeitado não confirma foto válida."
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "application": "Não confundir variante exata com alternativa ilustrativa; nenhuma aprovação de imagem aqui."
+    }
+  ],
+  "blockers": [
+    "Sem candidata visual exata",
+    "Dimensões originais de imagem válida não verificadas"
+  ],
+  "reason": "Pesquisa e inspeção de candidatos negativos documentadas. Não declarar permissão vinculada à foto inexistente.",
+  "strategy": "Buscar novo acervo de embalagem brasileira; excluir mockups e versão estrangeira com quantidade diferente.",
+  "next_action": "Localizar foto original legível da variante exata, medir dimensões e vincular autorização declarada ao arquivo; sem e-mail."
+}

@@ -1,0 +1,89 @@
+{
+  "gtin": "7896658046902",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T19:07:41.707Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null,
+    "owner_authorization_ref": "CIVE-AUT-IMAGENS-20261206",
+    "note": "GTIN coberto pela declaração; ainda não existe candidata exata para vincular a permissão."
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://cdn.sara.com.br/tempProductMedia/sara_mockup_380_712_50.webp?sourceKey=productMedia%2Fsara_mockup.webp",
+      "copied": false,
+      "reason": "Imagem genérica ou variante divergente, conforme evidência."
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896658046902/NOMEN/r0001.json",
+      "sha": "439ab12a774524d096b15f6bceae41b135dedbca"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c231b728c6502729701486e0a52bfabcaf2379c2/catalog-engine/piloto-001/cmed-candidatos.csv#L23",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação de referência, não prova imagem.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/melysse-5-mg-ml-xarope-com-60-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658046902",
+      "publisher_group": "Sara",
+      "fact": "Página aberta confirma EAN, RMS 1057300190041, 5 mg/mL 60 mL pediátrico.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://cdn.sara.com.br/tempProductMedia/sara_mockup_380_712_50.webp?sourceKey=productMedia%2Fsara_mockup.webp",
+      "publisher_group": "Sara",
+      "fact": "Imagem efetivamente inspecionada: mockup genérico medicamento/substância/0 mg, não embalagem Melysse.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://farmaindex.com/melysse/55119",
+      "publisher_group": "Farmaindex",
+      "fact": "Resultado indexado associa EAN à apresentação, mas página direta indisponível; imagem não inspecionada.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 23,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Inspeção de candidato rejeitado não confirma foto válida."
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "application": "Não confundir variante exata com alternativa ilustrativa; nenhuma aprovação de imagem aqui."
+    }
+  ],
+  "blockers": [
+    "Sem candidata visual exata",
+    "Dimensões originais de imagem válida não verificadas"
+  ],
+  "reason": "Pesquisa e inspeção de candidatos negativos documentadas. Não declarar permissão vinculada à foto inexistente.",
+  "strategy": "Buscar novo acervo de embalagem brasileira; excluir mockups e versão estrangeira com quantidade diferente.",
+  "next_action": "Localizar foto original legível da variante exata, medir dimensões e vincular autorização declarada ao arquivo; sem e-mail."
+}

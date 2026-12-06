@@ -1,0 +1,112 @@
+{
+  "gtin": "7891045164542",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-06T19:07:41.707Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null,
+    "owner_authorization_ref": "CIVE-AUT-IMAGENS-20261206",
+    "note": "GTIN coberto pela declaração; ainda não existe candidata exata para vincular a permissão."
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://www.drogasil.com.br/_next/image?q=75&url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F14981921.webp&w=3840",
+      "copied": false,
+      "reason": "Imagem genérica ou variante divergente, conforme evidência."
+    },
+    {
+      "url": "https://cdn.shop-apotheke.com/images/D17/388/126/D17388126-p14.jpg",
+      "copied": false,
+      "reason": "Imagem genérica ou variante divergente, conforme evidência."
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0002.json",
+      "sha": "edd47ae6f51fa6ba295471c9dc25af29db143333"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c231b728c6502729701486e0a52bfabcaf2379c2/catalog-engine/piloto-001/cmed-candidatos.csv#L10",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação de referência, não prova imagem.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/cibinqo-50mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Página confirma EAN 7891045164542, RMS 1211004910013 e 50 mg/30 comprimidos.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/_next/image?q=75&url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F14981921.webp&w=3840",
+      "publisher_group": "RD Saúde",
+      "fact": "Imagem efetivamente inspecionada: caixa genérica de comprimidos e blister, sem Cibinqo; rejeitada.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://www.shop-apotheke.com/arzneimittel/17388126/cibinqo-50-mg-filmtabletten.htm",
+      "publisher_group": "Shop Apotheke",
+      "fact": "Imagem alemã inspecionada contém 28 comprimidos, não apresentação brasileira de 30; não usar.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/cibinqo-50mg-30-comprimidos-revestidos/",
+      "publisher_group": "OncoExpress",
+      "fact": "Página confirma EAN e RMS, mas sinaliza aguardando imagem; sem foto válida.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+      "publisher_group": "Pfizer",
+      "fact": "Desabastecimento temporário de 50 mg anunciado desde maio/2026; não comprova estoque.",
+      "observed_at": "2026-12-06T19:07:41.707Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
+    "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VERITAS/r0001.json",
+    "sha": "238976caea03799f99c3ed65b953590e44957d87"
+  },
+  "source_line": 10,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Inspeção de candidato rejeitado não confirma foto válida."
+    },
+    {
+      "case_id": "CIVE-PROVAO-008",
+      "application": "Não confundir variante exata com alternativa ilustrativa; nenhuma aprovação de imagem aqui."
+    }
+  ],
+  "blockers": [
+    "Sem candidata visual exata",
+    "Dimensões originais de imagem válida não verificadas"
+  ],
+  "reason": "Pesquisa e inspeção de candidatos negativos documentadas. Não declarar permissão vinculada à foto inexistente.",
+  "strategy": "Buscar novo acervo de embalagem brasileira; excluir mockups e versão estrangeira com quantidade diferente.",
+  "next_action": "Localizar foto original legível da variante exata, medir dimensões e vincular autorização declarada ao arquivo; sem e-mail."
+}
