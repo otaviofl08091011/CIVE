@@ -1,0 +1,25 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7896382708466",
+  "ticket": "r0002",
+  "context_key": "68f79d0ed0e7db4de7310939929db7afa39d71de88fe2e04776b3c1ac5ad4084",
+  "observed_at": "2026-12-06T18:33:46Z",
+  "evidence": [
+    {
+      "url": "https://www.ema.europa.eu/en/documents/product-information/verzenios-epar-product-information_en.pdf#page=25",
+      "publisher_group": "EMA (documentação regulatória europeia; origem industrial potencialmente compartilhada)",
+      "fact": "Prazo de validade de três anos; apresentações europeias de 14, 28, 42, 56, 70 ou 168 comprimidos, não comprova caixa brasileira de 30. Nova referência regulatória, não contabilizar como segunda origem industrial.",
+      "observed_at": "2026-12-06T18:33:46Z"
+    }
+  ],
+  "unresolved": [
+    "CIVE-PROVAO-016: NOMEN declara 36 meses mas perishable=false; reavaliar classificação anteriormente confirmada.",
+    "CIVE-PROVAO-008/010: foto brasileira exata, inspeção, dimensões e licença não demonstradas.",
+    "Revalidar controles e ausência de lote duplicado."
+  ],
+  "next_action": "Consultar fonte regulatória brasileira independente e acervo autorizado da embalagem de 30 unidades; verificar fila, protocolo e lotes antes de proposta."
+}
