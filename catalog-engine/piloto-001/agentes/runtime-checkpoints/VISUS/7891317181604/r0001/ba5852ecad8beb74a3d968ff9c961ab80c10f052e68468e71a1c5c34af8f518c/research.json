@@ -1,0 +1,48 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7891317181604",
+  "ticket": "r0001",
+  "context_key": "ba5852ecad8beb74a3d968ff9c961ab80c10f052e68468e71a1c5c34af8f518c",
+  "observed_at": "2026-12-06T17:27:00Z",
+  "evidence": [
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202601/23110315-lista-homologacao-pmpfrs-2c25.pdf#page=17",
+      "publisher_group": "Receita Estadual RS",
+      "fact": "EAN exato corresponde a xarope infantil 5 mg/mL 120 mL com copo; lista também EAN alternativo.",
+      "observed_at": "2026-12-06T17:27:00Z"
+    },
+    {
+      "url": "https://www.fazenda.pr.gov.br/sites/default/arquivos_restritos/files/documento/2026-03/pmpf_pr_20260313.pdf#page=51",
+      "publisher_group": "SEFA Paraná",
+      "fact": "Distingue Filinar 5 mg/mL 120 mL de Filinar G com EAN 7891317485153.",
+      "observed_at": "2026-12-06T17:27:00Z"
+    },
+    {
+      "url": "https://www.drogariaretiro.com.br/filinar-ped-5mg-120ml-90693",
+      "publisher_group": "Drogaria Retiro",
+      "fact": "Anúncio com EAN exato e apresentação 5 mg/mL 120 mL com copo; fotografia não inspecionada.",
+      "observed_at": "2026-12-06T17:27:00Z"
+    },
+    {
+      "url": "https://www.farmaciassaopaulo.com.br/filinar-xpe-ped-120ml/p",
+      "publisher_group": "Grupo DPSP",
+      "fact": "EAN exato e xarope 5 mg/mL 120 mL; página indica imagem, sem inspeção direta.",
+      "observed_at": "2026-12-06T17:27:00Z"
+    },
+    {
+      "url": "https://bula.com.br/preco/filinar-g-5mgml-xpe-fr-120-mlcopo-med-7891317181604",
+      "publisher_group": "Bula.com.br",
+      "fact": "Nome Filinar G diverge da lista fiscal para o EAN; não validar candidata por esse anúncio.",
+      "observed_at": "2026-12-06T17:27:00Z"
+    }
+  ],
+  "unresolved": [
+    "Inspeção visual direta, dimensões originais e autorização explícita",
+    "Revalidação final de fila, despacho, controles e revisão NOMEN (blob 0e3ef52dc5ec9d210eb0ad24d9ae2cf254b30718; inbox ainda indicava pending)"
+  ],
+  "next_action": "Investigar foto de embalagem exata em fonte oficial e varejo, distinguir Filinar G e versão adulta conforme casos 005, 007, 010 e 018; verificar dimensões antes de direitos; revalidar controles antes de relatório."
+}
