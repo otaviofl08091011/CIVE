@@ -1,0 +1,47 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7896658046919",
+  "ticket": "r0001",
+  "context_key": "52c0970484456abbd8a9625993b0a1de9cb80a4ce2ad3e14edb08e566b81b333",
+  "observed_at": "2026-12-06T08:25:24Z",
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/produto/biosintetica-sob-prescricao/melysse/",
+      "publisher_group": "Aché",
+      "fact": "Bula confirma acebrofilina, xarope adulto 50 mg/5 mL = 10 mg/mL, frasco 60 mL e copo; validade e fabricação indicadas na embalagem (CIVE-PROVAO-016/019).",
+      "observed_at": "2026-12-06T08:25:24Z"
+    },
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Bula-%E2%80%93-Melysse.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Bula confirma copo dosador de 10 mL e apresentação adulta de 60 mL.",
+      "observed_at": "2026-12-06T08:25:24Z"
+    },
+    {
+      "url": "https://pill.com.br/products/melysse-10mg-ml-60-ml-xarope",
+      "publisher_group": "Pill",
+      "fact": "Cadastro comercial associa EAN 7896658046919, RMS 1057300190033, Aché, xarope 10 mg/mL 60 mL; anúncio não comprova estoque físico.",
+      "observed_at": "2026-12-06T08:25:24Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/melysse/10mg-ml-caixa-com-1-frasco-com-60ml-de-xarope-copo-dosador-de-10ml/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Confirma EAN, registro e apresentação de 60 mL com copo de 10 mL; atribuição comercial Aché - Melcon deve ser preservada como divergência de metadados.",
+      "observed_at": "2026-12-06T08:25:24Z"
+    },
+    {
+      "url": "https://www.ache.com.br/descontinuacao-definitiva/melysse-acebrofilina-5-mg-ml-e-10-mg-ml-xarope/",
+      "publisher_group": "Aché",
+      "fact": "Comunicado de dezembro de 2025 declara descontinuação definitiva da produção e comercialização por motivos comerciais; estoque residual elegível conforme CIVE-PROVAO-015.",
+      "observed_at": "2026-12-06T08:25:24Z"
+    }
+  ],
+  "unresolved": [
+    "Revalidar despacho vigente, linha da fila, hashes de controles e CSV, pares e auditorias pendentes antes do relatório."
+  ],
+  "next_action": "Confirmar contexto vigente e aplicar CIVE-PROVAO-015, 016 e 019 no relatório; não confundir anúncio com estoque."
+}
