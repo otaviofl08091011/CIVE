@@ -1,0 +1,92 @@
+{
+  "gtin": "7898109241935",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:50:42.516Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": false,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "unverified_candidate": {
+    "url": "https://www.elofar.com.br/img_prdt/md_prdt_45.jpg",
+    "copied": false,
+    "inspection": "unavailable"
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7898109241935/NOMEN/r0001.json",
+      "sha": "70223af4c562da49fae41ee965e80ecb5673a5b5"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/7c9a3dc14c47fd8192ac59b4de3e1d128fe32a53/catalog-engine/piloto-001/cmed-candidatos.csv#L19",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação da linha 19; não prova imagem.",
+      "observed_at": "2026-12-06T17:50:42.516Z"
+    },
+    {
+      "url": "https://www.elofar.com.br/produto/lisomuc-10mgml",
+      "publisher_group": "Elofar",
+      "fact": "Página oficial identifica 10 mg/mL e informa descontinuação temporária da fabricação iniciada em janeiro de 2022; contém referência de imagem.",
+      "observed_at": "2026-12-06T17:50:42.516Z"
+    },
+    {
+      "url": "https://www.elofar.com.br/img_prdt/md_prdt_45.jpg",
+      "publisher_group": "Elofar",
+      "fact": "Acesso direto à imagem retornou indisponibilidade; pixels e resolução não inspecionados.",
+      "observed_at": "2026-12-06T17:50:42.516Z"
+    },
+    {
+      "url": "https://www.maxifarma.com.br/lisomuc-10mgml-xpe-fr-120mlc",
+      "publisher_group": "Maxifarma",
+      "fact": "Resultado indexado associa EAN 7898109241935 à apresentação 10 mg/mL 120 mL + copo.",
+      "observed_at": "2026-12-06T17:50:42.516Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/lisomuc-10-mg-ml-xarope-com-120-ml-copo-dosador-laboratorio-farmaceutico-elofar-ltda-7898109241935",
+      "publisher_group": "Sara",
+      "fact": "Resultado indexado confirma GTIN e apresentação; não comprova imagem exata nem permissão.",
+      "observed_at": "2026-12-06T17:50:42.516Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 19,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Referência não inspecionada não comprova identidade visual."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não assumir colisão real a partir de SKU divergente."
+    }
+  ],
+  "strategy": "Localizar acervo do fabricante e verificar termos; separar candidatos não inspecionados; buscar autorização por fabricante.",
+  "blockers": [
+    "Imagem exata inspecionada indisponível",
+    "Dimensões originais não verificadas",
+    "Direitos de reutilização não comprovados"
+  ],
+  "reason": "Investigação documental e tentativa de inspeção quando disponível. Nenhuma foto aprovada ou copiada.",
+  "next_action": "Solicitar ao fabricante imagem original por GTIN, com autorização explícita aplicável ao catálogo CIVE, em https://www.elofar.com.br/fale-conosco"
+}
