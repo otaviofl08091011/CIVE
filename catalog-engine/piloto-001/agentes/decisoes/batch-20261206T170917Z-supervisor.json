@@ -1,0 +1,197 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-06T17:09:17Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7891045164542",
+      "round": 1,
+      "observed_at": "2026-12-06T17:09:17Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+          "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
+          "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://cima.aemps.es/cima/dochtml/ft/1211593004/FT_1211593004.html",
+          "publisher_group": "AEMPS (regulador espanhol; documentação europeia Pfizer)",
+          "fact": "Seções 6.3–6.5 da ficha técnica europeia registram validade de quatro anos e frasco de 14 ou 30 comprimidos de 50 mg; prova complementar da existência de validade, não prazo ou GTIN brasileiro.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        },
+        {
+          "url": "https://www.drogariavenancio.com.br/cibinqo-50mg-30com/p",
+          "publisher_group": "Drogaria Venancio",
+          "fact": "Resultado indexado associa Cibinqo 50 mg 30 comprimidos, EAN 7891045164542 e registro 1211004910013; abertura direta indisponível; não comprova estoque nem foto.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+          "publisher_group": "Pfizer Brasil (fonte primária complementar, não grupo independente novo)",
+          "fact": "Comunicado de 23/10/2025 anuncia desabastecimento temporário de 50 mg a partir de maio de 2026 e prevê normalização em maio de 2027; previsão não é estoque atual.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "reject",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "classification": {
+        "perishable": true,
+        "expiry_policy": "required",
+        "basis": "NOMEN registrou perishable:false apesar de validade de 36 meses e vencimento obrigatório; corrigir conforme PROVAO-016/017. Não exigir prazo após abertura como gate."
+      },
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "NOMEN registrou perishable:false apesar de validade de 36 meses e vencimento obrigatório; corrigir conforme PROVAO-016/017. Não exigir prazo após abertura como gate."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Fotografia brasileira exata, inspeção visual, dimensões originais e autorização explícita de reutilização permanecem não comprovadas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título, corrigir perishable:true e controle de validade do lote fechado; documentar comunicado Pfizer de desabastecimento, sem inferir estoque. Não converter prazo europeu em brasileiro.",
+        "VISUS": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "checkpoint_ref": {
+        "path": "catalog-engine/piloto-001/agentes/runtime-checkpoints/VERITAS/7891045164542/r0001/13a43b30df9cd9b20dfba56fe97bb2f1134d57d198f66bd51ee1d795cc17002f/research.json",
+        "context_key": "13a43b30df9cd9b20dfba56fe97bb2f1134d57d198f66bd51ee1d795cc17002f"
+      },
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade operacional, sem inferir data de lote."
+        },
+        {
+          "case_id": "CIVE-PROVAO-017",
+          "application": "Não exigir conservação ou prazo pós-abertura como condição de cadastro."
+        },
+        {
+          "case_id": "CIVE-PROVAO-014",
+          "application": "Indisponibilidade não impede catalogação de estoque residual; sem afirmação de estoque físico."
+        }
+      ]
+    },
+    {
+      "gtin": "7891106000956",
+      "round": 3,
+      "observed_at": "2026-12-06T17:09:17Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/NOMEN/r0001.json",
+          "sha": "234a67ef08ed6f41fe63c80f64a81ee860c32e3a"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0002.json",
+          "sha": "7e0cdc40c4679a5ef6b1e0cd01d9dcf1aaf019f3"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogariavenancio.com.br/baycuten-n-bayer-40g-creme-dermatologico/p",
+          "publisher_group": "Drogaria Venancio",
+          "fact": "Resultado indexado associa Bayer, creme 40 g, EAN 7891106000956 e registro 1705600230032; página recuperada confirma nome/forma/volume. Não comprova estoque físico ou foto autorizada.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        },
+        {
+          "url": "https://www.natusfarma.com.br/baycuten-n-bayer-creme-40g-/p",
+          "publisher_group": "Natus Farma",
+          "fact": "Resultado indexado associa Baycuten N Bayer creme 40 g ao EAN 7891106000956; origem de dados comerciais pode ser compartilhada, não tratada como confirmação editorial independente adicional.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://www.bayer.com.br/pt-br/imprensa/comunicados/2026/descontinuacao-definitiva-baycuten-n",
+          "publisher_group": "Bayer (fonte primária complementar, já utilizada pelos pares)",
+          "fact": "Comunicado indexado anuncia descontinuação definitiva do creme; disponibilidade física e situação regulatória atual não demonstradas.",
+          "observed_at": "2026-12-06T17:09:17Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "classification": {
+        "perishable": true,
+        "expiry_policy": "required",
+        "basis": "Relatório NOMEN declara expiry_required:true e vencimento obrigatório; estabilidade ambiente não é ausência de validade. Pela decisão 016 a classificação operacional é perecível. Ausência de prazo nominal/pós-abertura não impede confirmação. Preservar aviso de situação regulatória não verificada e descontinuação, sem afirmar autorização de venda."
+      },
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Fotografia brasileira exata, inspeção visual, dimensões originais e autorização explícita de reutilização permanecem não comprovadas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Manter relatório textual confirmado; anotar perecibilidade operacional true nesta auditoria, estoque residual possível e situação sanitária atual não confirmada.",
+        "VISUS": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "checkpoint_ref": {
+        "path": "catalog-engine/piloto-001/agentes/runtime-checkpoints/VERITAS/7891106000956/r0003/a4d182d648e916adbf40b4ab9dbc31e142920cb9d99fa5b1ad09d6d06b6c068b/research.json",
+        "context_key": "a4d182d648e916adbf40b4ab9dbc31e142920cb9d99fa5b1ad09d6d06b6c068b"
+      },
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade operacional, sem inferir data de lote."
+        },
+        {
+          "case_id": "CIVE-PROVAO-017",
+          "application": "Não exigir conservação ou prazo pós-abertura como condição de cadastro."
+        },
+        {
+          "case_id": "CIVE-PROVAO-015",
+          "application": "Indisponibilidade não impede catalogação de estoque residual; sem afirmação de estoque físico."
+        }
+      ]
+    }
+  ]
+}
