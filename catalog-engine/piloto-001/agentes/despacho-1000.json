@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T05:25:11.982Z",
+  "generated_at": "2026-12-06T07:26:53.769Z",
   "worklist": {
     "NOMEN": [
       {
@@ -72,13 +72,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7894916503754",
-        "source_line": 13,
-        "due": "2026-12-03T12:25:51-03:00",
+        "gtin": "7894916503761",
+        "source_line": 14,
+        "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -94,13 +94,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7894916503761",
-        "source_line": 14,
+        "gtin": "7891317485153",
+        "source_line": 15,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
