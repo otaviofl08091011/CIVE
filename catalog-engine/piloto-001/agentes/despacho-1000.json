@@ -1,16 +1,16 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T17:31:02.003Z",
+  "generated_at": "2026-12-06T17:34:43.068Z",
   "worklist": {
     "NOMEN": [
       {
-        "gtin": "7896658002120",
-        "source_line": 25,
+        "gtin": "7896658012174",
+        "source_line": 27,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658002120/NOMEN/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658012174/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -26,13 +26,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7896658012167",
-        "source_line": 26,
+        "gtin": "7899095203594",
+        "source_line": 28,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658012167/NOMEN/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7899095203594/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -48,37 +48,26 @@
         "last_audit": null
       },
       {
-        "gtin": "7891045164542",
-        "source_line": 10,
-        "due": "2026-12-06T17:10:19.559Z",
-        "retry": true,
-        "ticket": "r0002",
-        "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0002.json",
+        "gtin": "7899095203600",
+        "source_line": 29,
+        "due": "2026-12-03T20:23:22.147Z",
+        "retry": false,
+        "ticket": "r0001",
+        "attempt": 1,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7899095203600/NOMEN/r0001.json",
         "task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0001",
           "status": "pending",
-          "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
-            "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
-          },
-          "reason": "Preservar título, corrigir perishable:true e controle de validade do lote fechado; documentar comunicado Pfizer de desabastecimento, sem inferir estoque. Não converter prazo europeu em brasileiro."
+          "attempt": 1,
+          "previous": null
         },
         "peer_task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0001",
           "status": "pending",
-          "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
-            "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
-          },
-          "reason": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
+          "attempt": 1,
+          "previous": null
         },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VERITAS/r0001.json",
-          "sha": "238976caea03799f99c3ed65b953590e44957d87"
-        }
+        "last_audit": null
       }
     ],
     "VISUS": [
