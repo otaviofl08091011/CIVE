@@ -1,0 +1,105 @@
+{
+  "gtin": "7891317181604",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:33:39Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "front": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background": null,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://www.drogasil.com.br/_next/image?q=75&url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F16487164.webp&w=3840",
+      "reason": "Inspeção confirmou imagem genérica, não embalagem exata.",
+      "copied": false
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/NOMEN/r0001.json",
+      "sha": "0e3ef52dc5ec9d210eb0ad24d9ae2cf254b30718"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/7ed4b54b35426bc823de613047dd894996dc0de2/catalog-engine/piloto-001/cmed-candidatos.csv#L16",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação da linha 16; não prova imagem.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/filinar-xarope-expectorante-pediatrico-120ml.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Página associa Filinar xarope 25 mg/5 mL a 120 mL, mas foto é genérica.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/_next/image?q=75&url=https%3A%2F%2Fproduct-data.raiadrogasil.io%2Fimages%2F16487164.webp&w=3840",
+      "publisher_group": "RD Saúde",
+      "fact": "Imagem efetivamente inspecionada: caixa sem marca Filinar, texto Xarope e aviso imagem meramente ilustrativa; não prova identidade. Rejeitada.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.drogariaretiro.com.br/filinar-ped-5mg-120ml-90693",
+      "publisher_group": "Drogaria Retiro",
+      "fact": "Resultado indexado associa EAN exato a Filinar 5 mg/mL xarope 120 mL + copo, sem inspeção da foto.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://bula.com.br/preco/filinar-g-5mgml-xpe-fr-120-mlcopo-med-7891317181604",
+      "publisher_group": "Bula.com.br (agregador)",
+      "fact": "Anúncio usa sufixo G com EAN do xarope; não confundir gel oral distinto nem usar anúncio como prova de colisão real.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 16,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Não confundir referência textual com imagem confirmada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não inferir colisão real por anúncio divergente."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Capacidade dosador, quando comprovada, apenas em metadados; não altera identidade fotográfica."
+    }
+  ],
+  "strategy": "Abrir candidato e inspecionar quando acessível; registrar falha de acesso ou rejeição documentada; sem copiar imagem.",
+  "blockers": [
+    "Imagem exata aprovada não encontrada",
+    "Dimensões originais não verificadas",
+    "Direitos de reutilização não comprovados",
+    "Imagem genérica RD Saúde rejeitada por inspeção efetiva; sufixo G em anúncio diverge do snapshot."
+  ],
+  "reason": "Investigação real documentada; inspeção de candidato rejeitado não confirma imagem utilizável.",
+  "next_action": "Consultar acervo de embalagem original autorizado do fabricante ou distribuidor; confirmar variante, dimensões e licença. Não repetir mockup rejeitado."
+}

@@ -1,0 +1,105 @@
+{
+  "gtin": "7896382708503",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-06T17:33:39Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "front": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background": null,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://cdn.sara.com.br/tempProductMedia/sara_mockup_380_712_50.webp?sourceKey=productMedia%2Fsara_mockup.webp",
+      "reason": "Inspeção confirmou imagem genérica, não embalagem exata.",
+      "copied": false
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+      "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/7ed4b54b35426bc823de613047dd894996dc0de2/catalog-engine/piloto-001/cmed-candidatos.csv#L8",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação da linha 8; não prova imagem.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://lojavirtual.oncoexpress.com.br/produto/verzenios-200-mg-30-cp-abemaciclibe-eli-lilly/",
+      "publisher_group": "OncoExpress",
+      "fact": "Página aberta confirma SKU exato, Lilly, 200 mg e 30 comprimidos; sem foto original comprovada.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-200-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708503",
+      "publisher_group": "Sara",
+      "fact": "Página confirma GTIN, registro 1126001990077, concentração e quantidade; rodapé reserva direitos.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://cdn.sara.com.br/tempProductMedia/sara_mockup_380_712_50.webp?sourceKey=productMedia%2Fsara_mockup.webp",
+      "publisher_group": "Sara",
+      "fact": "Imagem inspecionada mostra mockup genérico medicamento/substância/0 mg, não Verzenios. Rejeitada; não foi copiada para repositório.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
+    "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VERITAS/r0001.json",
+    "sha": "e607b7dc6df921ab4814d617693acc87bb320d05"
+  },
+  "source_line": 8,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Não confundir referência textual com imagem confirmada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não inferir colisão real por anúncio divergente."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Capacidade dosador, quando comprovada, apenas em metadados; não altera identidade fotográfica."
+    }
+  ],
+  "strategy": "Abrir candidato e inspecionar quando acessível; registrar falha de acesso ou rejeição documentada; sem copiar imagem.",
+  "blockers": [
+    "Imagem exata aprovada não encontrada",
+    "Dimensões originais não verificadas",
+    "Direitos de reutilização não comprovados",
+    "Novo mockup Sara rejeitado; não equivale a embalagem Verzenios."
+  ],
+  "reason": "Investigação real documentada; inspeção de candidato rejeitado não confirma imagem utilizável.",
+  "next_action": "Consultar acervo de embalagem original autorizado do fabricante ou distribuidor; confirmar variante, dimensões e licença. Não repetir mockup rejeitado."
+}
