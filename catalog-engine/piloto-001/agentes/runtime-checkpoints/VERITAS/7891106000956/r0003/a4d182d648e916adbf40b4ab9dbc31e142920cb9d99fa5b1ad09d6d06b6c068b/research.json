@@ -1,0 +1,31 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891106000956",
+  "ticket": "r0003",
+  "context_key": "a4d182d648e916adbf40b4ab9dbc31e142920cb9d99fa5b1ad09d6d06b6c068b",
+  "observed_at": "2026-12-06T00:25:00Z",
+  "evidence": [
+    {
+      "url": "https://www.drogariavenancio.com.br/baycuten-n-bayer-40g-creme-dermatologico/p",
+      "publisher_group": "Drogaria Venancio",
+      "fact": "Página comercial identifica Bayer, EAN exato, registro 1705600230032 e creme 40 g; indica indisponível, sem comprovar estoque físico. Fonte não presente nos dois relatórios atuais nem auditoria r0002.",
+      "observed_at": "2026-12-06T00:25:00Z"
+    },
+    {
+      "url": "https://www.natusfarma.com.br/baycuten-n-bayer-creme-40g-/p",
+      "publisher_group": "Natus Farma",
+      "fact": "Página comercial identifica EAN exato e creme Bayer 40 g; indica indisponibilidade e fotos ilustrativas, sem licença de reutilização. Origem do cadastro pode ser compartilhada; não contar como confirmação independente adicional de identidade sem verificar proveniência.",
+      "observed_at": "2026-12-06T00:25:00Z"
+    }
+  ],
+  "unresolved": [
+    "CIVE-PROVAO-001 preserva título; 015 permite catálogo residual sem afirmar estoque; 016 e 017 exigem perecibilidade por validade declarada, não prazo nominal ou pós-abertura. Confirmar documentação original e classificação estruturada.",
+    "Foto exata, pixels, dimensões e licença não comprovados.",
+    "Revalidar fila, controles, pares e lotes pendentes antes da proposta."
+  ],
+  "next_action": "Verificar fontes anteriores e origem dos cadastros comerciais, confirmar situação regulatória diretamente, consultar schema e revalidar controles antes de submeter proposta com bloqueios visuais."
+}
