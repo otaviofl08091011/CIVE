@@ -1,0 +1,260 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-06T17:37:00Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7891045164559",
+      "round": 1,
+      "observed_at": "2026-12-06T17:37:00Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+          "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+          "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogariavenancio.com.br/cibinqo-100mg-30com/p",
+          "publisher_group": "Drogaria Venancio / marketplace",
+          "fact": "Resultado indexado associa EAN exato à apresentação 100 mg 30 comprimidos; página aberta confirma apresentação, Pfizer e aviso de indisponibilidade. Não comprova estoque físico nem independência de cada feed.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        },
+        {
+          "url": "https://www.pharmed.com.br/produto/cibinqo-100mg-30-comprimidos-revestidos/",
+          "publisher_group": "Pharmed",
+          "fact": "Resultado indexado associa EAN exato a Cibinqo 100 mg 30 comprimidos revestidos. Fonte nova em relação aos dois relatórios; disponibilidade física não verificada.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf#page=21",
+          "publisher_group": "Pfizer (complementar; mesma origem dos pares)",
+          "fact": "Bula de maio de 2026, seção 7, conferida visualmente: as três concentrações têm validade de 36 meses desde fabricação e vencimento na embalagem.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "reject",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório NOMEN contém classificação provisória por temperatura e omite perecibilidade/controle de validade. Bula atual comprova validade declarada. Corrigir segundo PROVAO-016/017."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Identidade fotográfica exata, inspeção de candidata utilizável, dimensões originais e autorização explícita não demonstradas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e identidade; registrar perishable:true e validade do lote fechado, 36 meses desde fabricação na bula atual, sem calcular vencimento sem dados do lote.",
+        "VISUS": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-017",
+          "application": "Não exigir pesquisa de conservação além da evidência de validade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Conflito de identidade real exige revisão; preservar apresentações distintas."
+        }
+      ]
+    },
+    {
+      "gtin": "7891045164566",
+      "round": 1,
+      "observed_at": "2026-12-06T17:37:00Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0001.json",
+          "sha": "928437906f9eea2184e44f2e2b007509e36c835d"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VISUS/r0001.json",
+          "sha": "e5e37db4d95682e01b588493244fd3032910d6c1"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+          "publisher_group": "SEFAZ-SP",
+          "fact": "Item 245 associa EAN 7891045164566 a Cibinqo 200 mg 30 comprimidos revestidos. Documento fiscal não prova estoque nem foto.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        },
+        {
+          "url": "https://www.pharmed.com.br/produto/cibinqo-200mg-30-comprimidos-revestidos/",
+          "publisher_group": "Pharmed",
+          "fact": "Resultado indexado associa EAN exato a Cibinqo 200 mg 30 comprimidos revestidos; página direta indisponível, sem prova de estoque.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf#page=21",
+          "publisher_group": "Pfizer (complementar; mesma origem dos pares)",
+          "fact": "Bula de maio de 2026, seção 7, conferida visualmente: as três concentrações têm validade de 36 meses desde fabricação e vencimento na embalagem.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "reject",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório NOMEN contém classificação provisória por temperatura e omite perecibilidade/controle de validade. Bula atual comprova validade declarada. Corrigir segundo PROVAO-016/017."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Identidade fotográfica exata, inspeção de candidata utilizável, dimensões originais e autorização explícita não demonstradas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e identidade; registrar perishable:true e validade do lote fechado, 36 meses desde fabricação na bula atual, sem calcular vencimento sem dados do lote.",
+        "VISUS": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-017",
+          "application": "Não exigir pesquisa de conservação além da evidência de validade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Conflito de identidade real exige revisão; preservar apresentações distintas."
+        }
+      ]
+    },
+    {
+      "gtin": "7896016808197",
+      "round": 3,
+      "observed_at": "2026-12-06T17:37:00Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
+          "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
+          "sha": "e9afd219eb61ac72a58f4492c727644c4eb7a586"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.farmaciadeliveryonline.com.br/links-medicamentos/",
+          "publisher_group": "Farmácia Delivery Online",
+          "fact": "Linha 280 da página aberta associa EAN 7896016808197 ao Orencia SC 125 mg/mL, quatro seringas preenchidas, UltraSafe Passive e extensores; anúncio histórico não comprova estoque.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        },
+        {
+          "url": "https://www.normasbrasil.com.br/norma/portaria-69-2025-sp_486242.html",
+          "publisher_group": "SEFAZ-SP (reprodução Normas Brasil)",
+          "fact": "Resultado indexado da Portaria SRE 69/2025, item 4228, associa EAN exato à solução injetável SC, quatro seringas, UltraSafe Passive e extensores; página direta indisponível. Não usar como prova de foto.",
+          "observed_at": "2026-12-06T17:37:00Z"
+        }
+      ],
+      "complementaryEvidence": [],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Identidade fotográfica exata, inspeção de candidata utilizável, dimensões originais e autorização explícita não demonstradas."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar relatório textual; distinguir via SC de IV e estoque não verificado.",
+        "VISUS": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-017",
+          "application": "Não exigir pesquisa de conservação além da evidência de validade."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Conflito de identidade real exige revisão; preservar apresentações distintas."
+        }
+      ]
+    }
+  ]
+}
