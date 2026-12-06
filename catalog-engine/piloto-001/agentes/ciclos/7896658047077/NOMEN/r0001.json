@@ -1,0 +1,62 @@
+{
+  "gtin": "7896658047077",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T07:28:32Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Melysse 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador 10 mL",
+  "aliases": [
+    "Melysse 25 mg/5 mL Xarope Pediátrico 120 mL",
+    "Melysse Biosintética 5 mg/mL 120 mL"
+  ],
+  "manufacturer": "Aché Laboratórios Farmacêuticos S.A.",
+  "registration": "1057300190025",
+  "market": "BR",
+  "market_status": "Comercialização declarada em 2025 na fonte CMED; anúncios atuais encontrados, estoque físico não verificado.",
+  "classification": "perecível",
+  "previous_report": null,
+  "strategy": "Retomada do checkpoint e confirmação em fabricante, varejistas e fonte derivada CMED.",
+  "reason": "CIVE-PROVAO-016/017: validade declarada na bula, sem inferir vencimento de lote. CIVE-PROVAO-019: 25/5 = 5 exatamente. CIVE-PROVAO-001/006: marca secundária preservada em alias, acessório comprovado mantido. CIVE-PROVAO-014: anúncio não prova estoque. Sem auditoria anterior.",
+  "next_action": "Aguardar VISUS e revisão independente VERITAS pelo redutor.",
+  "blockers": [],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/produto/biosintetica-sob-prescricao/melysse/",
+      "publisher_group": "Aché",
+      "fact": "Acebrofilina, xarope pediátrico 25 mg/5 mL = 5 mg/mL, frasco 120 mL com dosador; bula declara fabricação e validade na embalagem.",
+      "observed_at": "2026-12-06T07:28:32Z"
+    },
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Melysse_BU01_VP.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Apresentação pediátrica 5 mg/mL, 120 mL e copo dosador 10 mL.",
+      "observed_at": "2026-12-06T07:28:32Z"
+    },
+    {
+      "url": "https://ecompedpharma.retailon.com.br/melysse-25mg-5ml-xpe-ped-120ml-117669",
+      "publisher_group": "Redepharma",
+      "fact": "EAN 7896658047077, registro 1057300190025, xarope 120 mL e copo 10 mL; anúncio comercial.",
+      "observed_at": "2026-12-06T07:28:32Z"
+    },
+    {
+      "url": "https://app.farmaciasbrava.com.br/melysse-5-mg-ml-xarope-com-120-ml-copo-dosador-com-10-ml-biosintetica-ache-88402",
+      "publisher_group": "Farmácias Brava",
+      "fact": "Mesmo EAN, registro, concentração e apresentação; marca secundária Biosintética; anúncio não comprova estoque.",
+      "observed_at": "2026-12-06T07:28:32Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/melysse-5-mg-ml-xarope-ache-552922100151203/",
+      "publisher_group": "Olho no Remédio (dados CMED)",
+      "fact": "EAN, registro e apresentação fiscal coincidentes; fonte derivada da CMED, não independente do CSV regulatório.",
+      "observed_at": "2026-12-06T07:28:32Z"
+    }
+  ]
+}
