@@ -1,0 +1,66 @@
+{
+  "gtin": "7896658047084",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T00:33:17Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Melysse 10 mg/mL Xarope Adulto 120 mL + Copo Dosador 10 mL",
+  "aliases": [
+    "Melysse 50 mg/5 mL Xarope Adulto 120 mL",
+    "Melysse 10 mg/mL Xarope 120 mL"
+  ],
+  "manufacturer": "Aché Laboratórios Farmacêuticos S.A.",
+  "registration": "1057300190017",
+  "market": "BR",
+  "market_status": "listed",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "basis": "Validade declarada na bula e impressa na embalagem; sem data de lote não calcular vencimento."
+  },
+  "previous_report": null,
+  "strategy": "Retomada do checkpoint, reconsulta de bula oficial e dois varejistas independentes, comparação com CMED e validação de fila e hashes.",
+  "reason": "Identidade e apresentação concordantes. CIVE-PROVAO-019: equivalência exata 50/5=10 mg/mL, não confundir com pediátrico 5 mg/mL. CIVE-PROVAO-016 e 017: validade declarada suficiente, sem data de lote. CIVE-PROVAO-006 e 009: copo comprovado e volume 120 mL preservados. CIVE-PROVAO-014: anúncio não comprova estoque físico.",
+  "next_action": "Aguardar redutor e avaliação independente VISUS/VERITAS; verificar lote apenas quando disponível.",
+  "blockers": [],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Melysse_BU01_VP.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Acebrofilina, xarope adulto 10 mg/mL, 120 mL com copo 10 mL; 50 mg/5 mL = 10 mg/mL.",
+      "observed_at": "2026-12-06T00:33:17Z"
+    },
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Bula-%E2%80%93-Melysse.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Bula declara validade e fabricação na embalagem; conservação 15–30 °C, proteção de luz e umidade.",
+      "observed_at": "2026-12-06T00:33:17Z"
+    },
+    {
+      "url": "https://ecompedpharma.retailon.com.br/melysse-50mg-5ml-xpe-adt-120ml-117671",
+      "publisher_group": "Redepharma",
+      "fact": "GTIN 7896658047084, registro 1057300190017, adulto, xarope 120 mL e copo 10 mL; anúncio comercial.",
+      "observed_at": "2026-12-06T00:33:17Z"
+    },
+    {
+      "url": "https://pill.com.br/products/melysse-10mg-ml-120-ml-xarope",
+      "publisher_group": "Pill",
+      "fact": "GTIN e registro coincidentes, xarope 10 mg/mL 120 mL.",
+      "observed_at": "2026-12-06T00:33:17Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/melysse-10-mg-ml-xarope-ache-552922100151103/",
+      "publisher_group": "Olho no Remédio",
+      "fact": "Dados CMED reproduzidos: GTIN, registro, fabricante, frasco plástico âmbar 120 mL e copo 10 mL; registro indicado ativo.",
+      "observed_at": "2026-12-06T00:33:17Z"
+    }
+  ]
+}
