@@ -1,0 +1,71 @@
+{
+  "gtin": "7894916503754",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T07:26:14Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "front_or_slight_side": false,
+    "whole": false,
+    "intact": false,
+    "isolated": false,
+    "legible": false,
+    "white_or_black_background": false,
+    "no_hands_objects_people_watermark": false,
+    "exact_brazilian_presentation": false
+  },
+  "quality_gate": {
+    "identity_confirmed": true,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "evidence": [
+    {
+      "url": "https://www.saojoaofarmacias.com.br/aglucose-50mg-30-comprimidos-10086431-1/p",
+      "publisher_group": "Farmácias São João",
+      "fact": "EAN 7894916503754, registro 1356900350024, EMS, 50 mg e 30 comprimidos coincidem.",
+      "observed_at": "2026-12-06T07:26:14Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-50mg-com-30-comprimidos-brace-pharma-7894916503754",
+      "publisher_group": "SARA",
+      "fact": "EAN e registro coincidem; marca Brace Pharma, fabricante SIGMA e CNPJ 00.923.140/0001-31; imagem indicada mas não inspecionada.",
+      "observed_at": "2026-12-06T07:26:14Z"
+    },
+    {
+      "url": "https://bula-anvisa.s3.sa-east-1.amazonaws.com/1356900350024_paciente.pdf#page=2",
+      "publisher_group": "Anvisa/EMS",
+      "fact": "Bula identifica acarbose 50 mg e embalagem de 30 comprimidos entre apresentações.",
+      "observed_at": "2026-12-06T07:26:14Z"
+    },
+    {
+      "url": "https://apppharma.com.br/produto/aglucose-mg-com-comprimidos-18702",
+      "publisher_group": "App Pharma",
+      "fact": "Mesmo EAN e apresentação, mas registro divergente 1356900350032; não usar como prova de identidade visual.",
+      "observed_at": "2026-12-06T07:26:14Z"
+    }
+  ],
+  "previous_report": null,
+  "peer_report_revision": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0001.json",
+    "sha": "39f8862a8a57dadb0e08fd08be185cc55ac85c4c"
+  },
+  "strategy": "Busca por EAN principal e alternativo, registro e apresentação; cruzamento bula e varejo. Casos CIVE-PROVAO-005, 007, 010, 013, 018: divergência de registro preservada, sem equivalência visual presumida.",
+  "blockers": [
+    "original_image_not_inspected",
+    "original_dimensions_unverified",
+    "reuse_permission_unverified"
+  ],
+  "reason": "Identidade comercial corroborada, mas resultados textuais não permitem inspeção efetiva de imagem original nem comprovação de dimensões ou licença. Falsos nos checks significam não comprovados.",
+  "next_action": "Localizar acervo oficial EMS/Brace com fotografia original da apresentação exata, verificar dimensões e autorização explícita; esclarecer registro divergente antes de usar candidata App Pharma."
+}
