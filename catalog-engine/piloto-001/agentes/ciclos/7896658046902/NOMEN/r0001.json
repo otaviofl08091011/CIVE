@@ -1,0 +1,101 @@
+{
+  "gtin": "7896658046902",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:02:31Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Melysse 5 mg/mL Xarope Pediátrico 60 mL + Copo Dosador",
+  "aliases": [
+    "Melysse 25 mg/5 mL 60 mL + copo dosador de 10 mL"
+  ],
+  "manufacturer": "ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A.",
+  "registration": "1057300190041",
+  "market": "BR",
+  "market_status": "manufacturer_definitive_discontinuation_notice_conflicting_temporary_index_stock_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "criterion": "CIVE-PROVAO-016/017; fabricante declara vencimento na embalagem, sem data inferida."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": 10
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/cb88a438c93cd7928aae8abc8ec44228bd39bbc4/catalog-engine/piloto-001/cmed-candidatos.csv#L23",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN, registro e apresentação da linha 23 corroborados; fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.ache.com.br/produto/biosintetica-sob-prescricao/melysse/",
+      "publisher_group": "Aché",
+      "fact": "Bula: xarope adulto 50 mg/5 mL e pediátrico 25 mg/5 mL, frascos de 60 ou 120 mL com copo dosador; fabricação e vencimento na embalagem.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/melysse-5-mg-ml-xarope-com-60-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658046902",
+      "publisher_group": "SARA / Grupo NC",
+      "fact": "Página consultada confirma acebrofilina, concentração 5 mg/mL, 60 mL, copo 10 mL, pediátrico, registro 1057300190041, EAN e Biosintética/Aché.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.ache.com.br/descontinuacao-definitiva/melysse-acebrofilina-5-mg-ml-e-10-mg-ml-xarope/",
+      "publisher_group": "Aché",
+      "fact": "Comunicado indexado anuncia descontinuação definitiva de 5 e 10 mg/mL; página direta indisponível nesta consulta.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.ache.com.br/produtos/produtos-em-fase-de-descontinuacao/descontinuacao-temporaria/",
+      "publisher_group": "Aché",
+      "fact": "Índice de descontinuação temporária ainda lista Melysse. Cronologia divergente, não prova de identidade diferente.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 23,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "checkpoint_ref": null,
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-019",
+      "similarities": "Concentração líquida equivalente por mL.",
+      "differences": "Preservar volume e apresentação próprios."
+    },
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "similarities": "Validade declarada.",
+      "differences": "Sem data do lote."
+    },
+    {
+      "case_id": "CIVE-PROVAO-009",
+      "similarities": "Acessório dosador confirmado.",
+      "differences": "Copo, não colher; capacidade no metadado, PROVAO-021 ainda pendente."
+    },
+    {
+      "case_id": "CIVE-PROVAO-015",
+      "similarities": "Descontinuação não exclui estoque residual.",
+      "differences": "Índices divergentes; não afirmar estoque ou situação sanitária."
+    }
+  ],
+  "blockers": [
+    "Reconciliar cronologia de descontinuação; preservar comunicados conflitantes.",
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Confrontar snapshot, bula oficial e referência comercial exata; diferenciar dose/volume e não inferir estoque.",
+  "reason": "Identidade e apresentação textual corroboradas. Título candidato, não aprovação integral.",
+  "next_action": "VERITAS confirmar título, classificação e mercado após VISUS; verificar cronologia quando aplicável."
+}
