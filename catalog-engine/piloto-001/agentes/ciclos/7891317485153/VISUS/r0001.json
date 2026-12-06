@@ -1,0 +1,91 @@
+{
+  "gtin": "7891317485153",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:02:31Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "source_line": 15,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "previous_report": null,
+  "last_audit": null,
+  "execution_mode": "direct_supervisor_intervention",
+  "checkpoint_ref": null,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": false,
+    "front": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/NOMEN/r0001.json",
+      "sha": "6b8647058ca40a41b1fe7a0695f63edace3c3bcc"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c62153767935bd79f899a17704732b5250c55522/catalog-engine/piloto-001/cmed-candidatos.csv#L15",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação do snapshot fixo 9b226f9038c1c6a14f40c2777661bb910ec05e9f; não prova identidade visual.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/filinar-g-5-mg-ml-gel-oral-com-120ml-colher-medida-eurofarma-momenta-7891317485153",
+      "publisher_group": "SARA / Grupo NC",
+      "fact": "Catálogo indexado associa EAN exato a Filinar G gel oral 5 mg/mL, 120 mL e colher-medida.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.farmaciasdiariamente.com.br/filinar-g-mgml-gel-oral-m-47030",
+      "publisher_group": "Farmácias Diariamente",
+      "fact": "Resultado confirma EAN, gel oral 5 mg/mL 120 mL e colher-medida.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://bula.gratis/eurofarma_laboratorios_s_a/0/filinar_g/paciente",
+      "publisher_group": "Eurofarma (bula reproduzida)",
+      "fact": "Bula reproduzida identifica gel oral e frasco de 120 mL com colher graduada; não confirma imagem.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "similarities": "Referência comercial não comprova imagem",
+      "differences": "Produto específico ainda sem pixels verificados"
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "similarities": "Divergências comerciais exigem confirmação de identidade",
+      "differences": "Não presumir colisão de GTIN por anúncio isolado"
+    }
+  ],
+  "strategy": "Revalidar fontes documentais por EAN e apresentação; registrar divergências, sem copiar ou aprovar foto.",
+  "blockers": [
+    "Pixels originais não inspecionados",
+    "Dimensões não verificadas",
+    "Direitos de reutilização não comprovados",
+    "Não aceitar Filinar xarope como imagem do Filinar G gel oral; CIVE-PROVAO-018."
+  ],
+  "reason": "Investigação documental realizada; gates visuais false significam não comprovados, não defeito observado.",
+  "next_action": "Localizar acervo original da embalagem exata e autorização explícita; verificar inspeção, dimensões e licença. Auditoria independente pode analisar relatório e encaminhar correções."
+}

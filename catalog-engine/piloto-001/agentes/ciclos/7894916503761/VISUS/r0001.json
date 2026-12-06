@@ -1,0 +1,94 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:02:31Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "source_line": 14,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "previous_report": null,
+  "last_audit": null,
+  "execution_mode": "direct_supervisor_intervention",
+  "checkpoint_ref": {
+    "path": "catalog-engine/piloto-001/agentes/runtime-checkpoints/VISUS/7894916503761/r0001/96cdcf32446e624f62e8eb1739318ce1de66c7f5add1c4bef454564aff0776f2/research.json",
+    "context_key": "96cdcf32446e624f62e8eb1739318ce1de66c7f5add1c4bef454564aff0776f2"
+  },
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": false,
+    "front": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+      "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c62153767935bd79f899a17704732b5250c55522/catalog-engine/piloto-001/cmed-candidatos.csv#L14",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação do snapshot fixo 9b226f9038c1c6a14f40c2777661bb910ec05e9f; não prova identidade visual.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+      "publisher_group": "SARA / Grupo NC",
+      "fact": "Página identifica Aglucose acarbose 100 mg, 30 comprimidos e EAN exato; link de imagem não comprova pixels ou direitos.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/aglucose-100-mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Página consultada apresenta acarbose 100 mg, 30 comprimidos, EAN exato, mas registro 1356900350083 difere do 1356900350075 no snapshot e NOMEN. Não validar candidata.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.saojoaofarmacias.com.br/aglucose-100mg-30-comprimidos-10086432-1/p",
+      "publisher_group": "Farmácias São João",
+      "fact": "Resultado comercial usa mesmo EAN mas descreve glimepirida/Germed; conflito em anúncio, não prova de colisão física do código.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "similarities": "Referência comercial não comprova imagem",
+      "differences": "Produto específico ainda sem pixels verificados"
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "similarities": "Divergências comerciais exigem confirmação de identidade",
+      "differences": "Não presumir colisão de GTIN por anúncio isolado"
+    }
+  ],
+  "strategy": "Revalidar fontes documentais por EAN e apresentação; registrar divergências, sem copiar ou aprovar foto.",
+  "blockers": [
+    "Pixels originais não inspecionados",
+    "Dimensões não verificadas",
+    "Direitos de reutilização não comprovados",
+    "Divergência comercial de registro e princípio ativo; não tomar anúncio como confirmação de identidade. Manter apresentação do snapshot e verificar embalagem física."
+  ],
+  "reason": "Investigação documental realizada; gates visuais false significam não comprovados, não defeito observado.",
+  "next_action": "Localizar acervo original da embalagem exata e autorização explícita; verificar inspeção, dimensões e licença. Auditoria independente pode analisar relatório e encaminhar correções."
+}

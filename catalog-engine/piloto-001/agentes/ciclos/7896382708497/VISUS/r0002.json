@@ -1,0 +1,94 @@
+{
+  "gtin": "7896382708497",
+  "role": "VISUS",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-06T17:02:31Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "source_line": 7,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
+    "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VERITAS/r0001.json",
+    "sha": "4a47716e48de10d00c48176f10d608f07ff30a84"
+  },
+  "execution_mode": "direct_supervisor_intervention",
+  "checkpoint_ref": {
+    "path": "catalog-engine/piloto-001/agentes/runtime-checkpoints/VISUS/7896382708497/r0002/3a2be7e19b19f269d07bf7511248c24fdcd5cbd3d9b9b430ce5fde61fbdcc80e/research.json",
+    "context_key": "3a2be7e19b19f269d07bf7511248c24fdcd5cbd3d9b9b430ce5fde61fbdcc80e"
+  },
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null
+  },
+  "visual_checks": {
+    "actual_inspection": false,
+    "front": null,
+    "whole": null,
+    "intact": null,
+    "isolated": null,
+    "legible": null,
+    "background": null,
+    "exact_variant": null
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+      "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/c62153767935bd79f899a17704732b5250c55522/catalog-engine/piloto-001/cmed-candidatos.csv#L7",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN e apresentação do snapshot fixo 9b226f9038c1c6a14f40c2777661bb910ec05e9f; não prova identidade visual.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.novamedicamentos.com.br/verzenios-150mg-cx-60-comp-rev",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Resultado confirma EAN exato, Lilly e apresentação 150 mg com 60 comprimidos revestidos.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    },
+    {
+      "url": "https://www.maxxieconomica.com/public/detalhe-produto/verzenios-150mg-com-60-comprimidos-revestidos",
+      "publisher_group": "Maxxi Econômica",
+      "fact": "Resultado identifica EAN exato e apresentação de 60 comprimidos; pixels originais e direitos não comprovados.",
+      "observed_at": "2026-12-06T17:02:31Z"
+    }
+  ],
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "similarities": "Referência comercial não comprova imagem",
+      "differences": "Produto específico ainda sem pixels verificados"
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "similarities": "Divergências comerciais exigem confirmação de identidade",
+      "differences": "Não presumir colisão de GTIN por anúncio isolado"
+    }
+  ],
+  "strategy": "Revalidar fontes documentais por EAN e apresentação; registrar divergências, sem copiar ou aprovar foto.",
+  "blockers": [
+    "Pixels originais não inspecionados",
+    "Dimensões não verificadas",
+    "Direitos de reutilização não comprovados",
+    "Não confundir 60 comprimidos com 30; imagem e direitos não comprovados."
+  ],
+  "reason": "Investigação documental realizada; gates visuais false significam não comprovados, não defeito observado.",
+  "next_action": "Localizar acervo original da embalagem exata e autorização explícita; verificar inspeção, dimensões e licença. Auditoria independente pode analisar relatório e encaminhar correções."
+}
