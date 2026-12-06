@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T17:49:26.965Z",
+  "generated_at": "2026-12-06T17:50:59.118Z",
   "worklist": {
     "NOMEN": [
       {
@@ -83,13 +83,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7898109241959",
-        "source_line": 18,
+        "gtin": "7896658047084",
+        "source_line": 20,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241959/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658047084/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -105,13 +105,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7898109241935",
-        "source_line": 19,
+        "gtin": "7896658047077",
+        "source_line": 21,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241935/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658047077/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -127,35 +127,36 @@
         "last_audit": null
       },
       {
-        "gtin": "7896382708510",
-        "source_line": 9,
-        "due": "2026-12-04T06:34:32.600Z",
+        "gtin": "7891106000956",
+        "source_line": 2,
+        "due": "2026-12-06T17:10:19.559Z",
         "retry": true,
-        "ticket": "r0002",
-        "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0002.json",
+        "ticket": "r0003",
+        "attempt": 3,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0003.json",
         "task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0003",
+          "attempt": 3,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
-            "sha": "d7d3d35ed66e033ccbcea81c685655e02c84b193"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VISUS/r0002.json",
+            "sha": "7e0cdc40c4679a5ef6b1e0cd01d9dcf1aaf019f3"
           },
-          "reason": "Investigar acervo institucional Lilly e referência comercial OncoExpress para a variante brasileira de 60 comprimidos; confirmar pixels, dimensões >=500 e autorização explícita; não copiar sem licença."
+          "reason": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
         },
         "peer_task": {
           "ticket": "r0001",
-          "status": "confirmed",
           "attempt": 1,
+          "status": "confirmed",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/NOMEN/r0001.json",
-            "sha": "ac27853a1a11903ed0b9d88a5475f1b91a913952"
-          }
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/NOMEN/r0001.json",
+            "sha": "234a67ef08ed6f41fe63c80f64a81ee860c32e3a"
+          },
+          "reason": "Preservar título proposto; completar relatório estruturado com fontes datadas, classificação, registro e situação de descontinuação. Não converter creme em pomada."
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VERITAS/r0001.json",
-          "sha": "27118def4009928f0abced5b55183634eaf3124c"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891106000956/VERITAS/r0003.json",
+          "sha": "c9db47714ea5c38e788a54e72ac2815acec68013"
         }
       }
     ],
