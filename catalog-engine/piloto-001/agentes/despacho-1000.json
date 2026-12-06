@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T17:36:34.327Z",
+  "generated_at": "2026-12-06T17:37:50.842Z",
   "worklist": {
     "NOMEN": [
       {
@@ -48,26 +48,37 @@
         "last_audit": null
       },
       {
-        "gtin": "7899095203600",
-        "source_line": 29,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7899095203600/NOMEN/r0001.json",
+        "gtin": "7891045164559",
+        "source_line": 11,
+        "due": "2026-12-06T17:37:50.836Z",
+        "retry": true,
+        "ticket": "r0002",
+        "attempt": 2,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0002.json",
         "task": {
-          "ticket": "r0001",
+          "ticket": "r0002",
+          "attempt": 2,
           "status": "pending",
-          "attempt": 1,
-          "previous": null
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+            "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+          },
+          "reason": "Preservar título e identidade; registrar perishable:true e validade do lote fechado, 36 meses desde fabricação na bula atual, sem calcular vencimento sem dados do lote."
         },
         "peer_task": {
-          "ticket": "r0001",
+          "ticket": "r0002",
+          "attempt": 2,
           "status": "pending",
-          "attempt": 1,
-          "previous": null
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+            "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+          },
+          "reason": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
         },
-        "last_audit": null
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VERITAS/r0001.json",
+          "sha": "f2e6c72ef018c9041c92d06846e04d6767a925ce"
+        }
       }
     ],
     "VISUS": [
@@ -150,19 +161,19 @@
     ],
     "VERITAS": [
       {
-        "gtin": "7891045164559",
-        "source_line": 11,
+        "gtin": "7894916503754",
+        "source_line": 13,
         "due": "2026-12-03T12:25:51-03:00",
         "retry": false,
         "round": 1,
         "peer_report_revision": {
           "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
-            "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0001.json",
+            "sha": "39f8862a8a57dadb0e08fd08be185cc55ac85c4c"
           },
           "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
-            "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
+            "sha": "ff6260cacedc27d5668a2cf6f55025435bb9248c"
           }
         },
         "tasks": {
@@ -183,19 +194,19 @@
         "blockers": []
       },
       {
-        "gtin": "7891045164566",
-        "source_line": 12,
-        "due": "2026-12-03T12:25:51-03:00",
+        "gtin": "7894916503761",
+        "source_line": 14,
+        "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "round": 1,
         "peer_report_revision": {
           "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0001.json",
-            "sha": "928437906f9eea2184e44f2e2b007509e36c835d"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
           },
           "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VISUS/r0001.json",
-            "sha": "e5e37db4d95682e01b588493244fd3032910d6c1"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+            "sha": "0b0a3eb25ab281b18379659801dab1cddfcb5d34"
           }
         },
         "tasks": {
@@ -216,55 +227,50 @@
         "blockers": []
       },
       {
-        "gtin": "7896016808197",
-        "source_line": 3,
+        "gtin": "7896382708466",
+        "source_line": 5,
         "due": "2026-12-03T20:17:24.284Z",
         "retry": true,
-        "round": 3,
+        "round": 2,
         "peer_report_revision": {
           "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
-            "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+            "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
           },
           "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
-            "sha": "e9afd219eb61ac72a58f4492c727644c4eb7a586"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0002.json",
+            "sha": "0ea9164a8c286361b5333f77413fad96e5ec97d1"
           }
         },
         "tasks": {
           "NOMEN": {
             "ticket": "r0001",
+            "status": "confirmed",
             "attempt": 1,
-            "status": "pending",
             "previous": {
-              "path": "catalog-engine/piloto-001/agentes/NOMEN/7896016808197.json",
-              "sha": "f7bc1b060b01056df54ee1d3dc7d5175f0c1edf6"
-            },
-            "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+              "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+            }
           },
           "VISUS": {
             "ticket": "r0002",
             "attempt": 2,
             "status": "pending",
             "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0001.json",
-              "sha": "867ed1022fe7763b4bb1f709562a17940ebafdd8"
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0001.json",
+              "sha": "cf4f6efef4690efb0e9c8949eee517c89f853d44"
             },
-            "reason": "Localizar imagem brasileira exata de quatro seringas e acessórios; verificar embalagem, resolução original e licença; rejeitar imagem estrangeira."
+            "reason": "Buscar embalagem brasileira 100 mg com 30 comprimidos em fontes novas, incluindo Drogasil/Agille ou acervo oficial, verificar visualmente foto integral e obter autorização de reutilização."
           }
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0002.json",
-          "sha": "fdacbac8e96c6e531c63ab615d6c4c36437e4e8b"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0001.json",
+          "sha": "7b3b2d59a0c88e0de0d85ccbf37722bd598d3243"
         },
         "blockers": [
           {
             "owner": "VISUS",
             "reason": "Identidade visual, inspeção, resolução original e direitos de reutilização ainda não comprovados."
-          },
-          {
-            "owner": "NOMEN",
-            "reason": "Relatório legado sem gates estruturados e evidências datadas por fonte; classificação/mercado exigem confirmação documentada."
           }
         ]
       }

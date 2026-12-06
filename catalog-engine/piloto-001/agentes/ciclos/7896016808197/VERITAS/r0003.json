@@ -1,0 +1,83 @@
+{
+  "gtin": "7896016808197",
+  "round": 3,
+  "observed_at": "2026-12-06T17:37:00Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
+      "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
+      "sha": "e9afd219eb61ac72a58f4492c727644c4eb7a586"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.farmaciadeliveryonline.com.br/links-medicamentos/",
+      "publisher_group": "Farmácia Delivery Online",
+      "fact": "Linha 280 da página aberta associa EAN 7896016808197 ao Orencia SC 125 mg/mL, quatro seringas preenchidas, UltraSafe Passive e extensores; anúncio histórico não comprova estoque.",
+      "observed_at": "2026-12-06T17:37:00Z"
+    },
+    {
+      "url": "https://www.normasbrasil.com.br/norma/portaria-69-2025-sp_486242.html",
+      "publisher_group": "SEFAZ-SP (reprodução Normas Brasil)",
+      "fact": "Resultado indexado da Portaria SRE 69/2025, item 4228, associa EAN exato à solução injetável SC, quatro seringas, UltraSafe Passive e extensores; página direta indisponível. Não usar como prova de foto.",
+      "observed_at": "2026-12-06T17:37:00Z"
+    }
+  ],
+  "complementaryEvidence": [],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": true,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Identidade fotográfica exata, inspeção de candidata utilizável, dimensões originais e autorização explícita não demonstradas."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar relatório textual; distinguir via SC de IV e estoque não verificado.",
+    "VISUS": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+  },
+  "execution_mode": "github-actions-reducer",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Não exigir pesquisa de conservação além da evidência de validade."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Conflito de identidade real exige revisão; preservar apresentações distintas."
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0003",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261206T173700Z-supervisor.json",
+    "sha": "179d184dfeb41e3c4b587f341c150c132cf9dec9"
+  }
+}
