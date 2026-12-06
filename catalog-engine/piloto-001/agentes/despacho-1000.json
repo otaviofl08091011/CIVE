@@ -1,16 +1,16 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T19:02:35.320Z",
+  "generated_at": "2026-12-06T19:06:36.025Z",
   "worklist": {
     "NOMEN": [
       {
-        "gtin": "7899095203600",
-        "source_line": 29,
+        "gtin": "7896004710549",
+        "source_line": 31,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7899095203600/NOMEN/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896004710549/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -26,13 +26,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7896004710532",
-        "source_line": 30,
+        "gtin": "7898582271696",
+        "source_line": 32,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896004710532/NOMEN/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898582271696/NOMEN/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -48,37 +48,26 @@
         "last_audit": null
       },
       {
-        "gtin": "7891045164566",
-        "source_line": 12,
-        "due": "2026-12-06T17:37:50.836Z",
-        "retry": true,
-        "ticket": "r0002",
-        "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0002.json",
+        "gtin": "7898582271672",
+        "source_line": 33,
+        "due": "2026-12-03T20:23:22.147Z",
+        "retry": false,
+        "ticket": "r0001",
+        "attempt": 1,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898582271672/NOMEN/r0001.json",
         "task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0001",
           "status": "pending",
-          "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/NOMEN/r0001.json",
-            "sha": "928437906f9eea2184e44f2e2b007509e36c835d"
-          },
-          "reason": "Preservar título e identidade; registrar perishable:true e validade do lote fechado, 36 meses desde fabricação na bula atual, sem calcular vencimento sem dados do lote."
+          "attempt": 1,
+          "previous": null
         },
         "peer_task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0001",
           "status": "pending",
-          "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VISUS/r0001.json",
-            "sha": "e5e37db4d95682e01b588493244fd3032910d6c1"
-          },
-          "reason": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+          "attempt": 1,
+          "previous": null
         },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164566/VERITAS/r0001.json",
-          "sha": "d003748e5b40250cbad83cf63ca8459f7f11288b"
-        }
+        "last_audit": null
       }
     ],
     "VISUS": [
