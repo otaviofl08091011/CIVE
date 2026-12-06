@@ -1,0 +1,97 @@
+{
+  "gtin": "7896658047077",
+  "role": "VISUS",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T19:02:19.942Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "image_reference": null,
+  "dimensions": null,
+  "rights": {
+    "permission": null,
+    "source_url": null,
+    "owner_attestation": {
+      "id": "CIVE-AUT-IMAGENS-20261206",
+      "source_url": "https://github.com/otaviofl08091011/CIVE/blob/4e508d61854b45c9efe92fc6b6c6b739d98ddb74/catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
+      "scope_gtin": "7896658047077",
+      "status": "recorded; candidate-specific applicability not finalized"
+    }
+  },
+  "visual_checks": {
+    "actual_inspection": true,
+    "exact_variant": false
+  },
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": true,
+    "all_visual_checks_pass": false,
+    "dimensions_verified": false,
+    "rights_verified": false
+  },
+  "rejected_candidates": [
+    {
+      "url": "https://cdn1.staticpanvel.com.br/produtos/15/forbidden.jpg?ims=424x",
+      "reason": "Imagem genérica verificada visualmente."
+    }
+  ],
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896658047077/NOMEN/r0001.json",
+      "sha": "70281beb4e64c6ebde90d20fb24f313c02a48d46"
+    }
+  },
+  "evidence": [
+    {
+      "url": "https://www.panvel.com/panvel/melysse-5mg-ml-xarope-120-ml/p-99652",
+      "publisher_group": "Panvel",
+      "fact": "Página associa EAN 7896658047077 a xarope pediátrico 5 mg/mL (25 mg/5 mL) 120 mL; foto vinculada é genérica.",
+      "observed_at": "2026-12-06T19:02:19.942Z"
+    },
+    {
+      "url": "https://cdn1.staticpanvel.com.br/produtos/15/forbidden.jpg?ims=424x",
+      "publisher_group": "Panvel",
+      "fact": "Inspeção visual: mesma caixa genérica Panvel sem identificação da apresentação; não utilizar.",
+      "observed_at": "2026-12-06T19:02:19.942Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/melysse-5-mg-ml-xarope-com-120-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658047077",
+      "publisher_group": "Sara",
+      "fact": "Resultado indexado confirma apresentação e GTIN; não comprova identidade visual.",
+      "observed_at": "2026-12-06T19:02:19.942Z"
+    },
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/4e508d61854b45c9efe92fc6b6c6b739d98ddb74/catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
+      "publisher_group": "Proprietário CIVE",
+      "fact": "Autorização externa declarada para a coorte registrada; não licença independente. Aplicar apenas a imagem exata no escopo.",
+      "observed_at": "2026-12-06T19:02:19.942Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 21,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-005",
+      "application": "Inspecionar candidata e rejeitar imagem genérica."
+    },
+    {
+      "case_id": "CIVE-PROVAO-002",
+      "application": "Não confundir concentração do sal/éster com equivalente; comprovar rotulagem quando divergente."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Capacidade do dosador apenas em metadados."
+    }
+  ],
+  "strategy": "Pesquisar imagem original por GTIN, abrir e inspecionar candidata, documentar autorização declarada separadamente; sem envio de e-mail.",
+  "blockers": [
+    "Embalagem real exata não localizada; foto Panvel genérica.",
+    "Título NOMEN contém capacidade do copo; encaminhar adequação ao PROVAO-021 sem sobrescrever.",
+    "Dimensões originais de candidata válida não verificadas."
+  ],
+  "reason": "Investigação visual realizada; permissão declarada não substitui identidade e qualidade da imagem.",
+  "next_action": "Buscar embalagem real em acervo autorizado; verificar dimensões e origem; VERITAS encaminhar correção do título PROVAO-021."
+}
