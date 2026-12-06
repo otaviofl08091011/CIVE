@@ -1,0 +1,49 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7896658002113",
+  "ticket": "r0001",
+  "context_key": "55454ad31fd12d33d7d2de2df100d3e2a2c6e625bf896f9e82c1d3e195048ec1",
+  "observed_at": "2026-12-06T19:27:37-00:00",
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/produto/sob-prescricao/brondilat/",
+      "publisher_group": "Aché",
+      "fact": "Bula oficial de 29/03/2019 distingue 10 mg/mL adulto e 5 mg/mL pediátrico, frascos 60 ou 120 mL com copo.",
+      "observed_at": "2026-12-06T19:27:37-00:00"
+    },
+    {
+      "url": "https://caufarma.com.br/brondilat-10mg-xarope-adulto-120ml/10055-01",
+      "publisher_group": "Caufarma",
+      "fact": "EAN e registro 1057301270065 correspondem; página referencia /BACKOFFICE/Uploads/Produto/Normal/2_fml_.jpg, ainda não inspecionada.",
+      "observed_at": "2026-12-06T19:27:37-00:00"
+    },
+    {
+      "url": "https://www.farmaciamadeira.com.br/brondilat-mg-ml-xpe-adt-ml-7787",
+      "publisher_group": "Farmácia Madeira",
+      "fact": "EAN 7896658002113, xarope 10 mg/mL 120 mL e copo 10 mL.",
+      "observed_at": "2026-12-06T19:27:37-00:00"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/brondilat-10-mg-ml-xarope-ache-500501201132417/",
+      "publisher_group": "Olho no Remédio / CMED",
+      "fact": "Registro e EAN correspondentes, apresentação 120 mL e copo 10 mL.",
+      "observed_at": "2026-12-06T19:27:37-00:00"
+    },
+    {
+      "url": "https://bula.com.br/drogaria-sao-paulo/p/brondilat-acebrofilina-10mgml-120ml-xarope-adulto-7896658002113",
+      "publisher_group": "Bula / DPSP",
+      "fact": "Página referencia imagem da apresentação adulta 120 mL; 50 mg/5 mL equivale a 10 mg/mL; inspeção pendente.",
+      "observed_at": "2026-12-06T19:27:37-00:00"
+    }
+  ],
+  "unresolved": [
+    "Inspeção visual direta e URL original da candidata; dimensões se disponíveis.",
+    "Escopo da fonte fotográfica e ausência de conflito conforme autorização declarada (GTIN incluído).",
+    "Revalidar fila e controles; INBOX indica NOMEN pending mas relatório existe, SHA 4e57a0e01aca6e0855e90cc65bd26dce12e56d6e."
+  ],
+  "next_action": "Inspecionar candidata exata, distinguir 5 mg/mL e 60 mL (casos 005,010,019,021,022), conferir escopo da autorização e revalidar controles antes do relatório."
+}
