@@ -1,0 +1,42 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7894916503761",
+  "ticket": "r0001",
+  "context_key": "96cdcf32446e624f62e8eb1739318ce1de66c7f5add1c4bef454564aff0776f2",
+  "observed_at": "2026-12-06T08:25:20Z",
+  "evidence": [
+    {
+      "url": "https://www.farmacia3000toledo.com.br/produto/p93479",
+      "publisher_group": "Farmácia 3000",
+      "fact": "GTIN, registro 1356900350075, titular EMS Sigma e apresentação 100 mg 30 comprimidos coincidem.",
+      "observed_at": "2026-12-06T08:25:20Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+      "publisher_group": "SARA / Grupo NC",
+      "fact": "GTIN e registro coincidem; marca Brace Pharma e fabricante Sigma.",
+      "observed_at": "2026-12-06T08:25:20Z"
+    },
+    {
+      "url": "https://www.drogasil.com.br/aglucose-100-mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "fact": "GTIN e dose coincidem, mas registro informado 1356900350083 diverge; não validar candidata.",
+      "observed_at": "2026-12-06T08:25:20Z"
+    },
+    {
+      "url": "https://www.fazenda.pr.gov.br/sites/default/arquivos_restritos/files/documento/2025-09/pmpf_pr_20250923.pdf#page=4",
+      "publisher_group": "SEFA Paraná",
+      "fact": "Tabela fiscal distingue GTIN de 100 mg, três blisters de dez, do GTIN de 50 mg.",
+      "observed_at": "2026-12-06T08:25:20Z"
+    }
+  ],
+  "unresolved": [
+    "Inspeção visual direta, dimensões e direitos não comprovados.",
+    "Revalidar fila, despacho, hashes e NOMEN atual antes do relatório."
+  ],
+  "next_action": "Buscar imagem original brasileira de 100 mg e 30 comprimidos; esclarecer divergência de registro (CIVE-PROVAO-005, 018), não substituir por 50 mg (010), preservar gates."
+}
