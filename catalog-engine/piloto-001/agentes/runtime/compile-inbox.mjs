@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const expected={"protocol":"2f7b637d5b6c5a8bd6cf81e1053a50769d87e3f3","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"e7d99d5bb2cd308129fc9e2d9e517e2e0e3661db"};
+const expected={"protocol":"2f7b637d5b6c5a8bd6cf81e1053a50769d87e3f3","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"9eecbf11827ef22cb8f439f1c3de6f45e9da07ce"};
 const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-001",
@@ -83,6 +83,10 @@ const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-020",
     "rule": "Categoria regulatória similar/genérico/referência não é requisito comercial com identidade e demais gates confirmados. Preservar divergência; restrições sanitárias/identidade exigem tratamento separado."
+  },
+  {
+    "case_id": "CIVE-PROVAO-021",
+    "rule": "Omitir capacidade de acessório dosador no título comercial (alternativa A); manter acessório comprovado, capacidade em metadados/evidência e volume do medicamento explícito. Não fundir GTINs; se títulos indistinguíveis gerarem dúvida de identidade, encaminhar sem inventar exceção. Demais gates intactos."
   }
 ];
 function validGTIN(g){return typeof g==="string"&&/^\d{13}$/.test(g)&&[...g].reduce((a,n,i)=>a+Number(n)*(i%2?3:1),0)%10===0}

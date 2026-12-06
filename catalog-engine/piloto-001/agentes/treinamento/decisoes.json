@@ -341,6 +341,22 @@
         "Não incluir categoria regulatória no título como requisito; preservar evidências divergentes sem afirmar classificação não confirmada."
       ],
       "limits": "Não dispensa verificação de identidade, nem equivale a autorização de venda ou uso; restrições sanitárias e conflitos que afetam a identidade requerem tratamento separado. Nenhuma alteração em produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "role": "NOMEN",
+      "gtin": "7896658047084",
+      "decision": "omit_dosing_accessory_capacity_from_commercial_title",
+      "owner_justification": "Minha decisão para o CIVE-PROVAO-021 é a alternativa A. Registre no Provão e aplique aos agentes.",
+      "recorded_date": "2026-12-06",
+      "scope": "commercial_title_dosing_accessory_capacity",
+      "approved_title": "Medicamento Melysse 10 mg/mL Xarope 120 mL + Copo Dosador",
+      "derived_guidance": [
+        "Omitir a capacidade do acessório dosador no título comercial (alternativa A, sem a exceção proposta na alternativa C).",
+        "Manter a identificação do acessório comprovado quando pertinente, como + Copo Dosador; preservar a capacidade documentada em metadados e evidências.",
+        "Manter explícitos concentração, forma, volume ou quantidade do medicamento e demais atributos de identidade necessários; não confundir a capacidade do acessório com o volume do produto."
+      ],
+      "limits": "Decisão de padronização textual, não aprovação de identidade, imagem, licença ou cadastro. Se omitir a capacidade tornar apresentações comprovadamente distintas indistinguíveis, preservar GTINs e metadados separados e encaminhar a dúvida sem inventar exceção à alternativa A. Não modificar relatórios imutáveis nem produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."

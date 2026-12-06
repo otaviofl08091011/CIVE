@@ -477,7 +477,9 @@
       "identified_issue": "A base piloto registra Melysse 10 mg/mL xarope 120 mL + copo de 10 mL (GTIN 7896658047084) e variante 60 mL + copo de 10 mL (GTIN 7896658046919). Capacidade do copo é distinta do volume do medicamento e aparece explicitamente na descrição bruta. Dúvida de padronização, não conflito factual detectado.",
       "proposal": "Usar Medicamento Melysse 10 mg/mL Xarope 120 mL + Copo Dosador, omitindo capacidade do copo no título por não diferenciar as apresentações observadas; manter capacidade em evidência e volume do frasco explícito. Avaliar se proprietário prefere incluir capacidade do copo.",
       "evidence_limit": "Linhas reais do snapshot candidato; relatório NOMEN específico ainda não localizado. Título é proposta preliminar, não identidade verificada nem cadastro aprovado.",
-      "status": "awaiting_user"
+      "status": "owner_evaluated",
+      "owner_decision": "omit_dosing_accessory_capacity_from_commercial_title",
+      "owner_selected_option": "A"
     }
   ]
 }
