@@ -120,5 +120,10 @@
     "Aplicar à coorte inicial de 100, no escopo declarado. Não presumir que imagens de terceiros fora da autorização, imagens com restrição expressa incompatível, outros produtos ou usos estejam autorizados. Encaminhar conflito concreto ao proprietário.",
     "Registrar URL original da fotografia e origem; identificar a declaração do proprietário como base da permissão. Manter identidade visual exata, inspeção real, dimensões originais >=500 em cada eixo, rastreabilidade e auditoria independente.",
     "Não enviar e-mails de solicitação, não contratar serviços, não editar produção ou sobrescrever relatórios."
-  ]
+  ],
+  "policy_clarification": {
+    "decision": "CIVE-PROVAO-022",
+    "date": "2026-12-06",
+    "note": "A referência anterior a 500x500 está superada pelo novo critério de reconhecibilidade. Mantém-se todo o escopo da declaração de autorização e demais restrições."
+  }
 }

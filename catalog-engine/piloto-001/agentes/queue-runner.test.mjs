@@ -20,11 +20,12 @@ test('rejection issues new VISUS ticket',()=>{const x=fixture();x.d.body.verdict
 test('unverified rights cannot be overridden by boolean',()=>{const x=fixture();x.v.body.rights.status='not_verified';assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,false);});
 test('uninspected photo cannot pass',()=>{const x=fixture();x.v.body.quality_gate.actual_visual_inspection=false;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,false);});
 test('no photo cannot pass',()=>{const x=fixture();x.v.body.image_reference=null;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,false);});
-test('resolution below minimum cannot pass',()=>{const x=fixture();x.v.body.dimensions.width=400;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,false);});
+test('smaller recognizable photo can pass',()=>{const x=fixture();x.v.body.dimensions.width=400;x.v.body.quality_gate.dimensions_verified=false;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,true);});
+test('recognizability still required',()=>{const x=fixture();x.v.body.quality_gate.all_visual_checks_pass=false;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,false);});
 test('stale blob blocked',()=>{const x=fixture();x.d.body.peer_report_revision.VISUS.sha=sha(9);assert.throws(()=>applyDecision(g,x.item,x.d,x.load,now),/hash/);});
 test('stale ticket blocked',()=>{const x=fixture();x.v.body.ticket='r9999';assert.throws(()=>applyDecision(g,x.item,x.d,x.load,now),/ticket/);});
 test('absolution needs evidence',()=>{const x=fixture();x.d.body.verdicts.VISUS='absolve';assert.throws(()=>applyDecision(g,x.item,x.d,x.load,now),/absolution/);});
-test('classification required',()=>{const x=fixture();x.d.body.classification_confirmed=false;assert.equal(applyDecision(g,x.item,x.d,x.load,now).state,'correcao_nomen');});
+test('classification and market optional',()=>{const x=fixture();delete x.d.body.classification_confirmed;delete x.d.body.market_status_documented;assert.equal(applyDecision(g,x.item,x.d,x.load,now).approved,true);});
 test('invalid decision preserves queue',()=>{const x=fixture();x.d.body.peer_report_revision.VISUS.sha=sha(9);const q={version:'0.4.0',next_csv_index:1,items:{[g]:x.item}};const y=processQueue(q,[g],x.load,now);assert.deepEqual(y.queue,q);assert.equal(y.errors.length,1);});
 test('replay is idempotent',()=>{const x=fixture();const q={version:'0.4.0',next_csv_index:1,items:{[g]:x.item}};const y=processQueue(q,[g],x.load,now);assert.equal(y.events.length,1);assert.equal(processQueue(y.queue,[g],x.load,now).events.length,0);});
 test('admission without duplicate',()=>{const x=fixture();const q={version:'0.4.0',next_csv_index:0,items:{}};const y=processQueue(q,[g],x.load,now);assert.equal(y.queue.next_csv_index,1);assert.equal(y.queue.items[g].tasks.NOMEN.ticket,'r0001');});

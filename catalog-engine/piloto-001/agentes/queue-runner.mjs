@@ -52,10 +52,10 @@ export function applyDecision(gtin,item,decision,load,now){
    if(typeof material.proposed_title!=='string'||!material.proposed_title.trim())gates[role].normalized_title=false;
    if(t.ticket!=='legacy'&&!supplement)for(const k of ['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title'])if(b.quality_gate?.[k]!==true)gates[role][k]=false;
   }else{
-   for(const k of ['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','dimensions_verified','rights_verified'])if(material.quality_gate?.[k]!==true)gates[role][k]=false;
+   for(const k of ['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','rights_verified'])if(material.quality_gate?.[k]!==true)gates[role][k]=false;
    if(!/^https:\/\/[^/\s]+/.test(material.image_reference||''))gates[role].identity_confirmed=false;
    const dim=material.dimensions;
-   if(!dim||!Number.isInteger(dim.width)||!Number.isInteger(dim.height)||Math.min(dim.width,dim.height)<500)gates[role].dimensions_verified=false;
+   if(dim!=null&&(!Number.isFinite(dim.width)||!Number.isFinite(dim.height)||Math.min(dim.width,dim.height)<=0))throw Error('invalid image dimensions');
    const rights=material.rights;
    if(!rights||rights.status!=='verified'||typeof rights.permission!=='string'||!rights.permission.trim()||!/^https:\/\/[^/\s]+/.test(rights.source_url||''))gates[role].rights_verified=false;
   }
