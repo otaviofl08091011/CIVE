@@ -1,0 +1,988 @@
+{
+  "version": "1",
+  "campaign": "CIVE-PILOTO-001-1000",
+  "objective": "100 GTINs integralmente resolvidos; não confundir lista de candidatos ou autorização com aprovação",
+  "scope": "staging",
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "source_lines": [
+    2,
+    101
+  ],
+  "target": 100,
+  "groups": [
+    {
+      "manufacturer": "BAYER S.A.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 2,
+          "gtin": "7891106000956",
+          "brand": "BAYCUTEN N",
+          "presentation": "10 mg/g + 0,443 mg/g CREM DERM CT BG AL × 40 g",
+          "registration": "1705600230032"
+        },
+        {
+          "source_line": 50,
+          "gtin": "7891106907460",
+          "brand": "ANDROCUR",
+          "presentation": "50 mg COM CT BL AL PLAS TRANS × 20",
+          "registration": "1705600660037"
+        },
+        {
+          "source_line": 51,
+          "gtin": "7891106907491",
+          "brand": "ANDROCUR",
+          "presentation": "100 mg COM CT BL AL PLAS TRANS × 20",
+          "registration": "1705600660061"
+        },
+        {
+          "source_line": 98,
+          "gtin": "7891106906029",
+          "brand": "PRIMOSISTON",
+          "presentation": "(2 + 0,01) MG COM CT BL AL PLAS TRANS × 30",
+          "registration": "1705600710018"
+        }
+      ]
+    },
+    {
+      "manufacturer": "BRISTOL-MYERS SQUIBB FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 3,
+          "gtin": "7896016808197",
+          "brand": "ORENCIA",
+          "presentation": "125 mg/mL SOL INJ SC CT 4 SER PREENC VD TRANS + DISPOSITIVO ULTRASAFE PASSIVE + EXTENSORES DE APOIO",
+          "registration": "1018003900078"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ELI LILLY DO BRASIL LTDA",
+      "channel": {
+        "email": "sac_brasil@lilly.com",
+        "source": "https://www.lilly.com/br/sobre/contato",
+        "rights_policy": "https://www.lilly.com/br/direitos-autorais"
+      },
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 4,
+          "gtin": "7896382708442",
+          "brand": "VERZENIOS",
+          "presentation": "50 mg COM REV CT BL AL AL × 30",
+          "registration": "1126001990018"
+        },
+        {
+          "source_line": 5,
+          "gtin": "7896382708466",
+          "brand": "VERZENIOS",
+          "presentation": "100 mg COM REV CT BL AL AL × 30",
+          "registration": "1126001990034"
+        },
+        {
+          "source_line": 6,
+          "gtin": "7896382708480",
+          "brand": "VERZENIOS",
+          "presentation": "150 mg COM REV CT BL AL AL × 30",
+          "registration": "1126001990050"
+        },
+        {
+          "source_line": 7,
+          "gtin": "7896382708497",
+          "brand": "VERZENIOS",
+          "presentation": "150 mg COM REV CT BL AL AL × 60",
+          "registration": "1126001990069"
+        },
+        {
+          "source_line": 8,
+          "gtin": "7896382708503",
+          "brand": "VERZENIOS",
+          "presentation": "200 mg COM REV CT BL AL AL × 30",
+          "registration": "1126001990077"
+        },
+        {
+          "source_line": 9,
+          "gtin": "7896382708510",
+          "brand": "VERZENIOS",
+          "presentation": "200 mg COM REV CT BL AL AL × 60",
+          "registration": "1126001990085"
+        }
+      ]
+    },
+    {
+      "manufacturer": "PFIZER BRASIL LTDA",
+      "channel": {
+        "source": "https://www.pfizer.com.br/sobre-a-pfizer"
+      },
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 10,
+          "gtin": "7891045164542",
+          "brand": "CIBINQO",
+          "presentation": "50 mg COM REV CT FR PLAS PEAD OPC × 30",
+          "registration": "1211004910013"
+        },
+        {
+          "source_line": 11,
+          "gtin": "7891045164559",
+          "brand": "CIBINQO",
+          "presentation": "100 mg COM REV CT FR PLAS PEAD OPC × 30",
+          "registration": "1211004910021"
+        },
+        {
+          "source_line": 12,
+          "gtin": "7891045164566",
+          "brand": "CIBINQO",
+          "presentation": "200 mg COM REV CT FR PLAS PEAD OPC × 30",
+          "registration": "1211004910031"
+        },
+        {
+          "source_line": 85,
+          "gtin": "7891268101799",
+          "brand": "DEPO-PROVERA",
+          "presentation": "150 mg/mL SUS INJ CT FA VD TRANS × 1 mL",
+          "registration": "1211003670019"
+        },
+        {
+          "source_line": 86,
+          "gtin": "7891268101782",
+          "brand": "DEPO-PROVERA",
+          "presentation": "150 mg/mL SUS INJ CT BL PLAS PLAS TRANS × SER VD TRANS PREENC × 1 mL + AG DESC",
+          "registration": "1211003670027"
+        },
+        {
+          "source_line": 87,
+          "gtin": "7891268106213",
+          "brand": "PROVERA",
+          "presentation": "10 mg COM CT BL AL PLAS TRANS × 14",
+          "registration": "1211004000033"
+        },
+        {
+          "source_line": 92,
+          "gtin": "7891268101706",
+          "brand": "DEPO-MEDROL",
+          "presentation": "40 mg/mL SUS INJ CT FA VD TRANS × 2 mL",
+          "registration": "1211004280011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "EMS SIGMA PHARMA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 13,
+          "gtin": "7894916503754",
+          "brand": "AGLUCOSE",
+          "presentation": "50 mg COM CT BL AL AL × 30",
+          "registration": "1356900350024"
+        },
+        {
+          "source_line": 14,
+          "gtin": "7894916503761",
+          "brand": "AGLUCOSE",
+          "presentation": "100 mg COM CT BL AL AL × 30",
+          "registration": "1356900350075"
+        }
+      ]
+    },
+    {
+      "manufacturer": "EUROFARMA LABORATORIOS S.A.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 15,
+          "gtin": "7891317485153",
+          "brand": "FILINAR G",
+          "presentation": "5 mg/mL GEL OR CT FR PLAS TRANS × 120 mL + COL",
+          "registration": "1004310860022"
+        },
+        {
+          "source_line": 16,
+          "gtin": "7891317181604",
+          "brand": "FILINAR",
+          "presentation": "5 mg/mL XPE CT FR VD AMB × 120 mL + COP",
+          "registration": "1004311580015"
+        },
+        {
+          "source_line": 17,
+          "gtin": "7891317181611",
+          "brand": "FILINAR",
+          "presentation": "10 mg/mL XPE CT FR VD AMB × 120 mL + COP",
+          "registration": "1004311580023"
+        },
+        {
+          "source_line": 34,
+          "gtin": "7891317412661",
+          "brand": "PROFLAM",
+          "presentation": "15 mg/g CREM CT TB AL × 30 g",
+          "registration": "1004308170014"
+        },
+        {
+          "source_line": 35,
+          "gtin": "7891317411923",
+          "brand": "PROFLAM",
+          "presentation": "100 mg COM REV CT BL AL/AL × 12",
+          "registration": "1004308170030"
+        },
+        {
+          "source_line": 42,
+          "gtin": "7891317003814",
+          "brand": "MATIZ",
+          "presentation": "250 mg COM CT BL AL PLAS TRANS × 120",
+          "registration": "1004312590022"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LABORATÓRIO FARMACÊUTICO ELOFAR LTDA",
+      "channel": {
+        "email": "sac@elofar.com.br",
+        "source": "https://www.elofar.com.br/produto/lisomuc-10mgml"
+      },
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 18,
+          "gtin": "7898109241959",
+          "brand": "LISOMUC",
+          "presentation": "5 mg /mL XPE CT FR PET AMB × 120 mL + COP",
+          "registration": "1038501090021"
+        },
+        {
+          "source_line": 19,
+          "gtin": "7898109241935",
+          "brand": "LISOMUC",
+          "presentation": "10 mg /mL XPE CT FR PET AMB × 120 mL + COP",
+          "registration": "1038501090056"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A",
+      "channel": {
+        "email": "cac@ache.com.br",
+        "source": "https://www.ache.com.br/fale-com-o-ache/cac/"
+      },
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 20,
+          "gtin": "7896658047084",
+          "brand": "MELYSSE",
+          "presentation": "10 mg/mL XPE CT FR PLAS AMB × 120 mL + COP × 10 mL",
+          "registration": "1057300190017"
+        },
+        {
+          "source_line": 21,
+          "gtin": "7896658047077",
+          "brand": "MELYSSE",
+          "presentation": "5 mg/mL XPE CT FR PLAS AMB × 120 mL + COP × 10 mL",
+          "registration": "1057300190025"
+        },
+        {
+          "source_line": 22,
+          "gtin": "7896658046919",
+          "brand": "MELYSSE",
+          "presentation": "10 mg/mL XPE CT FR PLAS AMB × 60 mL + COP × 10 mL",
+          "registration": "1057300190033"
+        },
+        {
+          "source_line": 23,
+          "gtin": "7896658046902",
+          "brand": "MELYSSE",
+          "presentation": "5 mg/mL XPE CT FR PLAS AMB × 60 mL + COP × 10 mL",
+          "registration": "1057300190041"
+        },
+        {
+          "source_line": 24,
+          "gtin": "7896658002113",
+          "brand": "BRONDILAT",
+          "presentation": "10 mg/mL XPE CT FR PLAS AMB × 120 mL + COP × 10 mL",
+          "registration": "1057301270065"
+        },
+        {
+          "source_line": 25,
+          "gtin": "7896658002120",
+          "brand": "BRONDILAT",
+          "presentation": "5 mg/mL XPE CT FR PLAS AMB × 120 mL + COP × 10 mL",
+          "registration": "1057301270073"
+        },
+        {
+          "source_line": 26,
+          "gtin": "7896658012167",
+          "brand": "BRONDILAT",
+          "presentation": "10 mg/mL XPE CT FR PLAS AMB × 60 mL + COP × 10 mL",
+          "registration": "1057301270091"
+        },
+        {
+          "source_line": 27,
+          "gtin": "7896658012174",
+          "brand": "BRONDILAT",
+          "presentation": "5 mg/mL XPE CT FR PLAS AMB × 60 mL + COP × 10 mL",
+          "registration": "1057301270111"
+        }
+      ]
+    },
+    {
+      "manufacturer": "GEOLAB INDÚSTRIA FARMACÊUTICA S/A",
+      "channel": {
+        "source": "https://www.geolab.com.br/contato/"
+      },
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 28,
+          "gtin": "7899095203594",
+          "brand": "BRONTEK",
+          "presentation": "10 mg/mL XPE CT FR VD AMB × 120 mL + COP",
+          "registration": "1542301160018"
+        },
+        {
+          "source_line": 29,
+          "gtin": "7899095203600",
+          "brand": "BRONTEK",
+          "presentation": "5 mg/mL XPE CT FR VD AMB × 120 mL + COP",
+          "registration": "1542301160034"
+        },
+        {
+          "source_line": 62,
+          "gtin": "7899095203204",
+          "brand": "CETADEX",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 10 g",
+          "registration": "1542300760011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 30,
+          "gtin": "7896004710532",
+          "brand": "BRONCOLEX",
+          "presentation": "5 mg/mL XPE INF CT FR PLAS AMB × 120 mL + COP",
+          "registration": "1677301840034"
+        },
+        {
+          "source_line": 31,
+          "gtin": "7896004710549",
+          "brand": "BRONCOLEX",
+          "presentation": "10 mg/mL XPE AD CT FR PLAS AMB × 120 mL + COP",
+          "registration": "1677301840042"
+        },
+        {
+          "source_line": 37,
+          "gtin": "7896004722726",
+          "brand": "ACECLO-GRAN",
+          "presentation": "100 mg COM REV CT BL AL AL × 12",
+          "registration": "1677300650101"
+        },
+        {
+          "source_line": 63,
+          "gtin": "7896004707624",
+          "brand": "DEXADERMIL",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 10 g",
+          "registration": "1677301900010"
+        }
+      ]
+    },
+    {
+      "manufacturer": "GALLIA INDUSTRIA FARMACEUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 32,
+          "gtin": "7898582271696",
+          "brand": "RESPIRAN",
+          "presentation": "5 mg/mL XPE CT FR PLAS AMB × 120 mL + CP MED",
+          "registration": "1887100060015"
+        },
+        {
+          "source_line": 33,
+          "gtin": "7898582271672",
+          "brand": "RESPIRAN",
+          "presentation": "10 mg/mL XPE CT FR PLAS AMB × 120 mL + CP MED",
+          "registration": "1887100060023"
+        }
+      ]
+    },
+    {
+      "manufacturer": "MULTILAB INDUSTRIA E COMERCIO DE PRODUTOS FARMACEUTICOS LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 36,
+          "gtin": "7895296309011",
+          "brand": "ACEFLOR",
+          "presentation": "100 mg COM REV CT BL AL AL × 12",
+          "registration": "1181903020066"
+        },
+        {
+          "source_line": 59,
+          "gtin": "7896472502110",
+          "brand": "CORTITOP",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 10 g",
+          "registration": "1181902240011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LEO PHARMA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 38,
+          "gtin": "5702191025583",
+          "brand": "ADVANTAN",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 15 g",
+          "registration": "1856900100011"
+        },
+        {
+          "source_line": 39,
+          "gtin": "5702191025538",
+          "brand": "ADVANTAN",
+          "presentation": "1 mg/mL SOL TOP CT FR PLAS OPC GOT × 20 mL",
+          "registration": "1856900100054"
+        },
+        {
+          "source_line": 40,
+          "gtin": "5702191025590",
+          "brand": "ADVANTAN",
+          "presentation": "1 mg/g EMU DERM CT BG AL × 20 g",
+          "registration": "1856900100070"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LIBBS FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 41,
+          "gtin": "7896094210189",
+          "brand": "ZOSTIDE",
+          "presentation": "250 mg COM CT BL AL PLAS PVC/PVDC TRANS × 120",
+          "registration": "1003302030018"
+        },
+        {
+          "source_line": 95,
+          "gtin": "7896094201477",
+          "brand": "NATIFA PRO",
+          "presentation": "1 mg + 0,5 mg COM REV CT BL AL PLAS TRANS CALEND × 28",
+          "registration": "1003301060010"
+        },
+        {
+          "source_line": 96,
+          "gtin": "7896094208506",
+          "brand": "NATIFA PRO UBD",
+          "presentation": "(0,5 + 0,1) MG COM REV CT BL AL PLAS PCTFE TRANS × 28",
+          "registration": "1003302110011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "CRISTÁLIA PRODUTOS QUÍMICOS FARMACÊUTICOS LTDA.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 43,
+          "gtin": "7896676438888",
+          "brand": "ABMETHA",
+          "presentation": "250 mg COM CT FR PLAS PEAD OPC × 120",
+          "registration": "1029805760011"
+        },
+        {
+          "source_line": 66,
+          "gtin": "7896676432916",
+          "brand": "FLUTINOL",
+          "presentation": "1 mg/mL SUS OFT CT FR GOT PLAS TRANS × 5 mL",
+          "registration": "1029804830022"
+        }
+      ]
+    },
+    {
+      "manufacturer": "JANSSEN-CILAG FARMACEUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 44,
+          "gtin": "7896212424351",
+          "brand": "ZYTIGA",
+          "presentation": "250 mg COM CT FR PLAS PEAD OPC × 120",
+          "registration": "1123634010019"
+        },
+        {
+          "source_line": 45,
+          "gtin": "7896212452415",
+          "brand": "ZYTIGA®",
+          "presentation": "500 mg COM REV CT FR PLAS PEAD OPC × 60",
+          "registration": "1123634200012"
+        }
+      ]
+    },
+    {
+      "manufacturer": "TEVA FARMACÊUTICA LTDA.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 46,
+          "gtin": "7898587901260",
+          "brand": "RARIJA",
+          "presentation": "250 mg COM REV CT FR PLAS PEAD OPC × 120",
+          "registration": "1557300490217"
+        },
+        {
+          "source_line": 68,
+          "gtin": "7898587900256",
+          "brand": "COPAXONE",
+          "presentation": "40 mg/mL SOL INJ SC CT 12 SER PREENC VD TRANS × 1 mL",
+          "registration": "1557300010045"
+        }
+      ]
+    },
+    {
+      "manufacturer": "UNIÃO QUÍMICA FARMACÊUTICA NACIONAL S/A",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 47,
+          "gtin": "7896006221609",
+          "brand": "BETA-LONG",
+          "presentation": "(3,00+3,00) MG/mL SUS INJ CT 25 AMP VD AMB × 1 mL",
+          "registration": "1049711730022"
+        },
+        {
+          "source_line": 71,
+          "gtin": "7896006214557",
+          "brand": "CORTIGEN",
+          "presentation": "10 mg/g CREM DERM CT BG AL × 20 g",
+          "registration": "1049714040019"
+        },
+        {
+          "source_line": 82,
+          "gtin": "7896006206781",
+          "brand": "DEMEDROX",
+          "presentation": "150 mg/mL SUS INJ IM SER PREENC VD TRANS × 1 mL",
+          "registration": "1049711890054"
+        },
+        {
+          "source_line": 83,
+          "gtin": "7896006259657",
+          "brand": "DEMEDROX",
+          "presentation": "150 mg/mL SUS INJ IM AMP VD TRANS × 1 mL",
+          "registration": "1049711890076"
+        },
+        {
+          "source_line": 91,
+          "gtin": "7896006286660",
+          "brand": "PREDI-MEDROL",
+          "presentation": "40 mg/mL SUS INJ IM CT FA VD TRANS × 2 mL",
+          "registration": "1049712120015"
+        },
+        {
+          "source_line": 93,
+          "gtin": "7896006201717",
+          "brand": "PRIMOLUT-NOR",
+          "presentation": "10 mg COM CT BL AL PLAS TRANS × 30",
+          "registration": "1049715000010"
+        },
+        {
+          "source_line": 97,
+          "gtin": "7896006201731",
+          "brand": "PRIMOSISTON",
+          "presentation": "(2 + 0,01) MG COM CT BL AL PLAS PVC/PCTFE TRANS × 30",
+          "registration": "1049714950023"
+        }
+      ]
+    },
+    {
+      "manufacturer": "COSMED INDUSTRIA DE COSMETICOS E MEDICAMENTOS S.A.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 48,
+          "gtin": "7891142128638",
+          "brand": "CELESTONE SOLUSPAN",
+          "presentation": "3,0 mg/mL + 3,945 mg/mL SUS INJ CT 1 AMP VD TRANS × 1 mL",
+          "registration": "1781707750020"
+        }
+      ]
+    },
+    {
+      "manufacturer": "MERCK S/A",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 49,
+          "gtin": "7891721022548",
+          "brand": "CETROTIDE",
+          "presentation": "0,25 mg PO LIOF SOL SC INJCT FA VD TRANS + 1 SER DIL + 2 AGU+ 2 LEN",
+          "registration": "1008903690013"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LABORATÓRIOS FERRING LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 52,
+          "gtin": "7896165600918",
+          "brand": "FIRMAGON",
+          "presentation": "80 mg PO LIOF SOL INJ SC CT FA VD TRANS + DIL SER PRENC VD TRANS × 4,2 mL + ADAPT + AGU",
+          "registration": "1287600170032"
+        },
+        {
+          "source_line": 53,
+          "gtin": "7896165600925",
+          "brand": "FIRMAGON",
+          "presentation": "120 mg PO LIOF SOL INJ SC CT 2 FA VD TRANS + 2 DIL SER PRENC VD TRANS × 3 mL + 2 ADAPT + 2 AGU",
+          "registration": "1287600170040"
+        },
+        {
+          "source_line": 54,
+          "gtin": "7896165600048",
+          "brand": "DDAVP",
+          "presentation": "0,1 mg COM CT FR PLAS PEAD OPC × 30",
+          "registration": "1287600150015"
+        },
+        {
+          "source_line": 55,
+          "gtin": "7896165600055",
+          "brand": "DDAVP",
+          "presentation": "0,2 mg COM CT FR PLAS PEAD OPC × 30",
+          "registration": "1287600150023"
+        },
+        {
+          "source_line": 56,
+          "gtin": "7896165600062",
+          "brand": "DDAVP",
+          "presentation": "4 µg/mL SOL INJ CT 10 AMP VD TRANS × 1 mL",
+          "registration": "1287600150041"
+        },
+        {
+          "source_line": 57,
+          "gtin": "7896165600024",
+          "brand": "DDAVP",
+          "presentation": "0,1 mg/mL SOL SPR NAS CT FR SPR VD AMB 2,5 mL",
+          "registration": "1287600150058"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LABORATÓRIOS OSÓRIO DE MORAES LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 58,
+          "gtin": "7898089300714",
+          "brand": "METADEX",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 10 g",
+          "registration": "1050400380015"
+        }
+      ]
+    },
+    {
+      "manufacturer": "GREENPHARMA QUÍMICA E FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 60,
+          "gtin": "0742832304825",
+          "brand": "DEXAGREEN",
+          "presentation": "1 mg/g CREM DERM CT BG AL × 10 g",
+          "registration": "1201900220011"
+        },
+        {
+          "source_line": 61,
+          "gtin": "0742832304948",
+          "brand": "DEXAGREEN",
+          "presentation": "1 mg/g CREM DERM CT 50 BG AL × 10 g (EMB HOSP)",
+          "registration": "1201900220021"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ASPEN PHARMA INDÚSTRIA FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 64,
+          "gtin": "7895858017002",
+          "brand": "FLORINEFE",
+          "presentation": "0,1 mg COM CT FR VD AMB × 100",
+          "registration": "1376401600011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "NOVARTIS BIOCIENCIAS S.A",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 65,
+          "gtin": "7896548198865",
+          "brand": "FLORATE",
+          "presentation": "1,0 mg/mL SUS OFT CT FR GOT PLAS OPC × 5 mL",
+          "registration": "1006810960014"
+        },
+        {
+          "source_line": 99,
+          "gtin": "7896261014343",
+          "brand": "SANDOSTATIN",
+          "presentation": "0,05 mg/mL SOL INJ CT 5 AMP VD TRANS × 1 mL",
+          "registration": "1006800090017"
+        },
+        {
+          "source_line": 100,
+          "gtin": "7896261014329",
+          "brand": "SANDOSTATIN",
+          "presentation": "0,1 mg/mL SOL INJ CT 5 AMP VD TRANS × 1 mL",
+          "registration": "1006800090025"
+        },
+        {
+          "source_line": 101,
+          "gtin": "7896261014350",
+          "brand": "SANDOSTATIN",
+          "presentation": "0,5 mg/mL SOL INJ CT 5 AMP VD TRANS × 1 mL",
+          "registration": "1006800090033"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ORGANON FARMACEUTICA LTDA.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 67,
+          "gtin": "7897337716581",
+          "brand": "ORGALUTRAN",
+          "presentation": "0,5 mg/mL SOL INJ SC CT SER PREENC VD TRANS × 0,5 mL",
+          "registration": "1002902120011"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ASTRAZENECA DO BRASIL LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 69,
+          "gtin": "5000456057547",
+          "brand": "ZOLADEX",
+          "presentation": "3,6 mg DEPOT + SER PREENC PLAS TRANS BS CT ENV AL POLIET × 1",
+          "registration": "1161800430038"
+        },
+        {
+          "source_line": 70,
+          "gtin": "5000456057554",
+          "brand": "ZOLADEX",
+          "presentation": "10,8 mg DEPOT + SER PREENC PLAS TRANS BS CT ENV AL POLIET × 1",
+          "registration": "1161800430046"
+        }
+      ]
+    },
+    {
+      "manufacturer": "TAKEDA PHARMA LTDA.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 72,
+          "gtin": "7896641816604",
+          "brand": "FIRAZYR",
+          "presentation": "10 mg/mL CT 1 SER × 3 mL + AGULHA",
+          "registration": "1063903050017"
+        }
+      ]
+    },
+    {
+      "manufacturer": "BEAUFOUR IPSEN FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 73,
+          "gtin": "7898932171195",
+          "brand": "SOMATULINE AUTOGEL",
+          "presentation": "60 mg SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS",
+          "registration": "1697700020078"
+        },
+        {
+          "source_line": 74,
+          "gtin": "7898932171201",
+          "brand": "SOMATULINE AUTOGEL",
+          "presentation": "90 mg SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS",
+          "registration": "1697700020086"
+        },
+        {
+          "source_line": 75,
+          "gtin": "7898932171249",
+          "brand": "SOMATULINE AUTOGEL",
+          "presentation": "120 mg SUS INJ LIB PROL SC CT ENVOL SER PREENC PLAS PP TRANS",
+          "registration": "1697700020094"
+        }
+      ]
+    },
+    {
+      "manufacturer": "SANDOZ DO BRASIL INDÚSTRIA FARMACÊUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 76,
+          "gtin": "7897595604460",
+          "brand": "LECTRUM",
+          "presentation": "3,75 mg PO LIOF SUS INJ CT FA VD TRANS AMP DIL × 1,5 mL + SER + 2 AGU",
+          "registration": "1004704100019"
+        },
+        {
+          "source_line": 77,
+          "gtin": "7897595604477",
+          "brand": "LECTRUM",
+          "presentation": "7,50 mg PO LIOF SUS INJ CT FA VD TRANS AMP DIL × 1,5 mL + SER + 2 AGU",
+          "registration": "1004704100027"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ADIUM S.A.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 78,
+          "gtin": "7892953000823",
+          "brand": "ELIGARD",
+          "presentation": "45 mg PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + BL AL PLAS TRANS DIL SER A + EMB + 2 DESSEC",
+          "registration": "1221400740053"
+        },
+        {
+          "source_line": 79,
+          "gtin": "7892953000472",
+          "brand": "ELIGARD",
+          "presentation": "7,5 mg PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + DESSEC + BL AL PLAS TRANS DIL SER A + EMB + DESSEC",
+          "registration": "1221400740088"
+        },
+        {
+          "source_line": 80,
+          "gtin": "7892953000496",
+          "brand": "ELIGARD",
+          "presentation": "22,5 mg PO LIOF SUS INJ SC LIB PROL CT BL AL PLAS TRANS SER B + AGU DISP SEGUR + DESSEC + BL AL PLAS TRANS DIL SER A + EMB + DESSEC",
+          "registration": "1221400740096"
+        }
+      ]
+    },
+    {
+      "manufacturer": "ABBVIE FARMACÊUTICA LTDA.",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 81,
+          "gtin": "8054083007984",
+          "brand": "LUPRON",
+          "presentation": "11,25 mg PO LIOF SUS INJ CT FA VD TRANS + SOL DIL AMP VD TRANS × 2 mL + SER + 2 AGU+ 2 SACHETS DE ÁLCOOL",
+          "registration": "1986000070076"
+        }
+      ]
+    },
+    {
+      "manufacturer": "GERMED FARMACEUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 84,
+          "gtin": "7894916502900",
+          "brand": "CONTRACEP",
+          "presentation": "150 mg/mL SUS INJ CT AMP VD INC × 1 mL",
+          "registration": "1058302200034"
+        }
+      ]
+    },
+    {
+      "manufacturer": "HEMAFARMA COM. E IND. FARM. LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 88,
+          "gtin": "7896316301008",
+          "brand": "CYCLOFEMINA",
+          "presentation": "25 mg/0,5 mL + 5 mg/0,5 mL SUS INJ CT AMP VD INC",
+          "registration": "1103602660013"
+        },
+        {
+          "source_line": 89,
+          "gtin": "7898079009214",
+          "brand": "LYNDAVELUNO",
+          "presentation": "25 mg/0,5 mL + 5 mg/0,5 mL SUS INJ CT AMP VD INC",
+          "registration": "1103602670019"
+        }
+      ]
+    },
+    {
+      "manufacturer": "LABORATORIO QUIMICO FARMACEUTICO BERGAMO LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 90,
+          "gtin": "7898149932183",
+          "brand": "FEMIGESTROL",
+          "presentation": "160 mg COM CT BL AL PLAS TRANS × 30",
+          "registration": "1064601230010"
+        }
+      ]
+    },
+    {
+      "manufacturer": "BIOLAB SANUS FARMACEUTICA LTDA",
+      "channel": null,
+      "permission_status": "not_verified",
+      "products": [
+        {
+          "source_line": 94,
+          "gtin": "7896241265543",
+          "brand": "SUPREMA",
+          "presentation": "2 mg + 1 mg COM REV CT BL AL PLAS INC CALEND × 28",
+          "registration": "1097401170010"
+        }
+      ]
+    }
+  ],
+  "requirements": [
+    "Fotografia original da apresentação brasileira por GTIN, concentração, volume/quantidade e registro",
+    "Dimensões originais de pelo menos 500×500",
+    "Autorização explícita do titular aplicável ao armazenamento e exibição no CIVE",
+    "Inspeção visual e auditoria independente antes de qualquer aprovação",
+    "Não copiar imagens sem autorização; não alterar fila ou produção por este manifesto"
+  ],
+  "note": "Lista de trabalho derivada do snapshot, não comprova identidade final, autorização, mercado ou disponibilidade. Contatos marcados são canais de encaminhamento, não permissões. Aguardar resposta documentada."
+}
