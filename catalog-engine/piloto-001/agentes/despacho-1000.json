@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T19:06:36.025Z",
+  "generated_at": "2026-12-06T19:07:59.873Z",
   "worklist": {
     "NOMEN": [
       {
@@ -72,13 +72,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7896658046919",
-        "source_line": 22,
+        "gtin": "7896658002113",
+        "source_line": 24,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658046919/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658002113/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -94,13 +94,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7896658046902",
-        "source_line": 23,
+        "gtin": "7896658002120",
+        "source_line": 25,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658046902/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658002120/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -116,36 +116,36 @@
         "last_audit": null
       },
       {
-        "gtin": "7891045164542",
-        "source_line": 10,
-        "due": "2026-12-06T17:10:19.559Z",
+        "gtin": "7896016808197",
+        "source_line": 3,
+        "due": "2026-12-06T17:37:50.836Z",
         "retry": true,
-        "ticket": "r0002",
-        "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0002.json",
+        "ticket": "r0003",
+        "attempt": 3,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0003.json",
         "task": {
-          "ticket": "r0002",
-          "attempt": 2,
+          "ticket": "r0003",
+          "attempt": 3,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
-            "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
+            "sha": "e9afd219eb61ac72a58f4492c727644c4eb7a586"
           },
-          "reason": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
+          "reason": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
         },
         "peer_task": {
-          "ticket": "r0002",
-          "attempt": 2,
-          "status": "pending",
+          "ticket": "r0001",
+          "attempt": 1,
+          "status": "confirmed",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
-            "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
+            "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
           },
-          "reason": "Preservar título, corrigir perishable:true e controle de validade do lote fechado; documentar comunicado Pfizer de desabastecimento, sem inferir estoque. Não converter prazo europeu em brasileiro."
+          "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VERITAS/r0001.json",
-          "sha": "238976caea03799f99c3ed65b953590e44957d87"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0003.json",
+          "sha": "807907cd37a8b5978d5745a4f4fa8f627f66481b"
         }
       }
     ],
