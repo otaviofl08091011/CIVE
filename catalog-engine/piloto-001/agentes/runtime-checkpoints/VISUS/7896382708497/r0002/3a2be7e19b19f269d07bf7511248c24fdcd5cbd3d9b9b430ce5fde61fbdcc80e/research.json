@@ -1,0 +1,36 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7896382708497",
+  "ticket": "r0002",
+  "context_key": "3a2be7e19b19f269d07bf7511248c24fdcd5cbd3d9b9b430ce5fde61fbdcc80e",
+  "observed_at": "2026-12-06T00:26:24Z",
+  "evidence": [
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/copy_of_WEBINARMONITORAMENTODOMERCADODEMEDICAMENTOSVERSOFINAL.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "fact": "Tabela associa GTIN, registro 1126001990069, GGREM 507619060022402 e dose 150 mg à Lilly.",
+      "observed_at": "2026-12-06T00:26:24Z"
+    },
+    {
+      "url": "https://www.novamedicamentos.com.br/verzenios-150mg-cx-60-comp-rev",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Página lista GTIN, Lilly e 60 comprimidos revestidos de 150 mg; imagem não inspecionada.",
+      "observed_at": "2026-12-06T00:26:24Z"
+    },
+    {
+      "url": "https://www.maxxieconomica.com/public/detalhe-produto/verzenios-150mg-com-60-comprimidos-revestidos",
+      "publisher_group": "Maxxi Econômica",
+      "fact": "EAN e apresentação coincidem, mas página declara imagens meramente ilustrativas e possibilidade de erro de cadastro.",
+      "observed_at": "2026-12-06T00:26:24Z"
+    }
+  ],
+  "unresolved": [
+    "Imagem original não inspecionada, dimensões e licença não verificadas.",
+    "Revalidar fila, hashes e ausência de relatório antes de gravar relatório oficial."
+  ],
+  "next_action": "Buscar imagem original exata em acervo brasileiro; casos CIVE-PROVAO-004, 005, 008 e 010 não dispensam identidade, quantidade, inspeção e direitos. Não usar anúncio ilustrativo como prova."
+}
