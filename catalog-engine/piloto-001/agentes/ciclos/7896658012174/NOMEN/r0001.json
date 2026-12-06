@@ -1,0 +1,82 @@
+{
+  "gtin": "7896658012174",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:49:10.899Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Brondilat 5 mg/mL Xarope Pediátrico 60 mL + Copo Dosador",
+  "manufacturer": "ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A.",
+  "registration": "1057301270111",
+  "market": "BR",
+  "market_status": "commercial_listing_stock_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "criterion": "Validade declarada pelo fabricante; não inferir vencimento do lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": 10
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/1f706a30550d32f09b5d5c2f08209080134b2473/catalog-engine/piloto-001/cmed-candidatos.csv#L27",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 27 associa GTIN, registro e apresentação; não prova estoque.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.ache.com.br/produto/sob-prescricao/brondilat/",
+      "publisher_group": "Aché",
+      "fact": "Bula identifica xarope pediátrico 5 mg/mL e frasco 60 mL; fabricação e validade constam da embalagem.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/brondilat-5-mg-ml-xarope-com-60-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658012174",
+      "publisher_group": "Sara",
+      "fact": "Página aberta confirma GTIN 7896658012174, registro 1057301270111, apresentação pediátrica 5 mg/mL 60 mL e copo 10 mL.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/brondilat/5mg-ml-caixa-com-1-frasco-com-60ml-de-xarope-infantil-1-copo-medidor/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Resultado indexado corrobora GTIN e apresentação; não confirma estoque físico.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 27,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não constitui gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Omitir capacidade do copo no título."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Cruzar snapshot, bula e evidência comercial; preservar fontes anteriores quando correção.",
+  "reason": "Título e apresentação corroborados; não equivale a cadastro aprovado.",
+  "next_action": "VISUS e VERITAS verificar imagem, identidade e classificação."
+}

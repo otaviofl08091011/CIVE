@@ -1,0 +1,83 @@
+{
+  "gtin": "7899095203594",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:49:10.899Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Brontek 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+  "manufacturer": "GEOLAB INDÚSTRIA FARMACÊUTICA S/A",
+  "registration": "1542301160018",
+  "market": "BR",
+  "market_status": "commercial_listing_stock_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "shelf_life_months": 24,
+    "criterion": "Validade declarada pelo fabricante; não inferir vencimento do lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": 10
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/1f706a30550d32f09b5d5c2f08209080134b2473/catalog-engine/piloto-001/cmed-candidatos.csv#L28",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 28 associa GTIN, registro e apresentação; não prova estoque.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.geolab.com.br/wp-content/uploads/2021/05/bula_1768310521559.pdf#page=5",
+      "publisher_group": "Geolab",
+      "fact": "Texto da bula oficial confirma xarope adulto 10 mg/mL, copo dosador e prazo de 24 meses desde fabricação. Renderização da página falhou; texto recuperado.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/brontek-10-mg-ml-xarope-com-120-ml-copo-dosador-geolab-7899095203594",
+      "publisher_group": "Sara",
+      "fact": "Página aberta confirma GTIN 7899095203594, registro 1542301160018, apresentação adulta 10 mg/mL 120 mL com copo.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.drogariaretiro.com.br/brontek-ad-120ml-49713139",
+      "publisher_group": "Drogaria Retiro",
+      "fact": "Resultado indexado corrobora GTIN e apresentação; página direta indisponível, estoque não verificado.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 28,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não constitui gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Omitir capacidade do copo no título."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Cruzar snapshot, bula e evidência comercial; preservar fontes anteriores quando correção.",
+  "reason": "Título e apresentação corroborados; não equivale a cadastro aprovado.",
+  "next_action": "VISUS e VERITAS verificar imagem, identidade e classificação."
+}

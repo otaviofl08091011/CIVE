@@ -1,0 +1,107 @@
+{
+  "gtin": "7891045164559",
+  "role": "NOMEN",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-06T17:49:10.899Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Cibinqo 100 mg 30 comprimidos revestidos",
+  "manufacturer": "PFIZER BRASIL LTDA",
+  "registration": "1211004910021",
+  "market": "BR",
+  "market_status": "manufacturer_reports_commercial_availability_stock_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "shelf_life_months": 36,
+    "criterion": "Validade declarada pelo fabricante; não inferir vencimento do lote."
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/1f706a30550d32f09b5d5c2f08209080134b2473/catalog-engine/piloto-001/cmed-candidatos.csv#L11",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 11 associa GTIN, registro e apresentação; não prova estoque.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf#page=21",
+      "publisher_group": "Pfizer",
+      "fact": "Bula profissional de 15/05/2026, página 21 inspecionada: validade de 36 meses para 50, 100 e 200 mg; vencimento na embalagem. Página 2 identifica embalagens de 30 comprimidos.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+      "publisher_group": "Pfizer",
+      "fact": "Comunicado distingue interrupção de 50 mg das apresentações 100 e 200 mg informadas disponíveis para comercialização; não comprova estoque atual.",
+      "observed_at": "2026-12-06T17:49:10.899Z"
+    },
+    {
+      "url": "https://dados.anvisa.gov.br/dados/TA_PRECO_MEDICAMENTO.csv",
+      "publisher_group": "Anvisa/CMED",
+      "date": "2026-12-03",
+      "gtin": "7891045164559",
+      "registration": "1211004910021",
+      "fact": "Snapshot local cmed-candidatos.csv: 7891045164559, registro 1211004910021, Cibinqo 100 mg, 30 comprimidos revestidos; comercialização declarada em 2025."
+    },
+    {
+      "url": "https://bula.com.br/preco/cibinqo-100mg-30-comprimidos-revestidos-7891045164559",
+      "publisher_group": "Bula.com.br",
+      "date": "2026-12-03",
+      "gtin": "7891045164559",
+      "registration": "1211004910021",
+      "fact": "Página comercial associa EAN exato à apresentação; histórico de ofertas novembro de 2026, não confirma estoque atual."
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf",
+      "publisher_group": "Pfizer",
+      "date": "2026-12-03",
+      "gtin": "7891045164559",
+      "registration": "1211004910021",
+      "fact": "Bula de maio de 2026, páginas 2 e 21: apresentações de 30 comprimidos revestidos; 15–30 °C, 36 meses, 45 dias após abertura do frasco."
+    },
+    {
+      "url": "https://www.drogasil.com.br/cibinqo-100mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "date": "2026-12-03",
+      "gtin": "7891045164559",
+      "registration": "1211004910021",
+      "fact": "EAN, registro, fabricante, dose e contagem coincidem."
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+    "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VERITAS/r0001.json",
+    "sha": "f2e6c72ef018c9041c92d06846e04d6767a925ce"
+  },
+  "source_line": 11,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não constitui gate adicional."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Cruzar snapshot, bula e evidência comercial; preservar fontes anteriores quando correção.",
+  "reason": "Título e apresentação corroborados; não equivale a cadastro aprovado.",
+  "next_action": "VISUS e VERITAS verificar imagem, identidade e classificação."
+}
