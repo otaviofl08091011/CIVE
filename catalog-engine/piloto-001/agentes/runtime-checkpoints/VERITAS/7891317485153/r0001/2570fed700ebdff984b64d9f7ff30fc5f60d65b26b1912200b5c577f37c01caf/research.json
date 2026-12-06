@@ -1,0 +1,30 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891317485153",
+  "ticket": "r0001",
+  "context_key": "2570fed700ebdff984b64d9f7ff30fc5f60d65b26b1912200b5c577f37c01caf",
+  "observed_at": "2026-12-06T19:24:33Z",
+  "evidence": [
+    {
+      "url": "https://pill.com.br/products/filinar-g-5mg-ml-120-ml-gel",
+      "publisher_group": "Pill Farmácia Digital",
+      "fact": "Página associa EAN 7891317485153 e RMS 1004310860022 a Filinar G 5 mg/mL gel 120 mL; origem upstream não demonstrada.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    },
+    {
+      "url": "https://app1.sefaz.mt.gov.br/Sistema/Legislacao/legislacaotribut.nsf/7c7b6a9347c50f55032569140065ebbf/d45a554f9b5129df0425853d0048a004/%24FILE/PORTARIA%20061-2020-SEFAZ-ANEXO.pdf#page=148",
+      "publisher_group": "SEFAZ MT",
+      "fact": "Linha 4124 associa GTIN a Filinar G 5 mg/mL gel oral 120 mL com colher medida, Eurofarma; possível origem fiscal compartilhada, não contar automaticamente como independente da CMED.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    }
+  ],
+  "unresolved": [
+    "Inspeção real da foto, URL original e origem ainda não comprovadas; GTIN consta na autorização declarada, mas escopo da foto específica não verificado.",
+    "Revalidar controles e lotes antes da proposta."
+  ],
+  "next_action": "Aplicar CIVE-PROVAO-009, 021 e 022; preservar 120 mL e colher dosadora, recuperar foto exata e verificar origem e autorização declarada; não pesquisar validade ou mercado."
+}
