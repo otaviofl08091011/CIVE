@@ -1,0 +1,95 @@
+{
+  "gtin": "7896004710532",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T19:06:20.191Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "proposed_title": "Medicamento Broncolex 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador",
+  "manufacturer": "LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA",
+  "registration": "1677301840034",
+  "market": "BR",
+  "market_status": "historical_commercialization_listed_current_regulatory_status_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "criterion": "Validade declarada em bula; sem inferir data do lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": null
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": false,
+    "presentation_confirmed": false,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/9bedd112edd4705d2ed1ea8839ac605c4daaeadc/catalog-engine/piloto-001/cmed-candidatos.csv#L30",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN, registro, apresentação e comercialização histórica na linha 30 do snapshot 9b226f9038c1c6a14f40c2777661bb910ec05e9f.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/broncolex/bula",
+      "publisher_group": "Legrand (bula reproduzida em Consulta Remédios)",
+      "fact": "Bula distingue 25 mg/5 mL pediátrico de 50 mg/5 mL adulto; fabricação e vencimento na embalagem, titular Legrand, fabricação EMS.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/portarias/2023/port_sutri1336_2023.html",
+      "publisher_group": "SEF-MG",
+      "fact": "Resultado indexado, linha 8341, associa EAN 7896004710532 e registro 1677301840034 a xarope infantil 25 mg/5 mL 120 mL. Página direta indisponível.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/broncolex-5mg-ml-com-120ml-xarope-copo-dosador-legrand-7896004710532",
+      "publisher_group": "Sara",
+      "fact": "Página aberta identifica Broncolex 5 mg/mL 120 mL com copo dosador; GTIN presente no caminho.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://www.normasbrasil.com.br/norma/portaria-73-2021-sp_420423.html",
+      "publisher_group": "SEFAZ-SP (reprodução fiscal histórica)",
+      "fact": "Registro histórico indexado associa mesmo EAN à concentração adulta 10 mg/mL, divergindo de CMED e SEF-MG mais recente; não inferir colisão física.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://dadosmedicamentos.com.br/medicamento/167730184/broncolex-167730184",
+      "publisher_group": "Dados Medicamentos (agregador regulatório)",
+      "fact": "Resultado indexado marca apresentação como inativa; consulta direta Anvisa ainda pendente, não inferir autorização de venda.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 30,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não é gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Omitir capacidade do acessório do título; não inventar capacidade."
+    }
+  ],
+  "blockers": [
+    "Divergência de concentração em referência fiscal histórica; verificar identidade sem fundir GTINs. Situação regulatória atual não confirmada.",
+    "Imagem e auditoria independente pendentes."
+  ],
+  "reason": "Proposta textual conforme snapshot e fontes mais recentes; conflito histórico ainda não resolvido.",
+  "strategy": "Cruzar fonte fixa, bula e origem fiscal/comercial; preservar divergências e evidências anteriores.",
+  "next_action": "VERITAS verificar divergência fiscal e situação atual antes de confirmar identidade."
+}

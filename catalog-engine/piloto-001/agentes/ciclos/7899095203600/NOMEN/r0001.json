@@ -1,0 +1,89 @@
+{
+  "gtin": "7899095203600",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T19:06:20.191Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Brontek 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador",
+  "manufacturer": "GEOLAB INDÚSTRIA FARMACÊUTICA S/A",
+  "registration": "1542301160034",
+  "market": "BR",
+  "market_status": "commercially_listed_stock_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "shelf_life_months": 24,
+    "criterion": "Validade declarada em bula; sem inferir data do lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": null
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/9bedd112edd4705d2ed1ea8839ac605c4daaeadc/catalog-engine/piloto-001/cmed-candidatos.csv#L29",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "GTIN, registro, apresentação e comercialização histórica na linha 29 do snapshot 9b226f9038c1c6a14f40c2777661bb910ec05e9f.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://www.geolab.com.br/produtos/brontek/",
+      "publisher_group": "Geolab",
+      "fact": "Página oficial confirma registro-base 154230116, xarope pediátrico 5 mg/mL 120 mL com copo dosador.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://dadosmedicamentos.com.br/bula/154230116/brontek-154230116",
+      "publisher_group": "Geolab (bula reproduzida em Dados Medicamentos)",
+      "fact": "Texto profissional reproduzido declara validade de 24 meses desde fabricação; não prova vencimento de lote.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/brontek-5-mg-ml-xarope-com-120-ml-copo-dosador-geolab-7899095203600",
+      "publisher_group": "Sara",
+      "fact": "Página aberta confirma GTIN 7899095203600, registro 1542301160034, apresentação pediátrica 5 mg/mL 120 mL.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    },
+    {
+      "url": "https://drogariasantaterezinha.com.br/brontek-25-mg-xpe-ped-c120-ml/19688-01",
+      "publisher_group": "Drogaria Santa Terezinha",
+      "fact": "Resultado indexado associa EAN exato a xarope pediátrico 120 mL, marca Geolab; sem prova de estoque.",
+      "observed_at": "2026-12-06T19:06:20.191Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 29,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não é gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Omitir capacidade do acessório do título; não inventar capacidade."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "reason": "Apresentação corroborada e classificação corrigida quando necessária.",
+  "strategy": "Cruzar fonte fixa, bula e origem fiscal/comercial; preservar divergências e evidências anteriores.",
+  "next_action": "VISUS/VERITAS confirmar imagem e auditoria."
+}
