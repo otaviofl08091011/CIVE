@@ -1,0 +1,42 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7891045164566",
+  "ticket": "r0002",
+  "context_key": "d354f5442b96e52f3fa478f060d3615fd2f553954832d9a465b1631e72005696",
+  "observed_at": "2026-12-06T18:24:31Z",
+  "evidence": [
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf#page=21",
+      "publisher_group": "Pfizer",
+      "fact": "Bula de 15/05/2026, seção 7: validade de 36 meses desde fabricação para 200 mg; lote e vencimento na embalagem. CIVE-PROVAO-016/017.",
+      "observed_at": "2026-12-06T18:24:31Z"
+    },
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+      "publisher_group": "SEFAZ-SP",
+      "fact": "Item 245 associa GTIN 7891045164566 a Cibinqo 200 mg, 30 comprimidos revestidos; não prova estoque.",
+      "observed_at": "2026-12-06T18:24:31Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Paciente_CDS08v1.pdf#page=9",
+      "publisher_group": "Pfizer",
+      "fact": "Bula aprovada em 03/06/2026: registro 1.2110.0491, fabricante Pfizer Manufacturing Deutschland GmbH, registrante Pfizer Brasil.",
+      "observed_at": "2026-12-06T18:24:31Z"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-cibinqo-200-mg-comprimido-revestido-com-30-pfizer/7891045164566/pdf",
+      "publisher_group": "Sara",
+      "fact": "Página indexada associa GTIN à apresentação 200 mg com 30 comprimidos revestidos; bula reproduzida não é fonte independente de validade.",
+      "observed_at": "2026-12-06T18:24:31Z"
+    }
+  ],
+  "unresolved": [
+    "Revalidar linha da fila, hashes dos controles originais, despacho e auditorias pendentes antes do relatório.",
+    "Estoque físico e vencimento individual não verificados."
+  ],
+  "next_action": "Preservar título anterior e corrigir classificação para perishable:true, validade nominal de 36 meses do lote fechado, sem calcular vencimento; revalidar controles antes de create_file oficial."
+}
