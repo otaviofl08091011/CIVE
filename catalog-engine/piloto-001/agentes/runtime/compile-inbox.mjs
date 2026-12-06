@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const expected={"protocol":"2f7b637d5b6c5a8bd6cf81e1053a50769d87e3f3","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"9eecbf11827ef22cb8f439f1c3de6f45e9da07ce"};
+const expected={"protocol":"81fd808955908174fdb60168a98a0267a6fc2d32","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"9eecbf11827ef22cb8f439f1c3de6f45e9da07ce"};
 const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-001",

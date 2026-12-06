@@ -175,7 +175,7 @@
         "VISUS": "concrete next action"
       }
     },
-    "report_validation": "Each evidence entry requires URL, publisher_group, fact/excerpt and observed_at/date. VISUS rights requires permission string plus source_url; image URL and dimensions.width/height >=500. Public availability does not establish reuse rights. Legacy reports may be returned for structured documentation.",
+    "report_validation": "Each evidence entry requires URL, publisher_group, fact/excerpt and observed_at/date. VISUS rights requires permission string plus source_url; image URL and dimensions.width/height >=500. Public availability does not establish reuse rights. Legacy reports may be returned for structured documentation. A declaração CIVE-AUT-IMAGENS-20261206 é uma base operacional de permissão fornecida pelo proprietário para o escopo registrado; não é prova de licença independente. Exigir verificação de escopo, URL original e ausência de conflito conhecido.",
     "execution_receipt": "Decision applied only when receipt exists with matching batch SHA and applied entry. Report rejection reasons; never silently edit queue."
   },
   "campaign": {
@@ -188,5 +188,13 @@
     "selection": "Use executor dispatch for each role. When first passes and retries coexist, two first passes and one retry per three slots; fill spare slots. Never bypass evidence gates.",
     "metrics": "NOMEN/VISUS/VERITAS counts unique GTINs with recorded reports; all_three distinct GTINs with a report by all 3; resolved counts only items meeting all approval gates. Queue admission not investigation.",
     "refresh": "GitHub Actions refreshes dispatch on agent report and decision pushes. VERITAS submits heartbeat if dispatch empty while unresolved items remain due. Do not overwrite queue or dispatch."
+  },
+  "owner_image_authorization": {
+    "id": "CIVE-AUT-IMAGENS-20261206",
+    "path": "catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
+    "source_url": "https://github.com/otaviofl08091011/CIVE/blob/catalogo-piloto-001/catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
+    "scope": "coorte inicial de 100 GTINs listados no registro",
+    "basis": "owner_attests_permission_obtained",
+    "rule": "Para candidato coberto pela autorização declarada, sem conflito de escopo conhecido, registrar rights.permission='owner_attested_permission_obtained' e rights.source_url apontando ao registro; manter URL original e rastreabilidade. Não afirmar licença independente verificada. Se origem/escopo contraditório ou expressamente restrito, manter pendência e encaminhar. VERITAS verifica registro, GTIN e origem; demais gates intactos. Não enviar e-mails."
   }
 }
