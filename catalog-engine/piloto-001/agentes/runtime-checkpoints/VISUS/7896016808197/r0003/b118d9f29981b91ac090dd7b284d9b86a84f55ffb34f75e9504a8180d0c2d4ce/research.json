@@ -1,0 +1,37 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VISUS",
+  "gtin": "7896016808197",
+  "ticket": "r0003",
+  "context_key": "b118d9f29981b91ac090dd7b284d9b86a84f55ffb34f75e9504a8180d0c2d4ce",
+  "observed_at": "2026-12-06T21:24:35Z",
+  "evidence": [
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/noticias-anvisa/2025/copy_of_WEBINARMONITORAMENTODOMERCADODEMEDICAMENTOSVERSOFINAL.pdf#page=17",
+      "publisher_group": "Anvisa",
+      "fact": "Tabela associa GTIN ao registro 1018003900078 e Orencia 125 mg/mL; distingue GTIN da variante 250 mg.",
+      "observed_at": "2026-12-06T21:24:35Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/orencia-sc/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Tabela distingue seis registros e EANs; 1018003900078 corresponde a 7896016808197. Candidata visual ainda não inspecionada.",
+      "observed_at": "2026-12-06T21:24:35Z"
+    },
+    {
+      "url": "https://pmc-medicamentos.seunegocionanuvem.com.br/index.php?pagina=894",
+      "publisher_group": "PMC Medicamentos",
+      "fact": "EAN e registro exatos, quatro seringas SC com UltraSafe Passive e extensores; provável reprodução CMED, não fonte fotográfica independente.",
+      "observed_at": "2026-12-06T21:24:35Z"
+    }
+  ],
+  "unresolved": [
+    "INBOX gerada 19:28 UTC; controles originais e fila atual ainda não revalidados.",
+    "Inspeção real e URL original de foto exata; não reutilizar SEFH nem vincular candidata de via ou registro divergente.",
+    "GTIN consta na autorização CIVE-AUT-IMAGENS-20261206, mas escopo da fonte fotográfica ainda não confirmado."
+  ],
+  "next_action": "Revalidar controles e recuperar foto específica do registro 1018003900078, inspecionar reconhecibilidade e origem conforme casos 005,008,018,022; sem pesquisa de validade ou mercado."
+}
