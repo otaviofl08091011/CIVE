@@ -1,0 +1,90 @@
+{
+  "gtin": "7896382708466",
+  "round": 2,
+  "observed_at": "2026-12-06T19:09:02.585Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+      "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0002.json",
+      "sha": "0ea9164a8c286361b5333f77413fad96e5ec97d1"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.novamedicamentos.com.br/verzenios-100-mg-c-30-100mg-cx-30-comp-rev",
+      "publisher_group": "Nova Medicamentos",
+      "fact": "Resultado indexado associa EAN 7896382708466 a Verzenios Lilly 100 mg 30 comprimidos revestidos.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/verzenios-100-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708466",
+      "publisher_group": "Sara",
+      "fact": "Resultado indexado confirma GTIN, concentração e apresentação. Nenhuma validação de pixels ou estoque.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "complementaryEvidence": [
+    {
+      "url": "https://bula.gratis/eli_lilly_do_brasil_ltda/1/verzenios/profissional",
+      "publisher_group": "Lilly (bula reproduzida)",
+      "fact": "Bula identifica apresentação 100 mg/30 e histórico de alteração de prazo de validade. O relatório NOMEN registra validade de 36 meses e expiry_policy required; a classificação perishable=false contradiz o Provão.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "reject",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": false,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "NOMEN",
+      "reason": "Relatório previamente confirmado contém perishable=false com expiry_policy required e prazo nominal de validade. Corrigir classificação sem repetir a pesquisa textual inteira."
+    },
+    {
+      "owner": "VISUS",
+      "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título; corrigir perishable:true e validade do lote fechado conforme bula e Provão 016/017.",
+    "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+  },
+  "execution_mode": "github-actions-reducer",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade operacional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não presumir colisão física a partir de anúncios conflitantes."
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0002",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261206T190902585Z-supervisor.json",
+    "sha": "24848ee02ade037f71168a94105f204b666980ed"
+  }
+}

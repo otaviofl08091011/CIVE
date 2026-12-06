@@ -1,0 +1,86 @@
+{
+  "gtin": "7894916503761",
+  "round": 1,
+  "observed_at": "2026-12-06T19:09:02.585Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+      "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+      "sha": "0b0a3eb25ab281b18379659801dab1cddfcb5d34"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.farmacia3000toledo.com.br/produto/p93479",
+      "publisher_group": "Farmácia 3000 Toledo",
+      "fact": "Resultado indexado associa GTIN 7894916503761 e registro 1356900350075 a Aglucose 100 mg 30 comprimidos, acarbose; nova fonte comercial, não prova estoque.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/aglucose-acarbose-100mg-30-comprimidos/p-907160",
+      "publisher_group": "Panvel",
+      "fact": "Resultado indexado corrobora GTIN exato, concentração, quantidade e acarbose. Origem de feed não garantida independente da outra loja.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "complementaryEvidence": [
+    {
+      "url": "https://bula.gratis/ems_sigma_pharma_ltda/1/aglucose/profissional",
+      "publisher_group": "EMS Sigma Pharma (bula reproduzida em Bula Gratis)",
+      "fact": "Bula identifica acarbose, apresentações de 50 e 100 mg e validade de 24 meses desde fabricação; não inferir data de lote.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": true,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título e evidências; perecibilidade operacional true pela validade declarada.",
+    "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+  },
+  "execution_mode": "github-actions-reducer",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade operacional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não presumir colisão física a partir de anúncios conflitantes."
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261206T190902585Z-supervisor.json",
+    "sha": "24848ee02ade037f71168a94105f204b666980ed"
+  }
+}

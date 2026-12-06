@@ -1,0 +1,90 @@
+{
+  "gtin": "7894916503754",
+  "round": 1,
+  "observed_at": "2026-12-06T19:09:02.585Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0001.json",
+      "sha": "39f8862a8a57dadb0e08fd08be185cc55ac85c4c"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
+      "sha": "ff6260cacedc27d5668a2cf6f55025435bb9248c"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.drogasil.com.br/aglucose-50mg-30-comprimidos.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Resultado indexado associa acarbose 50 mg, 30 comprimidos e GTIN 7894916503754; fonte nova em relação aos pares. Não comprova estoque ou foto.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    },
+    {
+      "url": "https://consultaprodutos.com.br/produto/7894916503754/aglucose-50mg-30com-p",
+      "publisher_group": "ConsultaProdutos",
+      "fact": "Resultado indexado associa GTIN exato a Aglucose 50 mg 30 comprimidos; origem do feed não demonstrada, não contar como segunda origem independente por si só.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "complementaryEvidence": [
+    {
+      "url": "https://bula.gratis/ems_sigma_pharma_ltda/1/aglucose/profissional",
+      "publisher_group": "EMS Sigma Pharma (bula reproduzida em Bula Gratis)",
+      "fact": "Bula identifica acarbose, apresentações de 50 e 100 mg e validade de 24 meses desde fabricação; não inferir data de lote.",
+      "observed_at": "2026-12-06T19:09:02.585Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "reject",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": false,
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "NOMEN",
+      "reason": "Classificação do NOMEN provisória por conservação, sem perecibilidade. Bula declara validade de 24 meses; corrigir."
+    },
+    {
+      "owner": "VISUS",
+      "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título; corrigir perishable:true e validade do lote fechado conforme bula e Provão 016/017.",
+    "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+  },
+  "execution_mode": "github-actions-reducer",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade operacional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-018",
+      "application": "Não presumir colisão física a partir de anúncios conflitantes."
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261206T190902585Z-supervisor.json",
+    "sha": "24848ee02ade037f71168a94105f204b666980ed"
+  }
+}
