@@ -1,0 +1,48 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7896004710549",
+  "ticket": "r0001",
+  "context_key": "fd98a16a669dc6f34913f2792baae1c0368c3c52d6b957cf5948e647c18ee3b3",
+  "observed_at": "2026-12-06T19:24:33Z",
+  "evidence": [
+    {
+      "url": "https://www.sara.com.br/produto/broncolex-10mg-ml-xarope-com-120ml-copo-dosador-legrand-7896004710549",
+      "publisher_group": "Sara",
+      "fact": "GTIN 7896004710549, Broncolex adulto 10 mg/mL, 120 mL, copo dosador, Legrand, registro 1677301840042.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/broncolex/10mg-ml-caixa-com-frasco-com-120ml-de-xarope-adulto-copo-medidor/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "GTIN e registro coincidentes; título adulto 10 mg/mL 120 mL com copo medidor.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    },
+    {
+      "url": "https://bula.com.br/original/broncolex",
+      "publisher_group": "Bula.com.br",
+      "fact": "Bula reproduzida: adulto 50 mg/5 mL = 10 mg/mL exatamente; frasco 120 mL e copo dosador 10 mL; pediátrico 25 mg/5 mL distinto.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    },
+    {
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/portarias/2023/port_sutri1336_2023.html",
+      "publisher_group": "SEF-MG",
+      "fact": "Item 8.340 vincula GTIN e registro à apresentação adulta 50 mg/5 mL 120 mL; item 8.341 distingue GTIN infantil.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos/arquivos/pdf_conformidade_gov_20250311_173150789.pdf#page=7",
+      "publisher_group": "Anvisa",
+      "fact": "GGREM 538820020071707, Broncolex Legrand 10 mg/mL xarope adulto frasco plástico âmbar 120 mL + copo.",
+      "observed_at": "2026-12-06T19:24:33Z"
+    }
+  ],
+  "unresolved": [
+    "Revalidar controles originais, fila, hashes e auditorias pendentes antes do relatório.",
+    "Consulta Remédios apresenta inconsistência na tabela agregada de variantes; confrontar com fonte fiscal e página específica."
+  ],
+  "next_action": "Validar controles e pares; avaliar título Broncolex 10 mg/mL Xarope Adulto 120 mL + Copo Dosador, capacidade 10 mL apenas em evidência (CIVE-PROVAO-019/021/022)."
+}
