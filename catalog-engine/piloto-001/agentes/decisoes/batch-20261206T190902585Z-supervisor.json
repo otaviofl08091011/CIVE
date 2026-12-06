@@ -1,0 +1,255 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-06T19:09:02.585Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7894916503754",
+      "round": 1,
+      "observed_at": "2026-12-06T19:09:02.585Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0001.json",
+          "sha": "39f8862a8a57dadb0e08fd08be185cc55ac85c4c"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
+          "sha": "ff6260cacedc27d5668a2cf6f55025435bb9248c"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogasil.com.br/aglucose-50mg-30-comprimidos.html",
+          "publisher_group": "RD Saúde",
+          "fact": "Resultado indexado associa acarbose 50 mg, 30 comprimidos e GTIN 7894916503754; fonte nova em relação aos pares. Não comprova estoque ou foto.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        },
+        {
+          "url": "https://consultaprodutos.com.br/produto/7894916503754/aglucose-50mg-30com-p",
+          "publisher_group": "ConsultaProdutos",
+          "fact": "Resultado indexado associa GTIN exato a Aglucose 50 mg 30 comprimidos; origem do feed não demonstrada, não contar como segunda origem independente por si só.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://bula.gratis/ems_sigma_pharma_ltda/1/aglucose/profissional",
+          "publisher_group": "EMS Sigma Pharma (bula reproduzida em Bula Gratis)",
+          "fact": "Bula identifica acarbose, apresentações de 50 e 100 mg e validade de 24 meses desde fabricação; não inferir data de lote.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "reject",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "Classificação do NOMEN provisória por conservação, sem perecibilidade. Bula declara validade de 24 meses; corrigir."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título; corrigir perishable:true e validade do lote fechado conforme bula e Provão 016/017.",
+        "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade operacional."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Não presumir colisão física a partir de anúncios conflitantes."
+        }
+      ]
+    },
+    {
+      "gtin": "7894916503761",
+      "round": 1,
+      "observed_at": "2026-12-06T19:09:02.585Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+          "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+          "sha": "0b0a3eb25ab281b18379659801dab1cddfcb5d34"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.farmacia3000toledo.com.br/produto/p93479",
+          "publisher_group": "Farmácia 3000 Toledo",
+          "fact": "Resultado indexado associa GTIN 7894916503761 e registro 1356900350075 a Aglucose 100 mg 30 comprimidos, acarbose; nova fonte comercial, não prova estoque.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        },
+        {
+          "url": "https://www.panvel.com/panvel/aglucose-acarbose-100mg-30-comprimidos/p-907160",
+          "publisher_group": "Panvel",
+          "fact": "Resultado indexado corrobora GTIN exato, concentração, quantidade e acarbose. Origem de feed não garantida independente da outra loja.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://bula.gratis/ems_sigma_pharma_ltda/1/aglucose/profissional",
+          "publisher_group": "EMS Sigma Pharma (bula reproduzida em Bula Gratis)",
+          "fact": "Bula identifica acarbose, apresentações de 50 e 100 mg e validade de 24 meses desde fabricação; não inferir data de lote.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "confirm",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": true,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "VISUS",
+          "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título e evidências; perecibilidade operacional true pela validade declarada.",
+        "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade operacional."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Não presumir colisão física a partir de anúncios conflitantes."
+        }
+      ]
+    },
+    {
+      "gtin": "7896382708466",
+      "round": 2,
+      "observed_at": "2026-12-06T19:09:02.585Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/NOMEN/r0001.json",
+          "sha": "b8ad875ddd63c6dc899b0feee5b9bd5341259928"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VISUS/r0002.json",
+          "sha": "0ea9164a8c286361b5333f77413fad96e5ec97d1"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.novamedicamentos.com.br/verzenios-100-mg-c-30-100mg-cx-30-comp-rev",
+          "publisher_group": "Nova Medicamentos",
+          "fact": "Resultado indexado associa EAN 7896382708466 a Verzenios Lilly 100 mg 30 comprimidos revestidos.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        },
+        {
+          "url": "https://www.sara.com.br/produto/verzenios-100-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708466",
+          "publisher_group": "Sara",
+          "fact": "Resultado indexado confirma GTIN, concentração e apresentação. Nenhuma validação de pixels ou estoque.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "complementaryEvidence": [
+        {
+          "url": "https://bula.gratis/eli_lilly_do_brasil_ltda/1/verzenios/profissional",
+          "publisher_group": "Lilly (bula reproduzida)",
+          "fact": "Bula identifica apresentação 100 mg/30 e histórico de alteração de prazo de validade. O relatório NOMEN registra validade de 36 meses e expiry_policy required; a classificação perishable=false contradiz o Provão.",
+          "observed_at": "2026-12-06T19:09:02.585Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "reject",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "classification_confirmed": false,
+      "market_status_documented": true,
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "Relatório previamente confirmado contém perishable=false com expiry_policy required e prazo nominal de validade. Corrigir classificação sem repetir a pesquisa textual inteira."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Sem foto exata inspecionada, dimensões originais verificadas e permissão vinculada à candidata. Autorização declarada existe, não substitui a imagem."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título; corrigir perishable:true e validade do lote fechado conforme bula e Provão 016/017.",
+        "VISUS": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+      },
+      "execution_mode": "direct_supervisor_independent_review",
+      "decisions": [
+        {
+          "case_id": "CIVE-PROVAO-016",
+          "application": "Validade declarada implica perecibilidade operacional."
+        },
+        {
+          "case_id": "CIVE-PROVAO-018",
+          "application": "Não presumir colisão física a partir de anúncios conflitantes."
+        }
+      ]
+    }
+  ]
+}
