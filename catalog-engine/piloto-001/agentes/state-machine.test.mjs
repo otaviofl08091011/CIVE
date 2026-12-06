@@ -18,7 +18,8 @@ function testSuite(){
  check("wrong_gtin_rejected",()=>{let a=clone(audit);a.reports.VISUS.gtin="other";return throws(()=>transition(base,a,now))});
  check("stale_round_rejected",()=>{let a=clone(audit);a.round=0;return throws(()=>transition(base,a,now))});
  check("missing_independent_evidence_rejected",()=>{let a=clone(audit);a.independentEvidence=[];return throws(()=>transition(base,a,now))});
- check("classification_missing_returns_nomen",()=>{let a=clone(audit);a.classification_confirmed=false;return transition(base,a,now).state==="correcao_nomen"});
+ check("classification_and_market_not_catalog_gates",()=>{let a=clone(audit);a.classification_confirmed=false;a.market_status_documented=false;return transition(base,a,now).approved});
+ check("recognizability_still_required",()=>{let a=clone(audit);a.gates.VISUS.all_visual_checks_pass=false;return !transition(base,a,now).approved});
  check("three_attempts_cooldown_not_closed",()=>{let a=clone(audit),b=clone(base);b.tasks.VISUS.attempt=3;a.verdicts.VISUS="unresolved";let n=transition(b,a,now);return n.state==="aguardando_evidencia"&&n.due==="2026-12-04T13:00:00.000Z"&&!n.approved});
  check("six_attempts_cooldown_not_closed",()=>{let a=clone(audit),b=clone(base);b.tasks.VISUS.attempt=6;a.verdicts.VISUS="reject";let n=transition(b,a,now);return n.state==="aguardando_evidencia"&&n.due==="2026-12-10T13:00:00.000Z"&&!n.approved});
  check("second_cycle_can_resolve",()=>{let a=clone(audit);a.verdicts.VISUS="reject";let n=transition(base,a,now);let z=clone(audit);z.round=2;z.reports.VISUS.ticket=n.tasks.VISUS.ticket;z.reports.VISUS.sha="synthetic-new-v";return transition(n,z,now).approved});

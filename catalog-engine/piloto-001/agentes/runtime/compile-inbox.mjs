@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const expected={"protocol":"81fd808955908174fdb60168a98a0267a6fc2d32","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"9eecbf11827ef22cb8f439f1c3de6f45e9da07ce"};
+const expected={"protocol":"a45b84913c21808b338e1550e6df4f8f7c3000f8","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"0a5c17bc58a6b905f5f355bfa1022c16a7d857bf"};
 const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-001",
@@ -87,6 +87,10 @@ const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-021",
     "rule": "Omitir capacidade de acessório dosador no título comercial (alternativa A); manter acessório comprovado, capacidade em metadados/evidência e volume do medicamento explícito. Não fundir GTINs; se títulos indistinguíveis gerarem dúvida de identidade, encaminhar sem inventar exceção. Demais gates intactos."
+  },
+  {
+    "case_id": "CIVE-PROVAO-022",
+    "rule": "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque."
   }
 ];
 function validGTIN(g){return typeof g==="string"&&/^\d{13}$/.test(g)&&[...g].reduce((a,n,i)=>a+Number(n)*(i%2?3:1),0)%10===0}

@@ -357,6 +357,18 @@
         "Manter explícitos concentração, forma, volume ou quantidade do medicamento e demais atributos de identidade necessários; não confundir a capacidade do acessório com o volume do produto."
       ],
       "limits": "Decisão de padronização textual, não aprovação de identidade, imagem, licença ou cadastro. Se omitir a capacidade tornar apresentações comprovadamente distintas indistinguíveis, preservar GTINs e metadados separados e encaminhar a dúvida sem inventar exceção à alternativa A. Não modificar relatórios imutáveis nem produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-022",
+      "role": "VERITAS",
+      "decision": "catalog_identification_only_customer_records_expiry",
+      "owner_justification": "Perfeito, mas lembre que vc tem que focar apenas na identificação por titulo e imagem, não precisa ser perfeita, apenas que dê pra identificar. A validade, quem tem que registrar corretamente é o cliente, quando for registrar na pratileira da loja dele, colocando a validade certinha determinada na embalagem",
+      "recorded_date": "2026-12-06",
+      "scope": "global_catalog_identity_and_store_expiry_separation",
+      "derived_guidance": [
+        "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque."
+      ],
+      "limits": "Substitui exigências de validade/perecibilidade/mercado como gates do catálogo e exigências estéticas conflitantes, não apaga decisões antigas. Não autoriza foto de concentração ou apresentação incompatível; não dispensa direitos, inspeção visual, evidência, GTIN ou auditoria. Não altera aplicativo ou produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."

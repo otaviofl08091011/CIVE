@@ -480,6 +480,26 @@
       "status": "owner_evaluated",
       "owner_decision": "omit_dosing_accessory_capacity_from_commercial_title",
       "owner_selected_option": "A"
+    },
+    {
+      "case_id": "CIVE-PROVAO-022",
+      "role": "VERITAS",
+      "category": "catalogo_global",
+      "task": "Separar identificação de produto de controle de vencimento por loja.",
+      "identified_issue": "O redutor exige classification_confirmed e market_status_documented, além de resolução mínima 500x500; isso devolve títulos corretos por validade/conservação e bloqueia fotos identificáveis.",
+      "source_records": [
+        {
+          "path": "catalog-engine/piloto-001/agentes/state-machine.mjs",
+          "sha": "ebffa47d8bf86c7a4685df972dd5362221706068"
+        },
+        {
+          "path": "catalog-engine/piloto-001/agentes/closed-loop-runtime.mjs",
+          "sha": "96d16676d4e6897cb63e0e5da574f6679b64bf21"
+        }
+      ],
+      "proposal": "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque.",
+      "status": "owner_evaluated",
+      "owner_decision": "catalog_identification_only_customer_records_expiry"
     }
   ]
 }

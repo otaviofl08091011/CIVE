@@ -11,10 +11,10 @@ export function transition(item,audit,now){
   if(!task||!report||report.gtin!==audit.gtin||report.ticket!==task.ticket||!report.path||!report.sha)fail("missing or stale report "+role);
   if(task.status==="confirmed"&&(report.sha!==task.previous?.sha||report.path!==task.previous?.path))fail("changed confirmed report");
   if(!["confirm","absolve","reject","unresolved"].includes(verdict))fail("invalid verdict");
-  const gates=role==="NOMEN"?["brand_confirmed","identity_confirmed","presentation_confirmed","normalized_title"]:["identity_confirmed","actual_visual_inspection","all_visual_checks_pass","dimensions_verified","rights_verified"];
+  const gates=role==="NOMEN"?["brand_confirmed","identity_confirmed","presentation_confirmed","normalized_title"]:["identity_confirmed","actual_visual_inspection","all_visual_checks_pass","rights_verified"];
   confirmed[role]=["confirm","absolve"].includes(verdict)&&gates.every(k=>audit.gates?.[role]?.[k]===true)&&report.evidence?.length>0;
   if(verdict==="absolve"&&!audit.absolutionEvidence?.[role]?.length)confirmed[role]=false;
-  if(role==="NOMEN"&&(!audit.classification_confirmed||!audit.market_status_documented||audit.blockers?.some(b=>b.owner==="NOMEN")))confirmed[role]=false;
+  if(role==="NOMEN"&&audit.blockers?.some(b=>b.owner==="NOMEN"))confirmed[role]=false;
   if(role==="VISUS"&&audit.blockers?.some(b=>b.owner==="VISUS"))confirmed[role]=false;
  }
  if(!Array.isArray(audit.blockers)||audit.blockers.some(b=>!["NOMEN","VISUS"].includes(b.owner)||!b.reason))fail("unrouted blocker");

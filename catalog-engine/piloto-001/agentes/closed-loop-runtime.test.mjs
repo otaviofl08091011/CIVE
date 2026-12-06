@@ -17,7 +17,11 @@ t('wrong source hash rejected',()=>{const x=clone(p);x.peer_report_revision.VISU
 t('wrong ticket rejected',()=>{const b=clone(reportV);b.body.ticket='r0000';assert.throws(()=>applyDecision(item,p,x=>x===pathN?reportN:b,now))});
 t('unsafe path rejected',()=>{const x=clone(p);x.peer_report_revision.VISUS.path='README.md';assert.throws(()=>applyDecision(item,x,read,now))});
 t('uninspected image requeued',()=>{const b=clone(reportV);b.body.quality_gate.actual_visual_inspection=false;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).state,'correcao_visus')});
-t('small image blocked',()=>{const b=clone(reportV);b.body.dimensions.width=499;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,false)});
+t('small recognizable image accepted',()=>{const b=clone(reportV);b.body.dimensions={width:220,height:320};b.body.quality_gate.dimensions_verified=false;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,true)});
+t('missing dimensions informational',()=>{const b=clone(reportV);b.body.dimensions=null;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,true)});
+t('invalid supplied dimensions rejected',()=>{const b=clone(reportV);b.body.dimensions={width:0,height:20};assert.throws(()=>applyDecision(item,p,x=>x===pathN?reportN:b,now))});
+t('unrecognizable image blocked',()=>{const b=clone(reportV);b.body.quality_gate.all_visual_checks_pass=false;assert.equal(applyDecision(item,p,x=>x===pathN?reportN:b,now).approved,false)});
+t('missing expiry and market no longer block identity',()=>{const x=clone(p);delete x.classification_confirmed;delete x.market_status_documented;assert.equal(applyDecision(item,x,read,now).approved,true)});
 t('missing independent evidence rejected',()=>{const x=clone(p);x.independentEvidence=[];assert.throws(()=>applyDecision(item,x,read,now))});
 t('semantic absolution with evidence',()=>{const b=clone(reportV);b.body.quality_gate.identity_confirmed=false;const x=clone(p);x.verdicts.VISUS='absolve';x.absolutionEvidence={VISUS:ev};assert.equal(applyDecision(item,x,z=>z===pathN?reportN:b,now).approved,true)});
 t('duplicate audits rejected',()=>assert.throws(()=>validateBatch({version:'0.4.1',audits:[p,p]})));

@@ -1,6 +1,6 @@
 import {transition} from './state-machine.mjs';
 const roles=['NOMEN','VISUS'];
-const keys={NOMEN:['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title'],VISUS:['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','dimensions_verified','rights_verified']};
+const keys={NOMEN:['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title'],VISUS:['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','rights_verified']};
 const root='catalog-engine/piloto-001/agentes';
 const clone=x=>JSON.parse(JSON.stringify(x));
 const nonempty=x=>typeof x==='string'&&x.trim().length>0;
@@ -46,15 +46,16 @@ export function applyDecision(item,proposal,read,now){
   for(const k of keys[role]){
    const audited=proposal.gates?.[role]?.[k]===true;
    const reported=b.quality_gate?.[k]===true;
-   // A genuine independent absolution may override a semantic disagreement, never a missing visual inspection, dimensions or rights.
+   // A genuine independent absolution may override a semantic disagreement, never a missing visual inspection, recognizability or rights.
    const semantic=role==='NOMEN'||k==='identity_confirmed';
    gates[role][k]=audited&&(reported||(v==='absolve'&&semantic&&absolutionEvidence[role].length>0));
   }
   if(role==='NOMEN'&&!nonempty(b.proposed_title))gates.NOMEN.normalized_title=false;
   if(role==='VISUS'){
    if(!/^https?:\/\//.test(b.image_reference||''))gates.VISUS.identity_confirmed=false;
+   // Dimensions are informational; reject no image solely for size. Actual recognizability is audited.
    const dim=b.dimensions;
-   if(!dim||!Number.isFinite(dim.width)||!Number.isFinite(dim.height)||Math.min(dim.width,dim.height)<500)gates.VISUS.dimensions_verified=false;
+   if(dim!=null&&(!Number.isFinite(dim.width)||!Number.isFinite(dim.height)||Math.min(dim.width,dim.height)<=0))fail('invalid image dimensions');
    if(!nonempty(b.rights?.permission)||!/^https?:\/\//.test(b.rights?.source_url||''))gates.VISUS.rights_verified=false;
   }
  }
