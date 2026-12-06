@@ -1,0 +1,43 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7896658047077",
+  "ticket": "r0001",
+  "context_key": "a094bb2f1aaa28a89408faf8ecf950450544de4ac7494a3f785df8c0c763fdc2",
+  "observed_at": "2026-12-06T02:25:33Z",
+  "evidence": [
+    {
+      "url": "https://www.ache.com.br/produto/biosintetica-sob-prescricao/melysse/",
+      "publisher_group": "Aché",
+      "fact": "Melysse acebrofilina xarope pediátrico 25 mg/5 mL, equivalente a 5 mg/mL, frasco 120 mL com copo dosador.",
+      "observed_at": "2026-12-06T02:25:33Z"
+    },
+    {
+      "url": "https://www.ache.com.br/wp-content/uploads/application/pdf/Melysse_BU01_VP.pdf#page=1",
+      "publisher_group": "Aché",
+      "fact": "Bula confirma xarope pediátrico 5 mg/mL, 120 mL e copo dosador 10 mL.",
+      "observed_at": "2026-12-06T02:25:33Z"
+    },
+    {
+      "url": "https://ecompedpharmaapp.retailon.com.br/melysse-25mg-5ml-xpe-ped-120ml-117669",
+      "publisher_group": "Redepharma",
+      "fact": "Anúncio vincula EAN 7896658047077 ao registro 1057300190025, xarope pediátrico 120 mL com copo 10 mL.",
+      "observed_at": "2026-12-06T02:25:33Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/melysse/5mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-copo-dosador-de-10ml/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Apresentação 5 mg/mL 120 mL com copo 10 mL, EAN e registro coincidentes; anúncio não comprova estoque físico.",
+      "observed_at": "2026-12-06T02:25:33Z"
+    }
+  ],
+  "unresolved": [
+    "Confirmar declaração de validade na bula para CIVE-PROVAO-016; não inferir vencimento de lote.",
+    "Confirmar atualização do despacho e elegibilidade antes do relatório; inbox gerada às 00:33 UTC.",
+    "Estoque físico não confirmado."
+  ],
+  "next_action": "Verificar validade declarada, revalidar controles e gravar relatório oficial; CIVE-PROVAO-019: 25 mg/5 mL = 5 mg/mL exatamente, preservando expressão original."
+}
