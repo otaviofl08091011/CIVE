@@ -1,0 +1,30 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7896382708442",
+  "ticket": "r0003",
+  "context_key": "394d559f16a0d0fd4ddfa7d0278046ebd2889d0559f7022baf6ed5dd38ebc9a4",
+  "observed_at": "2026-12-06T21:24:53Z",
+  "evidence": [
+    {
+      "url": "https://www.drogasil.com.br/verzenios-50-mg-c-30-cp-912597.html",
+      "publisher_group": "RD Saúde",
+      "fact": "Ficha comercial SKU 912597 associa EAN exato à marca Verzenios, 50 mg, 30 comprimidos revestidos. Origem upstream não demonstrada.",
+      "observed_at": "2026-12-06T21:24:53Z"
+    },
+    {
+      "url": "https://atendimento.receita.rs.gov.br/upload/arquivos/202507/25114354-lista-fixacao-pmpfrs-1c22.pdf#page=72",
+      "publisher_group": "Receita Estadual RS",
+      "fact": "Tabela fiscal associa GTIN a Verzenios 50 mg caixa com 30 comprimidos revestidos; possível origem compartilhada com dados regulatórios.",
+      "observed_at": "2026-12-06T21:24:53Z"
+    }
+  ],
+  "unresolved": [
+    "Despacho de 19:28 UTC desatualizado; revalidar fila e controles originais antes de proposta.",
+    "Foto original não inspecionada; verificar origem, reconhecibilidade e escopo da autorização declarada."
+  ],
+  "next_action": "Recuperar foto candidata exata, verificar origem e autorização CIVE-AUT-IMAGENS-20261206; aplicar CIVE-PROVAO-022 sem exigir validade ou mercado."
+}
