@@ -1,0 +1,25 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891045164559",
+  "ticket": "r0001",
+  "context_key": "0409ab461df6c4179a1ecb2fe6e66cdb64b610d2db1f1d3232b2b2958bf76a9a",
+  "observed_at": "2026-12-06T17:25:29Z",
+  "evidence": [
+    {
+      "url": "https://www.ema.europa.eu/en/documents/product-information/cibinqo-epar-product-information_en.pdf#page=24",
+      "publisher_group": "EMA",
+      "fact": "Documento regulatório europeu seção 6.3 e 6.5 confirma prazo de validade de quatro anos no mercado europeu e apresentação 100 mg em frasco PEAD de 30 comprimidos revestidos; não comprova prazo brasileiro nem GTIN brasileiro.",
+      "observed_at": "2026-12-06T17:25:29Z"
+    }
+  ],
+  "unresolved": [
+    "Confirmar classificação operacional CIVE-PROVAO-016 e prazo brasileiro sem extrapolar prazo europeu.",
+    "Inspeção visual, dimensões originais e direitos não comprovados.",
+    "Revalidar controles originais e ausência de lote duplicado."
+  ],
+  "next_action": "Conferir protocolo, critérios, decisões, CSV, fila e lotes atuais; preparar proposta com bloqueio VISUS e classificação conforme CIVE-PROVAO-016."
+}
