@@ -1,0 +1,103 @@
+{
+  "gtin": "7891045164542",
+  "round": 1,
+  "observed_at": "2026-12-06T17:09:17Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+      "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VISUS/r0001.json",
+      "sha": "ce5f770be1b02898496fde787c9c2ff309d556a6"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://cima.aemps.es/cima/dochtml/ft/1211593004/FT_1211593004.html",
+      "publisher_group": "AEMPS (regulador espanhol; documentação europeia Pfizer)",
+      "fact": "Seções 6.3–6.5 da ficha técnica europeia registram validade de quatro anos e frasco de 14 ou 30 comprimidos de 50 mg; prova complementar da existência de validade, não prazo ou GTIN brasileiro.",
+      "observed_at": "2026-12-06T17:09:17Z"
+    },
+    {
+      "url": "https://www.drogariavenancio.com.br/cibinqo-50mg-30com/p",
+      "publisher_group": "Drogaria Venancio",
+      "fact": "Resultado indexado associa Cibinqo 50 mg 30 comprimidos, EAN 7891045164542 e registro 1211004910013; abertura direta indisponível; não comprova estoque nem foto.",
+      "observed_at": "2026-12-06T17:09:17Z"
+    }
+  ],
+  "complementaryEvidence": [
+    {
+      "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+      "publisher_group": "Pfizer Brasil (fonte primária complementar, não grupo independente novo)",
+      "fact": "Comunicado de 23/10/2025 anuncia desabastecimento temporário de 50 mg a partir de maio de 2026 e prevê normalização em maio de 2027; previsão não é estoque atual.",
+      "observed_at": "2026-12-06T17:09:17Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "reject",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "classification_confirmed": false,
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "basis": "NOMEN registrou perishable:false apesar de validade de 36 meses e vencimento obrigatório; corrigir conforme PROVAO-016/017. Não exigir prazo após abertura como gate."
+  },
+  "market_status_documented": true,
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "NOMEN",
+      "reason": "NOMEN registrou perishable:false apesar de validade de 36 meses e vencimento obrigatório; corrigir conforme PROVAO-016/017. Não exigir prazo após abertura como gate."
+    },
+    {
+      "owner": "VISUS",
+      "reason": "Fotografia brasileira exata, inspeção visual, dimensões originais e autorização explícita de reutilização permanecem não comprovadas."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título, corrigir perishable:true e controle de validade do lote fechado; documentar comunicado Pfizer de desabastecimento, sem inferir estoque. Não converter prazo europeu em brasileiro.",
+    "VISUS": "Consultar acervo original e autorização explícita do titular/distribuidor; não repetir anúncio sem pixels e licença; manter candidato aberto."
+  },
+  "execution_mode": "github-actions-reducer",
+  "checkpoint_ref": {
+    "path": "catalog-engine/piloto-001/agentes/runtime-checkpoints/VERITAS/7891045164542/r0001/13a43b30df9cd9b20dfba56fe97bb2f1134d57d198f66bd51ee1d795cc17002f/research.json",
+    "context_key": "13a43b30df9cd9b20dfba56fe97bb2f1134d57d198f66bd51ee1d795cc17002f"
+  },
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Validade declarada implica perecibilidade operacional, sem inferir data de lote."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Não exigir conservação ou prazo pós-abertura como condição de cadastro."
+    },
+    {
+      "case_id": "CIVE-PROVAO-014",
+      "application": "Indisponibilidade não impede catalogação de estoque residual; sem afirmação de estoque físico."
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261206T170917Z-supervisor.json",
+    "sha": "486caf522b4dded785ad6a211bd5c45d21dfa61f"
+  }
+}
