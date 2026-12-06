@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-06T17:34:43.068Z",
+  "generated_at": "2026-12-06T17:36:34.327Z",
   "worklist": {
     "NOMEN": [
       {
@@ -72,13 +72,13 @@
     ],
     "VISUS": [
       {
-        "gtin": "7891317181604",
-        "source_line": 16,
+        "gtin": "7898109241959",
+        "source_line": 18,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241959/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -94,13 +94,13 @@
         "last_audit": null
       },
       {
-        "gtin": "7891317181611",
-        "source_line": 17,
+        "gtin": "7898109241935",
+        "source_line": 19,
         "due": "2026-12-03T20:23:22.147Z",
         "retry": false,
         "ticket": "r0001",
         "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891317181611/VISUS/r0001.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898109241935/VISUS/r0001.json",
         "task": {
           "ticket": "r0001",
           "status": "pending",
@@ -116,35 +116,35 @@
         "last_audit": null
       },
       {
-        "gtin": "7896382708503",
-        "source_line": 8,
-        "due": "2026-12-04T02:27:18.961Z",
+        "gtin": "7896382708510",
+        "source_line": 9,
+        "due": "2026-12-04T06:34:32.600Z",
         "retry": true,
         "ticket": "r0002",
         "attempt": 2,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0002.json",
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0002.json",
         "task": {
           "ticket": "r0002",
           "attempt": 2,
           "status": "pending",
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
-            "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VISUS/r0001.json",
+            "sha": "d7d3d35ed66e033ccbcea81c685655e02c84b193"
           },
-          "reason": "Investigar referências de embalagem brasileira 200 mg/30 em RD Saúde e FarmaClass ou acervo oficial Lilly; verificar visualmente variante, dimensões originais >=500 e autorização explícita. Não repetir placeholder SAR nem copiar imagem sem licença."
+          "reason": "Investigar acervo institucional Lilly e referência comercial OncoExpress para a variante brasileira de 60 comprimidos; confirmar pixels, dimensões >=500 e autorização explícita; não copiar sem licença."
         },
         "peer_task": {
           "ticket": "r0001",
           "status": "confirmed",
           "attempt": 1,
           "previous": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
-            "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/NOMEN/r0001.json",
+            "sha": "ac27853a1a11903ed0b9d88a5475f1b91a913952"
           }
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VERITAS/r0001.json",
-          "sha": "e607b7dc6df921ab4814d617693acc87bb320d05"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708510/VERITAS/r0001.json",
+          "sha": "27118def4009928f0abced5b55183634eaf3124c"
         }
       }
     ],
