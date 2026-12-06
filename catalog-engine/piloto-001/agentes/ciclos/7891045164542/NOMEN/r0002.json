@@ -1,0 +1,92 @@
+{
+  "gtin": "7891045164542",
+  "role": "NOMEN",
+  "ticket": "r0002",
+  "attempt": 2,
+  "observed_at": "2026-12-06T17:33:39Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Cibinqo 50 mg 30 comprimidos revestidos",
+  "aliases": [
+    "Cibinqo abrocitinibe 50 mg 30 comprimidos"
+  ],
+  "manufacturer": "PFIZER BRASIL LTDA",
+  "registration": "1211004910013",
+  "market": "BR",
+  "market_status": "temporary_supply_interruption_announced_stock_not_live_verified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "shelf_life_months": 36,
+    "criterion": "CIVE-PROVAO-016/017; validade declarada pelo fabricante, não inferir vencimento de lote."
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/97ae68a9987b53011444959d50dcce118c5fbd26/catalog-engine/piloto-001/cmed-candidatos.csv#L10",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 10 associa GTIN, registro e apresentação; comercialização histórica, sem prova de estoque atual.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/files/Cibinqo_Profissional_de_Saude_CDS08v1.pdf#page=21",
+      "publisher_group": "Pfizer",
+      "fact": "Bula profissional de maio/2026, seção 7, página visualmente conferida: 50, 100 e 200 mg têm validade de 36 meses desde fabricação; vencimento na embalagem.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.pfizer.com.br/noticias/ultimas-noticias/informacoes-comerciais/comunicado-cibinqo",
+      "publisher_group": "Pfizer",
+      "fact": "Comunicado informa desabastecimento temporário de 50 mg a partir de maio/2026, previsão de normalização em maio/2027; não prova estoque físico.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+      "publisher_group": "SEFAZ-SP",
+      "fact": "Referência fiscal anteriormente registrada no relatório r0001 vincula EAN à apresentação 50 mg 30 comprimidos; evidência histórica preservada.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    }
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/NOMEN/r0001.json",
+    "sha": "e03bc44365e40a0a0a55e3d1b4f7ce5a30b69eb9"
+  },
+  "last_audit": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164542/VERITAS/r0001.json",
+    "sha": "238976caea03799f99c3ed65b953590e44957d87"
+  },
+  "source_line": 10,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada, sem inventar data de lote."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não é gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-003",
+      "application": "Não exigir prazo após abertura para cadastro."
+    },
+    {
+      "case_id": "CIVE-PROVAO-014",
+      "application": "Desabastecimento não exclui estoque residual."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Conferir snapshot e bula atual; separar origem editorial, apresentação e estoque; preservar relatórios anteriores.",
+  "reason": "Apresentação corroborada; no Cibinqo corrige classificação do ticket anterior. Título candidato, não aprovação integral.",
+  "next_action": "VISUS/VERITAS verificar imagem, título, classificação e mercado."
+}

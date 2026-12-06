@@ -1,0 +1,89 @@
+{
+  "gtin": "7896658002120",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:33:39Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Brondilat 5 mg/mL Xarope Pediátrico 120 mL + Copo Dosador",
+  "aliases": [
+    "Brondilat 25 mg/5 mL 120 mL"
+  ],
+  "manufacturer": "ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A.",
+  "registration": "1057301270073",
+  "market": "BR",
+  "market_status": "commercially_listed_stock_not_live_verified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "criterion": "CIVE-PROVAO-016/017; validade declarada pelo fabricante, não inferir vencimento de lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": 10
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/97ae68a9987b53011444959d50dcce118c5fbd26/catalog-engine/piloto-001/cmed-candidatos.csv#L25",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 25 associa GTIN, registro e apresentação; comercialização histórica, sem prova de estoque atual.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.ache.com.br/produto/sob-prescricao/brondilat/",
+      "publisher_group": "Aché",
+      "fact": "Bula oficial confirma 5 mg/mL pediátrico e 10 mg/mL adulto, ambos em 60 ou 120 mL com copo dosador; validade e fabricação constam da embalagem.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://pill.com.br/products/brondilat-5mg-ml-120-ml-xarope",
+      "publisher_group": "Pill",
+      "fact": "Página aberta: EAN 7896658002120, RMS 1057301270073, Aché, 5 mg/mL, xarope 120 mL; disponibilidade física não verificada.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.drogariaretiro.com.br/brondilat-xar-ped-120ml-292",
+      "publisher_group": "Drogaria Retiro",
+      "fact": "Resultado indexado associa EAN exato a 5 mg/mL, 120 mL e copo de 10 mL; página direta indisponível.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 25,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada, sem inventar data de lote."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não é gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-019",
+      "application": "Concentração por 1 mL."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Capacidade do copo omitida do título e preservada em metadados."
+    }
+  ],
+  "blockers": [
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Conferir snapshot e bula atual; separar origem editorial, apresentação e estoque; preservar relatórios anteriores.",
+  "reason": "Apresentação corroborada; no Cibinqo corrige classificação do ticket anterior. Título candidato, não aprovação integral.",
+  "next_action": "VISUS/VERITAS verificar imagem, título, classificação e mercado."
+}

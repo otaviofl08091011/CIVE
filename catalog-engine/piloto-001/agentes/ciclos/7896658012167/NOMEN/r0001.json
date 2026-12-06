@@ -1,0 +1,90 @@
+{
+  "gtin": "7896658012167",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-06T17:33:39Z",
+  "status": "pending_evidence",
+  "approved": false,
+  "proposed_title": "Medicamento Brondilat 10 mg/mL Xarope Adulto 60 mL + Copo Dosador",
+  "aliases": [
+    "Brondilat 50 mg/5 mL 60 mL"
+  ],
+  "manufacturer": "ACHÉ LABORATÓRIOS FARMACÊUTICOS S.A.",
+  "registration": "1057301270091",
+  "market": "BR",
+  "market_status": "CMED_listed_2025_current_commercial_availability_unverified",
+  "classification": {
+    "perishable": true,
+    "expiry_policy": "required",
+    "lot_expiry": null,
+    "criterion": "CIVE-PROVAO-016/017; validade declarada pelo fabricante, não inferir vencimento de lote."
+  },
+  "accessory": {
+    "type": "copo dosador",
+    "capacity_ml": 10
+  },
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": false,
+    "presentation_confirmed": false,
+    "normalized_title": true,
+    "evidence": true
+  },
+  "evidence": [
+    {
+      "url": "https://github.com/otaviofl08091011/CIVE/blob/97ae68a9987b53011444959d50dcce118c5fbd26/catalog-engine/piloto-001/cmed-candidatos.csv#L26",
+      "publisher_group": "Anvisa/CMED snapshot",
+      "fact": "Fonte fixa 9b226f9038c1c6a14f40c2777661bb910ec05e9f, linha 26 associa GTIN, registro e apresentação; comercialização histórica, sem prova de estoque atual.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://www.ache.com.br/produto/sob-prescricao/brondilat/",
+      "publisher_group": "Aché",
+      "fact": "Bula oficial confirma 5 mg/mL pediátrico e 10 mg/mL adulto, ambos em 60 ou 120 mL com copo dosador; validade e fabricação constam da embalagem.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/brondilat-10-mg-ml-xarope-ache-500501204131314/",
+      "publisher_group": "Olho no Remédio (derivado CMED)",
+      "fact": "Resultado indexado associa EAN 7896658012167 a 10 mg/mL, 60 mL e Aché; página direta indisponível; não é fonte independente de CMED.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    },
+    {
+      "url": "https://pmc-medicamentos.seunegocionanuvem.com.br/index.php?pagina=171",
+      "publisher_group": "Sistema de Medicamentos (derivado CMED)",
+      "fact": "Resultado indexado associa EAN exato, xarope 10 mg/mL 60 mL e copo de 10 mL; não comprova comercialização atual nem nova origem independente.",
+      "observed_at": "2026-12-06T17:33:39Z"
+    }
+  ],
+  "previous_report": null,
+  "last_audit": null,
+  "source_line": 26,
+  "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
+  "execution_mode": "direct_supervisor_intervention",
+  "decisions": [
+    {
+      "case_id": "CIVE-PROVAO-016",
+      "application": "Perecível por validade declarada, sem inventar data de lote."
+    },
+    {
+      "case_id": "CIVE-PROVAO-017",
+      "application": "Conservação não é gate adicional."
+    },
+    {
+      "case_id": "CIVE-PROVAO-019",
+      "application": "Concentração por 1 mL."
+    },
+    {
+      "case_id": "CIVE-PROVAO-021",
+      "application": "Capacidade do copo omitida do título e preservada em metadados."
+    }
+  ],
+  "blockers": [
+    "Falta corroborar GTIN/apresentação em fonte independente do CMED.",
+    "Imagem e auditoria independente pendentes."
+  ],
+  "strategy": "Conferir snapshot e bula atual; separar origem editorial, apresentação e estoque; preservar relatórios anteriores.",
+  "reason": "Bula confirma existência da apresentação; fontes específicas de GTIN encontradas derivam de CMED. Não declarar identidade independente confirmada.",
+  "next_action": "Buscar fonte comercial direta ou fiscal independente que associe GTIN à apresentação exata."
+}
