@@ -1,0 +1,36 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7896382708466",
+  "ticket": "r0002",
+  "context_key": "d56b8af54bbc813534c3801e59b6c0c8e68883d9d9f64aa2d8345846ec4a4765",
+  "observed_at": "2026-12-07T00:23:46Z",
+  "evidence": [
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos/arquivos/pdf_conformidade_site_20260108_162952452.pdf#page=3",
+      "publisher_group": "Anvisa/CMED",
+      "fact": "GGREM 507619060022102, Verzenios, Eli Lilly, 100 mg comprimidos revestidos, 30 unidades.",
+      "observed_at": "2026-12-07T00:23:46Z"
+    },
+    {
+      "url": "https://speciality.agillemed.com.br/medicamentos-especiais/medicamentos/antineoplasicos-tratamento-do-cancer-imunomoduladores/verzenios-100mg-cx-30-comp-rev",
+      "publisher_group": "Agille",
+      "fact": "EAN 7896382708466, Verzenios 100 mg, 30 comprimidos, Lilly.",
+      "observed_at": "2026-12-07T00:23:46Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/verzenios-100-mg-comprimido-revestido-x30-eli-507619060022102/",
+      "publisher_group": "CMED (reprodução)",
+      "fact": "EAN 7896382708466, registro 1126001990034, 100 mg, 30 comprimidos revestidos.",
+      "observed_at": "2026-12-07T00:23:46Z"
+    }
+  ],
+  "unresolved": [
+    "Despacho de 21:25 UTC desatualizado; revalidar fila, controles, CSV, pares e auditorias pendentes antes do relatório.",
+    "Auditoria anterior rejeitou classificação, requisito superado por CIVE-PROVAO-022."
+  ],
+  "next_action": "Preservar título anterior após revalidação dos controles; aplicar CIVE-PROVAO-022 sem repetir pesquisa de validade ou mercado."
+}
