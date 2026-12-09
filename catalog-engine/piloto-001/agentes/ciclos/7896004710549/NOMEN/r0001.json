@@ -1,0 +1,84 @@
+{
+  "gtin": "7896004710549",
+  "role": "NOMEN",
+  "ticket": "r0001",
+  "attempt": 1,
+  "observed_at": "2026-12-09T22:26:33Z",
+  "status": "candidate_confirmed",
+  "approved": false,
+  "proposed_title": "Medicamento Broncolex 10 mg/mL Xarope Adulto 120 mL + Copo Dosador",
+  "aliases": [
+    "Broncolex 50 mg/5 mL Xarope Adulto 120 mL + Copo Dosador",
+    "BRONCOLEX 10 MG/ML XPE AD CT FR PLAS AMB X 120 ML + COP"
+  ],
+  "manufacturer": "LEGRAND PHARMA INDUSTRIA FARMACEUTICA LTDA",
+  "registration": "1677301840042",
+  "market": "BR",
+  "market_status": "unknown",
+  "classification": {
+    "category": "medicamentos",
+    "perishable": null,
+    "expiry_policy": "required"
+  },
+  "previous_report": null,
+  "strategy": "Revalidar checkpoint e confrontar GTIN/registro com fonte fiscal posterior, CMED e varejo específico; distinguir variante pediátrica.",
+  "reason": "CIVE-PROVAO-018/019/021/022: fontes convergentes posteriores e específicas sustentam identidade adulta; inversão histórica e inconsistência agregada preservadas. 50/5=10 exatamente. Capacidade do copo 10 mL somente na evidência. Sem inferência de validade ou mercado.",
+  "next_action": "VISUS e VERITAS verificarem apresentação exata e evidências independentes; encaminhar se surgir conflito concreto de identidade.",
+  "blockers": [],
+  "quality_gate": {
+    "brand_confirmed": true,
+    "identity_confirmed": true,
+    "presentation_confirmed": true,
+    "normalized_title": true
+  },
+  "evidence": [
+    {
+      "url": "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/portarias/2023/port_sutri1336_2023.html",
+      "publisher_group": "SEF-MG",
+      "fact": "Item 8.340 vincula 7896004710549 e registro 1677301840042 a xarope adulto 50 mg/5 mL 120 mL; item 8.341 distingue GTIN infantil 7896004710532.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/broncolex-10mg-ml-xarope-com-120ml-copo-dosador-legrand-7896004710549",
+      "publisher_group": "Sara",
+      "fact": "GTIN e registro coincidem; Broncolex Legrand adulto 10 mg/mL xarope 120 mL com copo dosador.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://www.bulaepreco.com.br/remedio/broncolex",
+      "publisher_group": "CMED (reprodução)",
+      "fact": "Lista de 11/08/2026 distingue GTIN adulto 7896004710549 10 mg/mL e infantil 7896004710532 5 mg/mL; frasco plástico âmbar 120 mL com copo.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://bula.com.br/original/broncolex",
+      "publisher_group": "Bula.com.br",
+      "fact": "Bula reproduzida, atualizada 30/07/2025: adulto 50 mg/5 mL = 10 mg/mL exatamente; frasco 120 mL e copo dosador 10 mL.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://farmaindex.com/broncolex/45470",
+      "publisher_group": "Farmaindex",
+      "fact": "EAN 7896004710549, registro 1677301840042, xarope 10 mg/mL 120 mL com copo dosador.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://www.legisweb.com.br/legislacao/?id=430588",
+      "publisher_group": "SEFAZ-SP (reprodução)",
+      "fact": "Tabela fiscal 2022 inverte GTINs adulto e infantil; divergência histórica contrariada pela SEF-MG 2023, CMED 2026 e página específica Sara.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://consultaremedios.com.br/broncolex/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "Tabela agregada apresenta dose 5 mg/mL na coluna cujo título adulto é 10 mg/mL e GTIN 7896004710549; inconsistência interna, não evidência de nova apresentação.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    },
+    {
+      "url": "https://olhonoremedio.com.br/medicamento/broncolex-10-mg-ml-xarope-legrand-538820020071707/",
+      "publisher_group": "CMED (reprodução)",
+      "fact": "GGREM 538820020071707, GTIN 7896004710549, registro 1677301840042, adulto 10 mg/mL 120 mL com copo.",
+      "observed_at": "2026-12-09T22:26:33Z"
+    }
+  ]
+}
