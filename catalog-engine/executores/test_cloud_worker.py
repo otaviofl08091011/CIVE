@@ -1,9 +1,10 @@
-import json, os, unittest
+import json, os, unittest, requests
 from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket, checkpoint_urls,
                           candidate_image, research, evaluate, CAMPAIGN, SOURCE_SHA, CONTROL,
-                          ModelResponseError, answer_schema, validate_answer)
+                          ModelResponseError, answer_schema, validate_answer, source_excerpt, relevant_link,
+                          discover_urls, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS)
 from worker import N_KEYS
 G="7896382708466"
 ROW={"gtin":G,"brand":"VERZENIOS","manufacturer":"LILLY","source_presentation":"100 MG 30","registration":"1126001990034","raw_title":"VERZENIOS 100 MG"}
@@ -39,7 +40,7 @@ class CloudTests(unittest.TestCase):
         self.assertEqual(candidate_image(PAGES,web,{},False,"VISUS"),(None,None,None));web.image.assert_not_called()
     @patch("cloud_worker.research",return_value=PAGES)
     def test_nomen(self,_):
-        m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"proposed_title":"Medicamento Verzenios 100 mg 30 comprimidos","evidence":E}
+        m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":True,"proposed_title":"Medicamento Verzenios 100 mg 30 comprimidos","evidence":E}
         r=evaluate("NOMEN",self.t,ROW,self.p,m,Mock(),Mock(),{})
         self.assertEqual(r["status"],"candidate_only");self.assertFalse(r["approved"]);self.assertEqual(len(r["evidence"]),2)
     @patch("cloud_worker.research",return_value=PAGES)
@@ -100,4 +101,104 @@ class CloudTests(unittest.TestCase):
         s=Mock();s.post.return_value.status_code=200;s.post.return_value.json.return_value={"candidates":[]}
         with self.assertRaisesRegex(ModelResponseError,"no_candidate"):
             Gemini("synthetic",s).ask("test",{})
+
+class V3Tests(unittest.TestCase):
+    def test_excerpt_exact_and_relevant(self):
+        text="noise "*1800 + "EAN "+G+" Verzenios 100 mg 30 tablets. "+ "tail "*2000
+        excerpt=source_excerpt({"text":text},ROW)
+        self.assertLessEqual(len(excerpt),4000);self.assertIn(G,excerpt);self.assertIn(excerpt,text)
+        self.assertLess(len(excerpt),8500)
+    def test_source_link_matches_only_target(self):
+        self.assertTrue(relevant_link({"url":"https://example.org/"+G},ROW))
+        self.assertTrue(relevant_link({"url":"https://example.org/x","label":"VERZENIOS 100 mg"},ROW))
+        self.assertFalse(relevant_link({"url":"https://example.org/other","label":"unrelated"},ROW))
+    @patch.dict(os.environ,{"CIVE_ALLOW_SEARCH":"0","CIVE_SEARCH_URL":"https://example.org"})
+    @patch("cloud_worker.Search")
+    def test_search_off_by_default(self,search):
+        self.assertEqual(discover_urls(ROW),[]);search.assert_not_called()
+    @patch.dict(os.environ,{"CIVE_ALLOW_SEARCH":"1","CIVE_SEARCH_URL":"https://example.org"})
+    @patch("cloud_worker.Search")
+    def test_search_bounded(self,search):
+        search.return_value.query.return_value=[{"url":"https://example.org/"+str(i)} for i in range(30)]
+        self.assertEqual(len(discover_urls(ROW)),12)
+        self.assertEqual(search.return_value.query.call_count,2)
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    @patch("cloud_worker.discover_urls",return_value=[])
+    @patch("cloud_worker.reviewed_urls",return_value=["https://example.org/a","https://example.org/b","https://example.net/c"])
+    def test_research_prefers_independent_hosts(self,*_):
+        web=Mock()
+        def page(url):
+            return {"url":url,"publisher_group":url.split("/")[2],"text":G+" "+url,"observed_at":NOW,"links":[]}
+        web.page.side_effect=page
+        pages=research({"gtin":G},ROW,"NOMEN",Mock(),web,{})
+        self.assertEqual([p["url"] for p in pages],["https://example.org/a","https://example.net/c","https://example.org/b"])
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    @patch("cloud_worker.discover_urls",return_value=[])
+    @patch("cloud_worker.reviewed_urls",return_value=["https://example.org/a","https://example.net/b"])
+    def test_veritas_excludes_peer_host(self,*_):
+        web=Mock();web.page.return_value=PAGES[1]
+        pages=research({"gtin":G},ROW,"VERITAS",Mock(),web,{"NOMEN":{"evidence":[{"url":"https://example.org/old","publisher_group":"example.org"}]}})
+        web.page.assert_called_once_with("https://example.net/b")
+        self.assertEqual(pages,[PAGES[1]])
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    @patch("cloud_worker.discover_urls",return_value=[])
+    @patch("cloud_worker.reviewed_urls",return_value=["https://example.org/"+str(i) for i in range(40)])
+    def test_research_cap(self,*_):
+        web=Mock();web.page.side_effect=ValueError("fixture")
+        self.assertEqual(research({"gtin":G},ROW,"NOMEN",Mock(),web,{}),[])
+        self.assertEqual(web.page.call_count,MAX_PAGE_ATTEMPTS)
+    def test_extract_product_image_and_links(self):
+        web=ResearchWeb();web.fetch=Mock(return_value=(200,b'<html><head><script type="application/ld+json">{"@type":"Product","image":["/pack.jpg"]}</script></head><body>Verzenios <a href="/variant">Verzenios</a><img src="/other.jpg" alt="Verzenios"></body></html>',"text/html"))
+        p=web.page("https://example.org/p")
+        self.assertIn("https://example.org/pack.jpg",p["images"])
+        self.assertEqual(p["img_links"][0]["url"],"https://example.org/other.jpg")
+        self.assertEqual(p["links"][0]["label"],"Verzenios")
+    @patch.dict(os.environ,{"CIVE_ALLOW_IMAGE_PROCESSING":"1"})
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    def test_image_budget(self,_):
+        web=Mock();web.image.side_effect=ValueError("fixture")
+        p={**PAGES[0],"images":["https://example.org/"+str(i)+".jpg" for i in range(10)]}
+        self.assertEqual(candidate_image([p],web,{},True,"VISUS",ROW),(None,None,None))
+        self.assertEqual(web.image.call_count,MAX_IMAGE_ATTEMPTS)
+    @patch.dict(os.environ,{"CIVE_ALLOW_IMAGE_PROCESSING":"1"})
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    def test_veritas_requires_peer_image(self,_):
+        web=Mock()
+        p={**PAGES[0],"images":["https://example.org/pack.jpg"]}
+        self.assertEqual(candidate_image([p],web,{"VISUS":{"image_reference":None}},True,"VERITAS",ROW),(None,None,None))
+        web.image.assert_not_called()
+    @patch("cloud_worker.research",return_value=PAGES)
+    def test_unresolved_conflict_blocks_candidate(self,_):
+        m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":False,"proposed_title":"Medicamento Verzenios 100 mg 30 comprimidos","evidence":E}
+        r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+        self.assertEqual(r["status"],"pending_evidence")
+        self.assertFalse(r["gates"]["identity_confirmed"])
+    def test_dosing_accessory_required_and_capacity_omitted(self):
+        pages=[{**p,"text":p["text"]+" + Copo Dosador"} for p in PAGES]
+        evidence=[{"source":i,"quote":p["text"]} for i,p in enumerate(pages)]
+        with patch("cloud_worker.research",return_value=pages):
+            for title in ["Medicamento Verzenios 100 mg 30 comprimidos","Medicamento Verzenios 100 mg 30 comprimidos + Copo Dosador 10 mL"]:
+                m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":True,"proposed_title":title,"evidence":evidence}
+                r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+                self.assertFalse(r["gates"]["normalized_title"]);self.assertFalse(r["approved"])
+    @patch("cloud_worker.time.sleep")
+    def test_transient_retry_capped(self,_):
+        s=Mock();bad=Mock(status_code=503);good=Mock(status_code=200)
+        good.json.return_value={"candidates":[{"content":{"parts":[{"text":"{\"ok\":true}"}]}}]}
+        s.post.side_effect=[bad,good];m=Gemini("synthetic",s)
+        self.assertEqual(m.ask("test",{}),{"ok":True});self.assertEqual(m.calls,2)
+    @patch("cloud_worker.time.sleep")
+    def test_no_retry_on_quota(self,_):
+        s=Mock();s.post.return_value.status_code=429;m=Gemini("synthetic",s)
+        with self.assertRaisesRegex(RuntimeError,"Gemini HTTP 429"):m.ask("test",{})
+        self.assertEqual(m.calls,1)
+    @patch("cloud_worker.research")
+    def test_adaptive_second_pass(self,research_mock):
+        pages=[{**p,"text":p["text"]+" filler "*2000} for p in PAGES]
+        research_mock.return_value=pages
+        m=Mock();base={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":True,"proposed_title":"Medicamento Verzenios 100 mg 30 comprimidos"}
+        m.ask.side_effect=[{**base,"evidence":E[:1]},{**base,"evidence":E}]
+        r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+        self.assertEqual(m.ask.call_count,2);self.assertEqual(r["status"],"candidate_only");self.assertFalse(r["approved"])
+
 if __name__=="__main__":unittest.main()
