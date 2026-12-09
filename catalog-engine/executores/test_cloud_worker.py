@@ -4,7 +4,7 @@ from unittest.mock import Mock, patch
 from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket, checkpoint_urls,
                           candidate_image, research, evaluate, CAMPAIGN, SOURCE_SHA, CONTROL,
                           ModelResponseError, answer_schema, validate_answer, source_excerpt, relevant_link,
-                          discover_urls, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS)
+                          discover_urls, expand_excerpt, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS)
 from worker import N_KEYS
 G="7896382708466"
 ROW={"gtin":G,"brand":"VERZENIOS","manufacturer":"LILLY","source_presentation":"100 MG 30","registration":"1126001990034","raw_title":"VERZENIOS 100 MG"}
@@ -200,5 +200,21 @@ class V3Tests(unittest.TestCase):
         m.ask.side_effect=[{**base,"evidence":E[:1]},{**base,"evidence":E}]
         r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
         self.assertEqual(m.ask.call_count,2);self.assertEqual(r["status"],"candidate_only");self.assertFalse(r["approved"])
+
+
+    def test_expansion_retains_first_pass(self):
+        text="x"*8000+" EAN "+G+" Verzenios 100 mg "+"y"*13000
+        small=source_excerpt({"text":text},ROW)
+        large=expand_excerpt({"text":text},small)
+        self.assertIn(small,large);self.assertIn(large,text);self.assertLessEqual(len(large),8500)
+    @patch("cloud_worker.research")
+    def test_failed_adaptive_pass_keeps_evidence(self,research_mock):
+        pages=[{**p,"text":p["text"]+" filler "*2000} for p in PAGES]
+        research_mock.return_value=pages
+        m=Mock();base={**{k:True for k in N_KEYS},"independent_sources_confirmed":False,"no_unresolved_identity_conflict":False,"proposed_title":"Medicamento Verzenios 100 mg 30 comprimidos","evidence":E[:1]}
+        m.ask.side_effect=[base,RuntimeError("Gemini HTTP 429")]
+        r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+        self.assertEqual(m.ask.call_count,2);self.assertEqual(r["status"],"pending_evidence")
+        self.assertEqual(len(r["evidence"]),1);self.assertFalse(r["approved"])
 
 if __name__=="__main__":unittest.main()
