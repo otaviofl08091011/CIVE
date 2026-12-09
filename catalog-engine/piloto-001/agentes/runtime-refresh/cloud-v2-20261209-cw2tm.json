@@ -1,0 +1,5 @@
+{
+  "reason": "Refresh stale runtime inbox after cloud pilot execution cw2tm; preserve all validation gates",
+  "mode": "staging-only",
+  "execution": "cive-catalog-pilot-cw2tm"
+}
