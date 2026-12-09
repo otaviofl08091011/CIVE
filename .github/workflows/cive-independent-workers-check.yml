@@ -20,8 +20,8 @@ jobs:
           set -euo pipefail
           python3 -m venv /tmp/cive-venv
           /tmp/cive-venv/bin/pip install -r requirements.txt
-          /tmp/cive-venv/bin/python -m compileall -q worker.py providers.py
-          /tmp/cive-venv/bin/python -m unittest -v test_workers
+          /tmp/cive-venv/bin/python -m compileall -q worker.py providers.py cloud_worker.py test_cloud_worker.py
+          /tmp/cive-venv/bin/python -m unittest -v test_workers test_cloud_worker
       - name: Validate container configuration (no deployment)
         working-directory: catalog-engine/executores
         run: |
