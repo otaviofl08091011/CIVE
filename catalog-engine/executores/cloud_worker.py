@@ -237,6 +237,15 @@ def source_excerpt(page,row,budget=4000):
         return (100 if needle in chunk else 0)+20*sum(bool(t) and t.casefold() in chunk for t in terms[1:])+sum(word in chunk for word in ("dosador","apresenta","embalagem","mg/ml","ean","registro"))
     return txt[max(sorted(starts),key=score):][:budget]
 
+def expand_excerpt(page,excerpt,budget=8500):
+    """Keep the exact first-pass window within the expanded evidence context."""
+    text=page["text"]
+    if len(text)<=budget:return text
+    pos=text.find(excerpt)
+    if pos<0 or len(excerpt)>budget:raise ValueError("invalid original excerpt")
+    start=max(0,min(len(text)-budget,pos-(budget-len(excerpt))//2))
+    return text[start:start+budget]
+
 def discover_urls(row):
     # Optional operator-configured SearXNG. No provisioned service or paid grounding.
     endpoint=os.getenv("CIVE_SEARCH_URL","")
@@ -341,11 +350,20 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row) and a.get("independent_sources_confirmed") is True and a.get("no_unresolved_identity_conflict") is True
     # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
     if not strong and len({x["publisher_group"] for x in pages})>=2 and any(x["text"]!=y["text"] for x,y in zip(pages,compact_pages)):
-        expanded=[{**x,"text":source_excerpt(x,row,8500)} for x in pages]
+        expanded=[{**x,"text":expand_excerpt(x,y["text"])} for x,y in zip(pages,compact_pages)]
         data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(expanded)]
-        b=model.ask(instruction+" Reassess independently; quote exact contiguous substrings from distinct publishers. Check accessory and presentation conflicts; unknown remains false.",data,im,role=role)
-        be=anchored_evidence(b,expanded)
-        if evidence_ok(be,expanded,row) and b.get("independent_sources_confirmed") is True and b.get("no_unresolved_identity_conflict") is True:a,ev,strong=b,be,True
+        data["previous_pass"]={"evidence":ev,"no_unresolved_identity_conflict":a.get("no_unresolved_identity_conflict") is True,
+                               "reason":compact(a.get("reason"))[:600]}
+        try:
+            b=model.ask(instruction+" Reassess independently; previous pass is a diagnostic, not a source. Explicitly reconcile prior contradictions and retain relevant earlier evidence. Quote exact contiguous substrings from distinct publishers. Unknown remains false.",data,im,role=role)
+            be=anchored_evidence(b,expanded)
+            if evidence_ok(be,expanded,row) and b.get("independent_sources_confirmed") is True and b.get("no_unresolved_identity_conflict") is True:
+                # Keep anchored earlier evidence, including possible disagreements, for audit.
+                combined={(e["url"],e["fact"]):e for e in ev+be}
+                a,ev,strong=b,list(combined.values()),True
+        except (ModelResponseError,requests.RequestException,RuntimeError) as exc:
+            log(event="adaptive_pass_blocked",role=role,gtin=t["gtin"],error=type(exc).__name__)
+            # A failed optional pass never discards already retrieved evidence or approves it.
     log(event="model_response_validated",role=role,gtin=t["gtin"],evidence_count=len(ev),publisher_groups=len({e["publisher_group"] for e in ev}),strong_evidence=strong)
     gates={}
     if role=="NOMEN":
