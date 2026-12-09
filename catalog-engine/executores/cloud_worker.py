@@ -17,7 +17,7 @@ CONTROL = {"dispatch":ROOT+"/despacho-1000.json","queue":ROOT+"/fila-v2.json",
            "protocol":ROOT+"/protocolo.json","criteria":ROOT+"/treinamento/criterios.json",
            "decisions":ROOT+"/treinamento/decisoes.json"}
 MODEL = "gemini-3.1-flash-lite"
-DEFAULT_DOMAINS = "gov.br,ache.com.br,eurofarma.com.br,consultaremedios.com.br,pill.com.br,sara.com.br,legrandpharma.com.br,bula.com.br,anvisa.gov.br"
+DEFAULT_DOMAINS = "gov.br,ache.com.br,eurofarma.com.br,consultaremedios.com.br,pill.com.br,sara.com.br,legrandpharma.com.br,bula.com.br,anvisa.gov.br,caufarma.com.br,farmaciamadeira.com.br,olhonoremedio.com.br,drogasil.com.br,agillemed.com.br"
 MAX_CALLS = 4
 MAX_AGE = 21600
 def age(value):
@@ -108,9 +108,9 @@ class ResearchWeb(PublicWeb):
         return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:3]}
 
 def choose_ticket(tasks):
-    # Resume a saved checkpoint first, then prefer corrections at every third UTC hour.
-    retry=datetime.now(timezone.utc).hour%3==0
-    eligible=[t for t in tasks if bool(t.get("retry"))==retry] or tasks
+    # Resume saved research; prefer a first-pass sample for the validation.
+    # This is a one-off validation, not the production dispatch scheduler.
+    eligible=[t for t in tasks if t.get("checkpoint",{}).get("stage")=="research_saved" and not t.get("retry")] or tasks
     return next((t for t in eligible if t.get("checkpoint",{}).get("stage")=="research_saved"),eligible[0] if eligible else None)
 
 def checkpoint_urls(t):
@@ -199,7 +199,11 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     return result
 
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("role",choices=ROLES);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("role",choices=(*ROLES,"AUTO"));args=ap.parse_args()
+    if args.role=="AUTO":
+        i=int(os.environ["CLOUD_RUN_TASK_INDEX"])
+        if not 0<=i<len(ROLES):raise ValueError("invalid Cloud Run task index")
+        args.role=ROLES[i]
     if os.getenv("CIVE_WRITE","0")!="0":raise ValueError("write mode forbidden in cloud pilot")
     if os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("grounding not authorized for catalog extraction")
     if os.getenv("CIVE_ALLOW_API","0")!="1":raise ValueError("explicit API test opt-in required")
