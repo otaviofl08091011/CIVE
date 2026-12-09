@@ -5,7 +5,7 @@ import os
 import re
 import time
 from datetime import datetime, timezone
-from urllib.parse import urljoin, urldefrag
+from urllib.parse import urljoin, urldefrag, urlsplit
 import requests
 from bs4 import BeautifulSoup
 from providers import PublicWeb, anchored_evidence, distinct_sources, exact_gtin, compact, now, group, public_url
@@ -82,7 +82,9 @@ class Gemini:
         return x
 def original_url(url):
     # Only previously documented or expressly reviewed source URLs.
-    return public_url(urldefrag(url)[0])
+    url=urldefrag(url)[0]
+    if urlsplit(url).scheme!="https":raise ValueError("HTTPS required")
+    return public_url(url)
 
 def reviewed_urls(row):
     path=os.getenv("CIVE_REVIEWED_SOURCES_FILE")
@@ -152,7 +154,7 @@ def owner_scope(gh,g):
 
 def candidate_image(pages,web,peers,scope,role):
     # Image bytes only for the authorized cohort, from an actual retrieved page.
-    if not scope:return None,None,None
+    if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return None,None,None
     for p in pages:
         if re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida",p["text"],re.I):continue
         for u in p.get("images",[])[:2]:
@@ -188,7 +190,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         gates={"identity_confirmed":strong and a.get("identity_confirmed" if role=="VISUS" else "image_confirmed") is True and bool(im),
                "actual_visual_inspection":bool(im) and a.get("inspected") is True,
                "all_visual_checks_pass":bool(im) and a.get("recognizable") is True,
-               "rights_verified":False  # Review exact asset and scope outside this dry run.}
+               "rights_verified":False}  # Review exact asset and scope outside this dry run.
         if role=="VERITAS":gates["title_confirmed"]=strong and a.get("title_confirmed") is True
     result={"status":"candidate_only" if all(gates.values()) else "pending_evidence","approved":False,
             "gates":gates,"evidence":ev,"blockers":[k for k,v in gates.items() if not v],"proposed_title":title}
