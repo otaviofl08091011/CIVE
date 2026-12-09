@@ -5,6 +5,8 @@ import os
 import re
 import time
 from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+import hashlib
 from urllib.parse import urljoin, urldefrag, urlsplit
 import requests
 from bs4 import BeautifulSoup
@@ -20,7 +22,7 @@ MODEL = "gemini-3.1-flash-lite"
 DEFAULT_DOMAINS = "gov.br,ache.com.br,eurofarma.com.br,consultaremedios.com.br,pill.com.br,sara.com.br,legrandpharma.com.br,bula.com.br,anvisa.gov.br,caufarma.com.br,farmaciamadeira.com.br,olhonoremedio.com.br,drogasil.com.br,agillemed.com.br"
 MAX_CALLS = 4
 MAX_AGE = 21600
-WORKER_VERSION = "v3"
+WORKER_VERSION = "v4"
 MAX_PAGE_ATTEMPTS = 12
 MAX_PAGES = 5
 MAX_IMAGE_ATTEMPTS = 4
@@ -67,7 +69,26 @@ def validate_packet(p,role,controls,source):
     if len(tasks)>3:raise ValueError("batch exceeds policy")
     for t in tasks:
         if not valid_gtin(t["gtin"]) or t["gtin"] not in source or age(t["due"])<0:raise ValueError("invalid ticket")
+    if len({t["gtin"] for t in tasks})!=len(tasks):raise ValueError("duplicate ticket")
     return tasks
+
+def validate_current_ticket(t,role,controls):
+    # Independent live-snapshot verification instead of trusting an inbox-derived ticket.
+    q=controls["queue"]["body"]; d=controls["dispatch"]["body"]
+    item=q["items"].get(t["gtin"])
+    if not item or item.get("state")=="resolvido" or item.get("approved") is True:raise ValueError("terminal or missing ticket")
+    if t["due"]!=item["due"]:raise ValueError("ticket due mismatch")
+    dispatched=[x for x in d["worklist"][role] if x["gtin"]==t["gtin"]]
+    if len(dispatched)!=1:raise ValueError("ticket missing from dispatch")
+    x=dispatched[0]
+    if role=="VERITAS":
+        if t["round"]!=item["audit_round"]+1 or t["round"]!=x["round"] or t["peer_report_revision"]!=x["peer_report_revision"]:
+            raise ValueError("audit round or peer mismatch")
+    else:
+        current=item["tasks"][role]
+        expected=f'{ROOT}/ciclos/{t["gtin"]}/{role}/{current["ticket"]}.json'
+        if current["status"]!="pending" or t["ticket"]!=current["ticket"] or t["attempt"]!=current["attempt"] or t["report_path"]!=expected or x["report_path"]!=expected:
+            raise ValueError("stale ticket")
 
 class ModelResponseError(ValueError):
     """Fixed diagnostic codes only; never include model output or credentials."""
@@ -298,8 +319,64 @@ def research(t,row,role,model,web,peers):
     log(event="research_summary",role=role,gtin=t["gtin"],attempts=attempts,pages=len(pages),publisher_groups=len({p["publisher_group"] for p in pages}),failures=failures)
     return pages
 
+def normalize_identity_text(value):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFKD",compact(value).casefold()) if not unicodedata.combining(c))
+
+def literal_number(text,number):
+    return bool(re.search(r"(?<![0-9])"+re.escape(number)+r"(?![0-9])",text))
+
+def identity_proof(ev,row):
+    # A barcode in an unrelated recommendation/sidebar is not proof.
+    # Require a grounded quote containing both the exact barcode and the brand.
+    brand=normalize_identity_text(row["brand"])
+    gtin=row["gtin"]
+    linked=[e for e in ev if literal_number(e["fact"],gtin) and brand and brand in normalize_identity_text(e["fact"])]
+    # Conservative duplicate test across hosts; identical product facts may be true but
+    # cannot alone establish genuinely independent origin.
+    fingerprints={normalize_identity_text(e["fact"]) for e in ev}
+    return bool(linked) and len(fingerprints)>=2 and distinct_sources(ev)
+
 def evidence_ok(ev,pages,row):
-    return distinct_sources(ev) and exact_gtin(row["gtin"],pages,ev)
+    return identity_proof(ev,row) and exact_gtin(row["gtin"],pages,ev)
+
+def quantity_signature(text):
+    """Only explicit, unambiguous units. Do not invent quantities from digits."""
+    s=normalize_identity_text(text).replace(",",".")
+    values=set()
+    for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s*(mg|mcg|g|ml|ui)\b(?:\s*/\s*(?:(\d+(?:\.\d+)?)\s*)?(ml|g))?",s):
+        try:
+            n=Decimal(m[1]);unit=m[2]
+            if m[4]:
+                denom=Decimal(m[3] or "1")
+                if denom<=0:continue
+                n/=denom;unit+="/"+m[4]
+            values.add((unit,n))
+        except InvalidOperation:continue
+    return values
+
+def title_checks(title,row):
+    """Check only clear single-dose and single-package cases, keep other cases for review."""
+    title_values=quantity_signature(title)
+    source=normalize_identity_text(row.get("source_presentation"))
+    # Remove accessory quantities from package comparison; the Provão 021 check is separate.
+    core=re.split(r"\s*\+\s*",source,maxsplit=1)[0]
+    expected=quantity_signature(core)
+    doses={x for x in expected if x[0] in {"mg","mcg","g","ui"} or "/" in x[0]}
+    volumes={x for x in expected if x[0]=="ml"}
+    return {
+        "dose_matches": len(doses)!=1 or doses<=title_values,
+        "volume_matches": len(volumes)!=1 or volumes<=title_values,
+        "explicit_quantity_matches": count_matches(title,core)
+    }
+
+def count_matches(title,source):
+    # CMED tablet/capsule count when expressed as a single terminal count after x.
+    m=re.search(r"\b(?:com rev|com|cap dura|cap mole|cap)\b.*?[×x]\s*(\d+)\s*$",source)
+    if not m:return True
+    text=normalize_identity_text(title)
+    return bool(re.search(r"(?<!\d)"+re.escape(m[1])+r"\s*(?:comprimidos?|capsulas?|comp\b|caps?\b)",text))
+
 
 def owner_scope(gh,g):
     a=gh.get(AUTH_PATH)["body"]
@@ -346,6 +423,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(compact_pages)]
     log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
     instruction+=" Explicitly set independent_sources_confirmed true only when sources substantively corroborate identity and do not merely repeat the same upstream bulletin/feed; no_unresolved_identity_conflict true only when exact presentation has no unresolved contradiction. Quote literal source substrings, with distinct sources when supported."
+    instruction+=" At least one literal evidence quote must link the exact GTIN to the product brand in the same excerpt. If not available, identity stays unconfirmed."
     a=model.ask(instruction,data,im,role=role)
     ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row) and a.get("independent_sources_confirmed") is True and a.get("no_unresolved_identity_conflict") is True
     # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
@@ -372,6 +450,9 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         plausible=5<=len(title)<=350 and row["brand"].casefold() in title.casefold()
         gates={k:bool(ev) and a.get(k) is True and plausible for k in N_KEYS}
         gates["identity_confirmed"]=gates["identity_confirmed"] and strong
+        checks=title_checks(title,row)
+        gates["presentation_confirmed"]=gates["presentation_confirmed"] and all(checks.values())
+        gates["normalized_title"]=gates["normalized_title"] and all(checks.values())
         # Provão 021: retain a documented dosing cup; do not confuse accessory capacity with product volume.
         accessories=(r"copo[\s-]+(?:dosador|medidor|medida)",r"colher[\s-]+(?:dosadora|medida|medidora)")
         for pattern in accessories:
@@ -389,10 +470,12 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         if role=="VERITAS":gates["title_confirmed"]=strong and a.get("title_confirmed") is True
     result={"status":"candidate_only" if all(gates.values()) else "pending_evidence","approved":False,
             "gates":gates,"evidence":ev,"blockers":[k for k,v in gates.items() if not v],"proposed_title":title}
-    result["diagnostics"]={"independent_sources_confirmed":a.get("independent_sources_confirmed") is True,
+    result["diagnostics"]={"literal_gtin_brand_link":any(literal_number(e["fact"],row["gtin"]) and normalize_identity_text(row["brand"]) in normalize_identity_text(e["fact"]) for e in ev),
+                           "independent_sources_confirmed":a.get("independent_sources_confirmed") is True,
                            "no_unresolved_identity_conflict":a.get("no_unresolved_identity_conflict") is True,
                            "publisher_groups":len({e["publisher_group"] for e in ev}),
                            "model_reason":compact(a.get("reason"))[:600]}
+    if role=="NOMEN":result["diagnostics"]["deterministic_title_checks"]=checks
     if role!="NOMEN":
         result["diagnostics"]["image_state"]=("inspected_candidate" if im else "outside_owner_scope" if not scope else
             "image_processing_disabled" if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1" else
@@ -418,13 +501,17 @@ def main():
     tasks=validate_packet(p,args.role,controls,source);t=choose_ticket(tasks)
     log(event="packet_validated",role=args.role,snapshot=gh.ref,tickets=len(tasks))
     if t is None:log(event="no_due_ticket",role=args.role,writes=False);return
+    validate_current_ticket(t,args.role,controls)
     peers={}
     if args.role=="VERITAS":
         peers={r:gh.read_ref(t["peer_report_revision"][r]) for r in ROLES[:2]}
+        for role,peer in peers.items():
+            if not isinstance(peer,dict) or peer.get("gtin")!=t["gtin"] or peer.get("role")!=role:raise ValueError("peer identity mismatch")
     else:
         if gh.get(t["report_path"],True) is not None:raise ValueError("ticket already has report")
     model=Gemini(os.environ["GEMINI_API_KEY"])
     result=evaluate(args.role,t,source[t["gtin"]],p,model,ResearchWeb(),gh,peers)
+    # Results are observations only, not authority to update the catalog.
     log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,writes=False,**result)
 
 if __name__=="__main__":
