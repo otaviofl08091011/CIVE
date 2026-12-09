@@ -1,5 +1,6 @@
 name: CIVE closed-loop staging
 on:
+  workflow_dispatch:
   push:
     branches: [catalogo-piloto-001]
     paths:
@@ -13,6 +14,7 @@ on:
       - 'catalog-engine/piloto-001/agentes/runtime/compile-inbox.mjs'
       - 'catalog-engine/piloto-001/agentes/runtime/checkpoint*.mjs'
       - 'catalog-engine/piloto-001/agentes/runtime-checkpoints/**'
+      - 'catalog-engine/piloto-001/agentes/runtime-refresh/**'
       - 'catalog-engine/piloto-001/agentes/protocolo.json'
       - 'catalog-engine/piloto-001/agentes/treinamento/criterios.json'
       - 'catalog-engine/piloto-001/agentes/treinamento/decisoes.json'
