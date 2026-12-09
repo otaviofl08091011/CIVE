@@ -78,7 +78,7 @@ def answer_schema(role):
     props={"reason":{"type":"string"},"evidence":{"type":"array","items":{"type":"object",
            "properties":{"source":{"type":"integer"},"quote":{"type":"string"}},
            "required":["source","quote"]}}}
-    props.update({k:{"type":"boolean"} for k in fields})
+    props.update({k:{"type":"boolean"} for k in (*fields,"independent_sources_confirmed","no_unresolved_identity_conflict")})
     if role=="NOMEN":props["proposed_title"]={"type":"string"}
     return {"type":"object","properties":props,"required":list(props)}
 
@@ -198,7 +198,7 @@ class ResearchWeb(PublicWeb):
             href=node.get("href")
             if isinstance(href,str):links.append({"url":urljoin(url,href),"label":compact(node.get_text(" ",strip=True))[:200]})
         for e in soup(["script","style","noscript","svg","nav","footer"]):e.decompose()
-        txt=compact(soup.get_text(" ",strip=True))[:24000]
+        txt=compact(soup.get_text(" ",strip=True))[:100000]
         if not txt:raise ValueError("empty page")
         return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:6],"img_links":img_links,"links":links}
 
@@ -218,7 +218,7 @@ def checkpoint_urls(t):
 def relevant_link(link,row):
     text=(link["url"]+" "+link.get("label","")).casefold()
     brand=compact(row.get("brand")).casefold()
-    return row["gtin"] in text or bool(brand and (brand in text or brand.replace(" ","-") in text))
+    return bool(row["gtin"] and row["gtin"] in text) or bool(brand and (brand in text or brand.replace(" ","-") in text))
 
 def source_excerpt(page,row,budget=4000):
     """One contiguous verbatim window; prefer GTIN and product identity over boilerplate."""
@@ -261,7 +261,7 @@ def research(t,row,role,model,web,peers):
     used={urldefrag(u)[0] for u in used if isinstance(u,str)}
     seen=set(); pages=[]; failures={}; attempts=0; examined=0
     pending=list(dict.fromkeys(checkpoint_urls(t)+reviewed_urls(row)))
-    if len({group(u) for u in pending})<3:pending=list(dict.fromkeys(pending+discover_urls(row)))
+    if len(pending)<5:pending=list(dict.fromkeys(pending+discover_urls(row)))
     while pending and attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES:
         examined+=1
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
@@ -298,13 +298,13 @@ def owner_scope(gh,g):
     if m["sha"]!=s["manifest_sha"] or a.get("id")!="CIVE-AUT-IMAGENS-20261206" or a.get("status")!="owner_attests_permission_obtained" or a.get("campaign")!=CAMPAIGN:return False
     return g in s["gtins"]
 
-def candidate_image(pages,web,peers,scope,role):
+def candidate_image(pages,web,peers,scope,role,row=None):
     # Image bytes only for the authorized cohort, from an actual retrieved page.
     if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return None,None,None
     seen=set(); attempts=0
     for p in pages:
         if re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida",p["text"],re.I):continue
-        links=[x["url"] for x in p.get("img_links",[]) if relevant_link(x,{"gtin":peers.get("_gtin",""),"brand":peers.get("_brand","")})] if peers.get("_gtin") else []
+        links=[x["url"] for x in p.get("img_links",[]) if relevant_link(x,row)] if row else []
         for u in list(dict.fromkeys(links+p.get("images",[])))[:6]:
             if u in seen:continue
             seen.add(u)
@@ -321,7 +321,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     pages=research(t,row,role,model,web,peers)
     if not pages:return {"status":"pending_evidence","approved":False,"blockers":["no_retrieved_sources"],"evidence":[]}
     scope=owner_scope(gh,t["gtin"]) if role!="NOMEN" else False
-    im,url,origin=candidate_image(pages,web,{**peers,"_gtin":t["gtin"],"_brand":row["brand"]},scope,role) if role!="NOMEN" else (None,None,None)
+    im,url,origin=candidate_image(pages,web,peers,scope,role,row) if role!="NOMEN" else (None,None,None)
     instruction={
       "NOMEN":"Return proposed_title, reason, evidence [{source,quote}], and boolean brand_confirmed,identity_confirmed,presentation_confirmed,normalized_title. Exact GTIN, concentration, form and package. Liquid per mL when equivalent; omit doser capacity, retain verified accessory. Block identity conflict.",
       "VISUS":"Return reason, evidence [{source,quote}], inspected,identity_confirmed,recognizable,scope_conflict booleans. Only actual supplied image; exact Brazilian brand, dose, form, count. Background, hands, angle and pixel count are not gates. No claim of license.",
@@ -336,15 +336,16 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     compact_pages=[{**x,"text":source_excerpt(x,row)} for x in pages]
     data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(compact_pages)]
     log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
-    a=model.ask(instruction+" Quote literal source substrings; use different independent publishers when supported.",data,im,role=role)
-    ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row)
+    instruction+=" Explicitly set independent_sources_confirmed true only when sources substantively corroborate identity and do not merely repeat the same upstream bulletin/feed; no_unresolved_identity_conflict true only when exact presentation has no unresolved contradiction. Quote literal source substrings, with distinct sources when supported."
+    a=model.ask(instruction,data,im,role=role)
+    ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row) and a.get("independent_sources_confirmed") is True and a.get("no_unresolved_identity_conflict") is True
     # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
     if not strong and len({x["publisher_group"] for x in pages})>=2 and any(x["text"]!=y["text"] for x,y in zip(pages,compact_pages)):
         expanded=[{**x,"text":source_excerpt(x,row,8500)} for x in pages]
         data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(expanded)]
         b=model.ask(instruction+" Reassess independently; quote exact contiguous substrings from distinct publishers. Check accessory and presentation conflicts; unknown remains false.",data,im,role=role)
         be=anchored_evidence(b,expanded)
-        if evidence_ok(be,expanded,row):a,ev,strong=b,be,True
+        if evidence_ok(be,expanded,row) and b.get("independent_sources_confirmed") is True and b.get("no_unresolved_identity_conflict") is True:a,ev,strong=b,be,True
     log(event="model_response_validated",role=role,gtin=t["gtin"],evidence_count=len(ev),publisher_groups=len({e["publisher_group"] for e in ev}),strong_evidence=strong)
     gates={}
     if role=="NOMEN":
@@ -354,7 +355,11 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         gates={k:bool(ev) and a.get(k) is True and plausible for k in N_KEYS}
         gates["identity_confirmed"]=gates["identity_confirmed"] and strong
         # Provão 021: retain a documented dosing cup; do not confuse accessory capacity with product volume.
-        if any(re.search(r"copo\s+(?:dosador|medidor|medida)",e["fact"],re.I) for e in ev) and not re.search(r"copo\s+(?:dosador|medidor|medida)",title,re.I):
+        accessories=(r"copo[\s-]+(?:dosador|medidor|medida)",r"colher[\s-]+(?:dosadora|medida|medidora)")
+        for pattern in accessories:
+            if any(re.search(pattern,e["fact"],re.I) for e in ev) and not re.search(pattern,title,re.I):
+                gates["normalized_title"]=False
+        if re.search(r"(?:copo|colher)[\s-]+(?:dosador[a]?|medidor[a]?|medida)\s+(?:de\s+|com\s+)?\d+(?:[.,]\d+)?\s*m[lL]",title,re.I):
             gates["normalized_title"]=False
     else:
         title=None
@@ -366,6 +371,15 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         if role=="VERITAS":gates["title_confirmed"]=strong and a.get("title_confirmed") is True
     result={"status":"candidate_only" if all(gates.values()) else "pending_evidence","approved":False,
             "gates":gates,"evidence":ev,"blockers":[k for k,v in gates.items() if not v],"proposed_title":title}
+    result["diagnostics"]={"independent_sources_confirmed":a.get("independent_sources_confirmed") is True,
+                           "no_unresolved_identity_conflict":a.get("no_unresolved_identity_conflict") is True,
+                           "publisher_groups":len({e["publisher_group"] for e in ev}),
+                           "model_reason":compact(a.get("reason"))[:600]}
+    if role!="NOMEN":
+        result["diagnostics"]["image_state"]=("inspected_candidate" if im else "outside_owner_scope" if not scope else
+            "image_processing_disabled" if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1" else
+            "no_peer_image" if role=="VERITAS" and not peers.get("VISUS",{}).get("image_reference") else "no_accessible_candidate")
+        result["diagnostics"]["rights_state"]="dry_run_exact_asset_review_required"
     if im:result["image"]={"url":url,"origin":origin,"width":im["width"],"height":im["height"],"sha256":im["sha256"],
                            "rights_basis_candidate":"owner_attested_permission_obtained" if scope and a.get("scope_conflict") is False else None}
     return result
