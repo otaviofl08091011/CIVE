@@ -1,0 +1,48 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "NOMEN",
+  "gtin": "7898582271696",
+  "ticket": "r0001",
+  "context_key": "3f46709a1bcdbafa723e358a32232c2ec38080a937dbb7d4f6946d53e8d86cb1",
+  "observed_at": "2026-12-09T23:28:27Z",
+  "evidence": [
+    {
+      "url": "https://consultaremedios.com.br/respiran/5mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-infantil-copo-medidor/p",
+      "publisher_group": "Consulta Remédios",
+      "fact": "GTIN 7898582271696, registro 1887100060015, Gallia, xarope infantil 5 mg/mL, 120 mL com copo medidor; bula agregada cita registro Globo distinto.",
+      "observed_at": "2026-12-09T23:28:27Z"
+    },
+    {
+      "url": "https://dadosmedicamentos.com.br/medicamento/188710006/respiran-188710006",
+      "publisher_group": "CMED/Anvisa reprodução",
+      "fact": "GTIN exato, acebrofilina 5 mg/mL, frasco plástico âmbar 120 mL e copo medidor, Gallia.",
+      "observed_at": "2026-12-09T23:28:27Z"
+    },
+    {
+      "url": "https://app1.sefaz.mt.gov.br/Sistema/Legislacao/legislacaotribut.nsF/07fa81bed2760c6b84256710004d3940/d45a554f9b5129df0425853d0048a004/%24FILE/Anexo%20%C3%9Anico%20Portaria%20n%C2%B0%20185_2023.pdf#page=182",
+      "publisher_group": "SEFAZ-MT",
+      "fact": "Linha 19418 associa GTIN exato à apresentação 5 mg/mL 120 mL + CP MED; linha seguinte distingue 10 mg/mL.",
+      "observed_at": "2026-12-09T23:28:27Z"
+    },
+    {
+      "url": "https://farmaindex.com/respiran/51779",
+      "publisher_group": "Farmaindex",
+      "fact": "EAN e registro exatos, xarope 5 mg/mL 120 mL + copo dosador; cabeçalho SEO 600 mg corresponde aritmeticamente a 5 mg/mL vezes 120 mL, não concentração.",
+      "observed_at": "2026-12-09T23:28:27Z"
+    },
+    {
+      "url": "https://www.gov.br/anvisa/pt-br/assuntos/medicamentos/cmed/precos/arquivos/pdf_conformidade_gov_20250707_104547402.pdf#page=7",
+      "publisher_group": "Anvisa/CMED",
+      "fact": "GGREM 589021070000517, Respiran Gallia 5 mg/mL xarope 120 mL + copo medidor.",
+      "observed_at": "2026-12-09T23:28:27Z"
+    }
+  ],
+  "unresolved": [
+    "Despacho 22:27 UTC; controles originais, fila, CSV e lotes ainda não revalidados.",
+    "Capacidade do copo não comprovada; bula agregada com registro Globo distinto não deve ser atribuída automaticamente à apresentação Gallia."
+  ],
+  "next_action": "Revalidar controles e elegibilidade; avaliar título Medicamento Respiran 5 mg/mL Xarope Infantil 120 mL + Copo Dosador conforme CIVE-PROVAO-018, 021 e 022."
+}
