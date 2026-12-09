@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urldefrag, urlsplit
 import requests
 from bs4 import BeautifulSoup
-from providers import PublicWeb, anchored_evidence, distinct_sources, exact_gtin, compact, now, group, public_url
+from providers import Search, PublicWeb, anchored_evidence, distinct_sources, exact_gtin, compact, now, group, public_url
 from worker import GitHub, ROOT, ROLES, SOURCE_SHA, valid_gtin, log, N_KEYS
 
 CAMPAIGN = "CIVE-PILOTO-001-1000"
@@ -23,8 +23,12 @@ MAX_AGE = 21600
 WORKER_VERSION = "v3"
 MAX_PAGE_ATTEMPTS = 12
 MAX_PAGES = 5
+MAX_IMAGE_ATTEMPTS = 4
 # Discovery seeds, not evidence: re-fetch under robots and existing domain allowlist.
 REVIEWED_SEEDS = {
+    "7898582271696": ["https://consultaremedios.com.br/respiran/5mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-infantil-copo-medidor/p"],
+    "7898582271672": ["https://consultaremedios.com.br/respiran/p"],
+    "7896382708466": ["https://www.sara.com.br/produto/verzenios-100-mg-comprimido-revestido-com-30-eli-lilly-do-brasil-ltda-7896382708466", "https://speciality.agillemed.com.br/medicamentos-especiais/medicamentos/antineoplasicos-tratamento-do-cancer-imunomoduladores/verzenios-100mg-cx-30-comp-rev", "https://bula.com.br/preco/verzenios-100mg-30-comprimidos-revestidos-7896382708466"],
     "7896004710549": ["https://www.sara.com.br/produto/broncolex-10mg-ml-xarope-com-120ml-copo-dosador-legrand-7896004710549", "https://consultaremedios.com.br/broncolex/10mg-ml-caixa-com-frasco-com-120ml-de-xarope-adulto-copo-medidor/p", "https://bula.com.br/original/broncolex", "https://olhonoremedio.com.br/medicamento/broncolex-10-mg-ml-xarope-legrand-538820020071707/"],
     "7896658002113": ["https://www.ache.com.br/produto/sob-prescricao/brondilat/", "https://www.sara.com.br/produto/brondilat-10-mg-ml-xarope-com-120-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658002113", "https://bula.com.br/drogaria-sao-paulo/p/brondilat-acebrofilina-10mgml-120ml-xarope-adulto-7896658002113", "https://olhonoremedio.com.br/medicamento/brondilat-10-mg-ml-xarope-ache-500501201132417/"],
     "7891317485153": ["https://www.drogasil.com.br/filinar-gel-5-mg-120ml.html", "https://olhonoremedio.com.br/medicamento/filinar-g-5-mg-ml-gel-eurofarma-508013120101205/", "https://pill.com.br/products/filinar-g-5mg-ml-120-ml-gel"],
@@ -183,6 +187,12 @@ class ResearchWeb(PublicWeb):
                                 if isinstance(value,str):images.append(urljoin(url,value))
                         if "@graph" in obj:stack.append(obj["@graph"])
             except (ValueError,TypeError):continue
+        # Product-image alt/src are candidates only, ranked against exact identity later.
+        img_links=[]
+        for node in soup.select("img")[:200]:
+            src=node.get("data-src") or node.get("src")
+            if isinstance(src,str) and src:
+                img_links.append({"url":urljoin(url,src),"label":compact(node.get("alt"))[:200]})
         links=[]
         for node in soup.select("a[href]")[:500]:
             href=node.get("href")
@@ -190,7 +200,7 @@ class ResearchWeb(PublicWeb):
         for e in soup(["script","style","noscript","svg","nav","footer"]):e.decompose()
         txt=compact(soup.get_text(" ",strip=True))[:24000]
         if not txt:raise ValueError("empty page")
-        return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:6],"links":links}
+        return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:6],"img_links":img_links,"links":links}
 
 def choose_ticket(tasks):
     # Resume saved research; prefer a first-pass sample for the validation.
@@ -227,17 +237,39 @@ def source_excerpt(page,row,budget=4000):
         return (100 if needle in chunk else 0)+20*sum(bool(t) and t.casefold() in chunk for t in terms[1:])+sum(word in chunk for word in ("dosador","apresenta","embalagem","mg/ml","ean","registro"))
     return txt[max(sorted(starts),key=score):][:budget]
 
+def discover_urls(row):
+    # Optional operator-configured SearXNG. No provisioned service or paid grounding.
+    endpoint=os.getenv("CIVE_SEARCH_URL","")
+    if os.getenv("CIVE_ALLOW_SEARCH","0")!="1" or not endpoint:return []
+    u=urlsplit(endpoint)
+    if u.scheme!="https" or not u.hostname or u.username or u.password or u.query or u.fragment:
+        raise ValueError("invalid configured search endpoint")
+    search=Search(endpoint)
+    results=[]
+    for q in [row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]:
+        try:
+            for hit in search.query(q):
+                if isinstance(hit.get("url"),str):results.append(hit["url"])
+        except (ValueError,OSError,requests.RequestException,KeyError) as exc:
+            log(event="search_unavailable",error=type(exc).__name__)
+    return list(dict.fromkeys(results))[:12]
+
 def research(t,row,role,model,web,peers):
     used={e.get("url") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
     used={urldefrag(u)[0] for u in used if isinstance(u,str)}
-    seen=set(); pages=[]; failures={}; attempts=0
+    seen=set(); pages=[]; failures={}; attempts=0; examined=0
     pending=list(dict.fromkeys(checkpoint_urls(t)+reviewed_urls(row)))
-    while pending and attempts<MAX_PAGE_ATTEMPTS and len(pages)<MAX_PAGES:
+    if len({group(u) for u in pending})<3:pending=list(dict.fromkeys(pending+discover_urls(row)))
+    while pending and attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES:
+        examined+=1
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
         groups={p["publisher_group"] for p in pages}
-        pending.sort(key=lambda u:group(u) in groups)
+        def priority(u):
+            try:return group(u) in groups
+            except ValueError:return True
+        pending.sort(key=priority)
         raw=pending.pop(0)
         try:
             u=original_url(raw)
@@ -269,11 +301,18 @@ def owner_scope(gh,g):
 def candidate_image(pages,web,peers,scope,role):
     # Image bytes only for the authorized cohort, from an actual retrieved page.
     if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return None,None,None
+    seen=set(); attempts=0
     for p in pages:
         if re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida",p["text"],re.I):continue
-        for u in p.get("images",[])[:4]:
+        links=[x["url"] for x in p.get("img_links",[]) if relevant_link(x,{"gtin":peers.get("_gtin",""),"brand":peers.get("_brand","")})] if peers.get("_gtin") else []
+        for u in list(dict.fromkeys(links+p.get("images",[])))[:6]:
+            if u in seen:continue
+            seen.add(u)
+            if attempts>=MAX_IMAGE_ATTEMPTS:return None,None,None
             if role=="VERITAS" and u!=peers.get("VISUS",{}).get("image_reference"):continue
-            try:return web.image(original_url(u)),u,p["url"]
+            try:
+                attempts+=1
+                return web.image(original_url(u)),u,p["url"]
             except (ValueError,OSError,requests.RequestException):continue
     # Do not presume that a previous image reference has authorized scope.
     return None,None,None
@@ -282,7 +321,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     pages=research(t,row,role,model,web,peers)
     if not pages:return {"status":"pending_evidence","approved":False,"blockers":["no_retrieved_sources"],"evidence":[]}
     scope=owner_scope(gh,t["gtin"]) if role!="NOMEN" else False
-    im,url,origin=candidate_image(pages,web,peers,scope,role) if role!="NOMEN" else (None,None,None)
+    im,url,origin=candidate_image(pages,web,{**peers,"_gtin":t["gtin"],"_brand":row["brand"]},scope,role) if role!="NOMEN" else (None,None,None)
     instruction={
       "NOMEN":"Return proposed_title, reason, evidence [{source,quote}], and boolean brand_confirmed,identity_confirmed,presentation_confirmed,normalized_title. Exact GTIN, concentration, form and package. Liquid per mL when equivalent; omit doser capacity, retain verified accessory. Block identity conflict.",
       "VISUS":"Return reason, evidence [{source,quote}], inspected,identity_confirmed,recognizable,scope_conflict booleans. Only actual supplied image; exact Brazilian brand, dose, form, count. Background, hands, angle and pixel count are not gates. No claim of license.",
@@ -298,14 +337,14 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(compact_pages)]
     log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
     a=model.ask(instruction+" Quote literal source substrings; use different independent publishers when supported.",data,im,role=role)
-    ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,pages,row)
+    ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row)
     # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
     if not strong and len({x["publisher_group"] for x in pages})>=2 and any(x["text"]!=y["text"] for x,y in zip(pages,compact_pages)):
         expanded=[{**x,"text":source_excerpt(x,row,8500)} for x in pages]
         data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(expanded)]
         b=model.ask(instruction+" Reassess independently; quote exact contiguous substrings from distinct publishers. Check accessory and presentation conflicts; unknown remains false.",data,im,role=role)
         be=anchored_evidence(b,expanded)
-        if evidence_ok(be,pages,row):a,ev,strong=b,be,True
+        if evidence_ok(be,expanded,row):a,ev,strong=b,be,True
     log(event="model_response_validated",role=role,gtin=t["gtin"],evidence_count=len(ev),publisher_groups=len({e["publisher_group"] for e in ev}),strong_evidence=strong)
     gates={}
     if role=="NOMEN":
