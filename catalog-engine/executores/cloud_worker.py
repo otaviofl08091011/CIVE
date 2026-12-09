@@ -20,6 +20,16 @@ MODEL = "gemini-3.1-flash-lite"
 DEFAULT_DOMAINS = "gov.br,ache.com.br,eurofarma.com.br,consultaremedios.com.br,pill.com.br,sara.com.br,legrandpharma.com.br,bula.com.br,anvisa.gov.br,caufarma.com.br,farmaciamadeira.com.br,olhonoremedio.com.br,drogasil.com.br,agillemed.com.br"
 MAX_CALLS = 4
 MAX_AGE = 21600
+WORKER_VERSION = "v3"
+MAX_PAGE_ATTEMPTS = 12
+MAX_PAGES = 5
+# Discovery seeds, not evidence: re-fetch under robots and existing domain allowlist.
+REVIEWED_SEEDS = {
+    "7896004710549": ["https://www.sara.com.br/produto/broncolex-10mg-ml-xarope-com-120ml-copo-dosador-legrand-7896004710549", "https://consultaremedios.com.br/broncolex/10mg-ml-caixa-com-frasco-com-120ml-de-xarope-adulto-copo-medidor/p", "https://bula.com.br/original/broncolex", "https://olhonoremedio.com.br/medicamento/broncolex-10-mg-ml-xarope-legrand-538820020071707/"],
+    "7896658002113": ["https://www.ache.com.br/produto/sob-prescricao/brondilat/", "https://www.sara.com.br/produto/brondilat-10-mg-ml-xarope-com-120-ml-copo-dosador-com-10-ml-biosintetica-ache-7896658002113", "https://bula.com.br/drogaria-sao-paulo/p/brondilat-acebrofilina-10mgml-120ml-xarope-adulto-7896658002113", "https://olhonoremedio.com.br/medicamento/brondilat-10-mg-ml-xarope-ache-500501201132417/"],
+    "7891317485153": ["https://www.drogasil.com.br/filinar-gel-5-mg-120ml.html", "https://olhonoremedio.com.br/medicamento/filinar-g-5-mg-ml-gel-eurofarma-508013120101205/", "https://pill.com.br/products/filinar-g-5mg-ml-120-ml-gel"],
+}
+
 def age(value):
     d=datetime.fromisoformat(value.replace("Z","+00:00"))
     return (datetime.now(timezone.utc)-d).total_seconds()
@@ -89,15 +99,24 @@ class Gemini:
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}",self.model):raise ValueError("bad model")
     def call(self,parts,instruction,schema=None):
         if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
-        self.calls+=1
         payload={"systemInstruction":{"parts":[{"text":instruction}]},
                  "contents":[{"role":"user","parts":parts}],
                  "generationConfig":{"temperature":0,"maxOutputTokens":2048}}
         payload["generationConfig"]["responseMimeType"]="application/json"
         if schema is not None:payload["generationConfig"]["responseJsonSchema"]=schema
-        r=self.s.post("https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent",
-                      headers={"x-goog-api-key":self.key,"Content-Type":"application/json"},
-                      json=payload,timeout=(10,90),allow_redirects=False)
+        for attempt in range(2):
+            if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
+            self.calls+=1
+            try:
+                r=self.s.post("https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent",
+                              headers={"x-goog-api-key":self.key,"Content-Type":"application/json"},
+                              json=payload,timeout=(10,60),allow_redirects=False)
+            except requests.ConnectTimeout:
+                if attempt or self.calls>=MAX_CALLS:raise
+                log(event="gemini_retry",reason="connect_timeout",call=self.calls);time.sleep(2);continue
+            if r.status_code in (500,502,503,504) and not attempt and self.calls<MAX_CALLS:
+                log(event="gemini_retry",reason="transient_http",status=r.status_code,call=self.calls);time.sleep(2);continue
+            break
         if r.status_code!=200:raise RuntimeError("Gemini HTTP "+str(r.status_code))
         try:d=r.json()
         except ValueError:raise ModelResponseError("api_invalid_json") from None
@@ -132,11 +151,12 @@ def original_url(url):
 
 def reviewed_urls(row):
     path=os.getenv("CIVE_REVIEWED_SOURCES_FILE")
-    if not path:return []
+    seeds=list(REVIEWED_SEEDS.get(row["gtin"],[]))
+    if not path:return seeds
     with open(path,encoding="utf-8") as f:data=json.load(f)
     urls=data.get(row["gtin"],[])
     if not isinstance(urls,list) or any(not isinstance(u,str) for u in urls):raise ValueError("invalid reviewed sources")
-    return urls[:8]
+    return list(dict.fromkeys(seeds+urls))[:12]
 
 class ResearchWeb(PublicWeb):
     def page(self,url):
@@ -146,10 +166,31 @@ class ResearchWeb(PublicWeb):
         images=[]
         for m in soup.select('meta[property="og:image"],meta[name="twitter:image"]'):
             if m.get("content"):images.append(urljoin(url,m["content"]))
+        # Product image links are candidates only; verify actual bytes and scope later.
+        for node in soup.select('script[type="application/ld+json"]')[:20]:
+            try:
+                data=json.loads(node.string or "")
+                stack=[data]; visited=0
+                while stack and visited<100:
+                    obj=stack.pop(); visited+=1
+                    if isinstance(obj,list):stack.extend(obj[:30])
+                    elif isinstance(obj,dict):
+                        kind=obj.get("@type")
+                        if kind=="Product" or isinstance(kind,list) and "Product" in kind:
+                            vals=obj.get("image",[])
+                            for value in (vals if isinstance(vals,list) else [vals])[:5]:
+                                if isinstance(value,dict):value=value.get("url") or value.get("contentUrl")
+                                if isinstance(value,str):images.append(urljoin(url,value))
+                        if "@graph" in obj:stack.append(obj["@graph"])
+            except (ValueError,TypeError):continue
+        links=[]
+        for node in soup.select("a[href]")[:500]:
+            href=node.get("href")
+            if isinstance(href,str):links.append({"url":urljoin(url,href),"label":compact(node.get_text(" ",strip=True))[:200]})
         for e in soup(["script","style","noscript","svg","nav","footer"]):e.decompose()
         txt=compact(soup.get_text(" ",strip=True))[:24000]
         if not txt:raise ValueError("empty page")
-        return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:3]}
+        return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:6],"links":links}
 
 def choose_ticket(tasks):
     # Resume saved research; prefer a first-pass sample for the validation.
@@ -164,28 +205,57 @@ def checkpoint_urls(t):
     if b.get("approved") is not False or b.get("gtin")!=t["gtin"] or b.get("context_key")!=cp.get("context_key"):return []
     return [e["url"] for e in b.get("evidence",[]) if isinstance(e.get("url"),str)]
 
+def relevant_link(link,row):
+    text=(link["url"]+" "+link.get("label","")).casefold()
+    brand=compact(row.get("brand")).casefold()
+    return row["gtin"] in text or bool(brand and (brand in text or brand.replace(" ","-") in text))
+
+def source_excerpt(page,row,budget=4000):
+    """One contiguous verbatim window; prefer GTIN and product identity over boilerplate."""
+    txt=page["text"]
+    if len(txt)<=budget:return txt
+    needle=row["gtin"]
+    terms=[needle,compact(row.get("brand")),compact(row.get("registration"))]
+    low=txt.casefold()
+    positions=[0]
+    for term in terms:
+        if term:
+            positions.extend(m.start() for m in list(re.finditer(re.escape(term.casefold()),low))[:25])
+    starts={max(0,min(len(txt)-budget,x-budget//4)) for x in positions}
+    def score(i):
+        chunk=low[i:i+budget]
+        return (100 if needle in chunk else 0)+20*sum(bool(t) and t.casefold() in chunk for t in terms[1:])+sum(word in chunk for word in ("dosador","apresenta","embalagem","mg/ml","ean","registro"))
+    return txt[max(sorted(starts),key=score):][:budget]
+
 def research(t,row,role,model,web,peers):
-    used={e.get("url") for p in peers.values() for e in p.get("evidence",[]) if isinstance(e,dict)}
-    used_groups={e.get("publisher_group") for p in peers.values() for e in p.get("evidence",[]) if isinstance(e,dict)}
+    used={e.get("url") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
+    used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
-    urls=checkpoint_urls(t)
-    if role=="VERITAS":
-        # Reject URLs already used by peer agents even when their group label differs.
-        used={urldefrag(u)[0] for u in used if isinstance(u,str)}
-    pages=[];seen=set()
-    def collect(candidates):
-        for raw in candidates[:12]:
-            try:
-                u=original_url(raw)
-                if u in seen or (role=="VERITAS" and (u in used or group(u) in used_hosts or group(u) in used_groups)):continue
-                seen.add(u);p=web.page(u)
-                if any(p["text"]==x["text"] for x in pages):continue
-                pages.append(p)
-                if len(pages)>=5:return
-            except (ValueError,OSError,requests.RequestException,KeyError):continue
-    collect(urls)
-    if len(pages)<2:collect(reviewed_urls(row))
-    return pages[:5]
+    used={urldefrag(u)[0] for u in used if isinstance(u,str)}
+    seen=set(); pages=[]; failures={}; attempts=0
+    pending=list(dict.fromkeys(checkpoint_urls(t)+reviewed_urls(row)))
+    while pending and attempts<MAX_PAGE_ATTEMPTS and len(pages)<MAX_PAGES:
+        # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
+        groups={p["publisher_group"] for p in pages}
+        pending.sort(key=lambda u:group(u) in groups)
+        raw=pending.pop(0)
+        try:
+            u=original_url(raw)
+            if u in seen or (role=="VERITAS" and (u in used or group(u) in used_hosts or group(u) in used_groups)):continue
+            seen.add(u);attempts+=1
+            p=web.page(u)
+            if any(p["text"]==x["text"] for x in pages):continue
+            if row["gtin"] not in p["text"] and compact(row["brand"]).casefold() not in p["text"].casefold():continue
+            pages.append(p)
+            for link in p.get("links",[]):
+                if len(pending)>=30:break
+                if relevant_link(link,row) and link["url"] not in seen and link["url"] not in pending:
+                    pending.append(link["url"])
+        except (ValueError,OSError,requests.RequestException,KeyError) as exc:
+            # Never print request text or credentials.
+            kind=type(exc).__name__;failures[kind]=failures.get(kind,0)+1
+    log(event="research_summary",role=role,gtin=t["gtin"],attempts=attempts,pages=len(pages),publisher_groups=len({p["publisher_group"] for p in pages}),failures=failures)
+    return pages
 
 def evidence_ok(ev,pages,row):
     return distinct_sources(ev) and exact_gtin(row["gtin"],pages,ev)
@@ -201,7 +271,7 @@ def candidate_image(pages,web,peers,scope,role):
     if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return None,None,None
     for p in pages:
         if re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida",p["text"],re.I):continue
-        for u in p.get("images",[])[:2]:
+        for u in p.get("images",[])[:4]:
             if role=="VERITAS" and u!=peers.get("VISUS",{}).get("image_reference"):continue
             try:return web.image(original_url(u)),u,p["url"]
             except (ValueError,OSError,requests.RequestException):continue
@@ -223,13 +293,30 @@ def evaluate(role,t,row,p,model,web,gh,peers):
           "sources":[{"source":i,"url":x["url"],"text":x["text"][:8500]} for i,x in enumerate(pages)],
           "peer_reports":peers,"candidate_image_url":url}
     log(event="model_request",role=role,gtin=t["gtin"],source_count=len(pages),image_supplied=bool(im))
-    a=model.ask(instruction,data,im,role=role)
-    log(event="model_response_validated",role=role,gtin=t["gtin"])
-    ev=anchored_evidence(a,pages);strong=evidence_ok(ev,pages,row)
+    # First pass: compact evidence windows. Ground quotes only in what the model received.
+    compact_pages=[{**x,"text":source_excerpt(x,row)} for x in pages]
+    data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(compact_pages)]
+    log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
+    a=model.ask(instruction+" Quote literal source substrings; use different independent publishers when supported.",data,im,role=role)
+    ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,pages,row)
+    # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
+    if not strong and len({x["publisher_group"] for x in pages})>=2 and any(x["text"]!=y["text"] for x,y in zip(pages,compact_pages)):
+        expanded=[{**x,"text":source_excerpt(x,row,8500)} for x in pages]
+        data["sources"]=[{"source":i,"url":x["url"],"text":x["text"]} for i,x in enumerate(expanded)]
+        b=model.ask(instruction+" Reassess independently; quote exact contiguous substrings from distinct publishers. Check accessory and presentation conflicts; unknown remains false.",data,im,role=role)
+        be=anchored_evidence(b,expanded)
+        if evidence_ok(be,pages,row):a,ev,strong=b,be,True
+    log(event="model_response_validated",role=role,gtin=t["gtin"],evidence_count=len(ev),publisher_groups=len({e["publisher_group"] for e in ev}),strong_evidence=strong)
     gates={}
     if role=="NOMEN":
         title=compact(a.get("proposed_title"))
-        gates={k:strong and a.get(k) is True and bool(title) and row["brand"].casefold() in title.casefold() for k in N_KEYS}
+        # Separate diagnostic booleans; candidate status still requires strong independent identity evidence.
+        plausible=5<=len(title)<=350 and row["brand"].casefold() in title.casefold()
+        gates={k:bool(ev) and a.get(k) is True and plausible for k in N_KEYS}
+        gates["identity_confirmed"]=gates["identity_confirmed"] and strong
+        # Provão 021: retain a documented dosing cup; do not confuse accessory capacity with product volume.
+        if any(re.search(r"copo\s+(?:dosador|medidor|medida)",e["fact"],re.I) for e in ev) and not re.search(r"copo\s+(?:dosador|medidor|medida)",title,re.I):
+            gates["normalized_title"]=False
     else:
         title=None
         # Scope conflict must be explicitly evaluated; absence is not proof of permission.
@@ -267,7 +354,7 @@ def main():
         if gh.get(t["report_path"],True) is not None:raise ValueError("ticket already has report")
     model=Gemini(os.environ["GEMINI_API_KEY"])
     result=evaluate(args.role,t,source[t["gtin"]],p,model,ResearchWeb(),gh,peers)
-    log(event="cloud_dry_run",role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,writes=False,**result)
+    log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,writes=False,**result)
 
 if __name__=="__main__":
     try:main()
