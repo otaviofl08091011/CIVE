@@ -4,7 +4,8 @@ from unittest.mock import Mock, patch
 from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket, checkpoint_urls,
                           candidate_image, research, evaluate, CAMPAIGN, SOURCE_SHA, CONTROL,
                           ModelResponseError, answer_schema, validate_answer, source_excerpt, relevant_link,
-                          discover_urls, expand_excerpt, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS)
+                          discover_urls, expand_excerpt, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS,
+                          identity_proof, evidence_ok, title_checks, quantity_signature, validate_current_ticket)
 from worker import N_KEYS
 G="7896382708466"
 ROW={"gtin":G,"brand":"VERZENIOS","manufacturer":"LILLY","source_presentation":"100 MG 30","registration":"1126001990034","raw_title":"VERZENIOS 100 MG"}
@@ -216,5 +217,46 @@ class V3Tests(unittest.TestCase):
         r=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
         self.assertEqual(m.ask.call_count,2);self.assertEqual(r["status"],"pending_evidence")
         self.assertEqual(len(r["evidence"]),1);self.assertFalse(r["approved"])
+
+
+class V4Tests(unittest.TestCase):
+    def test_unrelated_barcode_on_page_is_not_proof(self):
+        ev=[{"url":p["url"],"publisher_group":p["publisher_group"],"fact":"Verzenios 100 mg 30 tablets." + str(i)} for i,p in enumerate(PAGES)]
+        self.assertFalse(evidence_ok(ev,PAGES,ROW))
+    def test_exact_brand_gtin_link(self):
+        ev=[{"url":p["url"],"publisher_group":p["publisher_group"],"fact":p["text"]} for p in PAGES]
+        self.assertTrue(identity_proof(ev,ROW))
+        ev[0]["fact"]=ev[0]["fact"].replace(G,G+"0")
+        self.assertFalse(identity_proof(ev,ROW))
+    def test_equivalent_concentration(self):
+        row={**ROW,"source_presentation":"10 mg/mL XPE CT FR × 120 mL + COP × 10 mL"}
+        self.assertTrue(all(title_checks("Verzenios 50 mg/5 mL Xarope 120 mL + Copo Dosador",row).values()))
+        self.assertFalse(title_checks("Verzenios 5 mg/mL Xarope 120 mL + Copo Dosador",row)["dose_matches"])
+        self.assertFalse(title_checks("Verzenios 10 mg/mL Xarope 60 mL + Copo Dosador",row)["volume_matches"])
+    def test_tablet_count_and_dose(self):
+        row={**ROW,"source_presentation":"100 mg COM REV CT BL AL AL × 30"}
+        self.assertTrue(all(title_checks("Verzenios 100 mg 30 comprimidos",row).values()))
+        self.assertFalse(title_checks("Verzenios 150 mg 30 comprimidos",row)["dose_matches"])
+        self.assertFalse(title_checks("Verzenios 100 mg 60 comprimidos",row)["explicit_quantity_matches"])
+    def test_validated_live_ticket(self):
+        path=f"catalog-engine/piloto-001/agentes/ciclos/{G}/NOMEN/r0001.json"
+        t={"gtin":G,"due":NOW,"ticket":"r0001","attempt":1,"report_path":path}
+        controls={"queue":{"body":{"items":{G:{"state":"novo","due":NOW,"tasks":{"NOMEN":{"ticket":"r0001","attempt":1,"status":"pending"}}}}}},
+                  "dispatch":{"body":{"worklist":{"NOMEN":[t.copy()]}}}}
+        validate_current_ticket(t,"NOMEN",controls)
+        with self.assertRaises(ValueError):validate_current_ticket({**t,"ticket":"r0002"},"NOMEN",controls)
+        controls["queue"]["body"]["items"][G]["state"]="resolvido"
+        with self.assertRaises(ValueError):validate_current_ticket(t,"NOMEN",controls)
+    def test_audit_current_round(self):
+        t={"gtin":G,"due":NOW,"round":2,"peer_report_revision":{"NOMEN":{"sha":"a"},"VISUS":{"sha":"b"}}}
+        controls={"queue":{"body":{"items":{G:{"state":"em_auditoria","due":NOW,"audit_round":1}}}},
+                  "dispatch":{"body":{"worklist":{"VERITAS":[t.copy()]}}}}
+        validate_current_ticket(t,"VERITAS",controls)
+        with self.assertRaises(ValueError):validate_current_ticket({**t,"round":3},"VERITAS",controls)
+    @patch("cloud_worker.research",return_value=PAGES)
+    def test_model_wrong_strength_cannot_be_candidate(self,_):
+        m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":True,"proposed_title":"Medicamento Verzenios 150 mg 30 comprimidos","evidence":E}
+        result=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+        self.assertFalse(result["gates"]["presentation_confirmed"]);self.assertEqual(result["status"],"pending_evidence")
 
 if __name__=="__main__":unittest.main()
