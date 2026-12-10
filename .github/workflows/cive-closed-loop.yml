@@ -1,9 +1,10 @@
-name: CIVE closed-loop staging
+name: CIVE V5 isolated reducer
 on:
   workflow_dispatch:
   push:
-    branches: [catalogo-piloto-001]
+    branches: [catalogo-cerebro-v5]
     paths:
+      - 'catalog-engine/executores/**'
       - 'catalog-engine/piloto-001/agentes/decisoes/**'
       - 'catalog-engine/piloto-001/agentes/ciclos/**'
       - 'catalog-engine/piloto-001/agentes/campaign-1000*.mjs'
@@ -22,19 +23,27 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: cive-catalogo-piloto-001-reducer
+  group: cive-catalogo-cerebro-v5-reducer
   cancel-in-progress: false
 jobs:
   closed-loop:
-    if: github.repository == 'otaviofl08091011/CIVE' && github.ref == 'refs/heads/catalogo-piloto-001' && github.event.repository.private == false
+    if: github.repository == 'otaviofl08091011/CIVE' && github.ref == 'refs/heads/catalogo-cerebro-v5' && github.event.repository.private == false
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - name: Checkout staging branch
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: catalogo-piloto-001
+          ref: catalogo-cerebro-v5
           fetch-depth: 1
+      - name: V5 core and legacy regression tests
+        working-directory: catalog-engine/executores
+        run: |
+          set -euo pipefail
+          python3 -m venv /tmp/cive-v5
+          /tmp/cive-v5/bin/pip install -r requirements.txt
+          /tmp/cive-v5/bin/python -m compileall -q worker.py providers.py cloud_worker.py cloud_v5.py v5_core.py
+          /tmp/cive-v5/bin/python -m unittest -v test_workers test_cloud_worker test_v5_core
       - name: Test and apply pending decisions
         shell: bash
         run: |
@@ -43,10 +52,11 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           root=catalog-engine/piloto-001/agentes
           for attempt in 1 2 3; do
-            git fetch origin catalogo-piloto-001
-            git reset --hard origin/catalogo-piloto-001
+            git fetch origin catalogo-cerebro-v5
+            git reset --hard origin/catalogo-cerebro-v5
             git clean -fd -- "$root/execucoes" "$root/ciclos"
             node "$root/state-machine.test.mjs"
+            node "$root/v5-reducer.test.mjs"
             node "$root/closed-loop-runtime.test.mjs"
             node "$root/campaign-1000.test.mjs"
             node --test "$root/runtime/checkpoint.test.mjs"
@@ -73,7 +83,7 @@ jobs:
               exit 0
             fi
             git commit -m 'chore(catalog): apply audited staging transitions'
-            if git push origin HEAD:refs/heads/catalogo-piloto-001; then exit 0; fi
+            if git push origin HEAD:refs/heads/catalogo-cerebro-v5; then exit 0; fi
           done
           echo 'Concurrent changes; no forced push. Next batch retries safely.'
           exit 1
