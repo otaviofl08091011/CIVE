@@ -1,9 +1,75 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-10T03:52:47.450Z",
+  "generated_at": "2026-12-10T03:56:30.836Z",
   "worklist": {
     "NOMEN": [],
-    "VISUS": [],
+    "VISUS": [
+      {
+        "gtin": "7896016808197",
+        "source_line": 3,
+        "due": "2026-12-06T17:37:50.836Z",
+        "retry": true,
+        "ticket": "r0003",
+        "attempt": 3,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0003.json",
+        "task": {
+          "ticket": "r0003",
+          "attempt": 3,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VISUS/r0002.json",
+            "sha": "e9afd219eb61ac72a58f4492c727644c4eb7a586"
+          },
+          "reason": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "attempt": 1,
+          "status": "confirmed",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/NOMEN/r0001.json",
+            "sha": "fec424b47128b36f11dae7d67a19856b06755ff4"
+          },
+          "reason": "Atualizar relatório legado com fonte brasileira datada, forma SC, quatro seringas, conservação e situação comercial; não confundir com versão IV."
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0003.json",
+          "sha": "807907cd37a8b5978d5745a4f4fa8f627f66481b"
+        }
+      },
+      {
+        "gtin": "7894916503761",
+        "source_line": 14,
+        "due": "2026-12-06T19:09:19.296Z",
+        "retry": true,
+        "ticket": "r0002",
+        "attempt": 2,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0002.json",
+        "task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+            "sha": "0b0a3eb25ab281b18379659801dab1cddfcb5d34"
+          },
+          "reason": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "status": "confirmed",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0001.json",
+          "sha": "6787d360f8300d916e57991af9b2fff63c5a31c7"
+        }
+      }
+    ],
     "VERITAS": [
       {
         "gtin": "7896382708480",
@@ -50,102 +116,6 @@
           {
             "owner": "VISUS",
             "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
-          }
-        ]
-      },
-      {
-        "gtin": "7896382708497",
-        "source_line": 7,
-        "due": "2026-12-03T20:33:02.877Z",
-        "retry": true,
-        "round": 2,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
-            "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0002.json",
-            "sha": "0cda6c0fc3d2458700a151c7ad53cb4ac78b101b"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "confirmed",
-            "attempt": 1,
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
-              "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
-            }
-          },
-          "VISUS": {
-            "ticket": "r0002",
-            "attempt": 2,
-            "status": "pending",
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
-              "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
-            },
-            "reason": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
-          }
-        },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VERITAS/r0001.json",
-          "sha": "4a47716e48de10d00c48176f10d608f07ff30a84"
-        },
-        "blockers": [
-          {
-            "owner": "VISUS",
-            "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
-          }
-        ]
-      },
-      {
-        "gtin": "7896382708503",
-        "source_line": 8,
-        "due": "2026-12-04T02:27:18.961Z",
-        "retry": true,
-        "round": 2,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
-            "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0002.json",
-            "sha": "22d59f47f3cbeed06a3f362c64fb2f1628c21003"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "confirmed",
-            "attempt": 1,
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
-              "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
-            }
-          },
-          "VISUS": {
-            "ticket": "r0002",
-            "attempt": 2,
-            "status": "pending",
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
-              "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
-            },
-            "reason": "Investigar referências de embalagem brasileira 200 mg/30 em RD Saúde e FarmaClass ou acervo oficial Lilly; verificar visualmente variante, dimensões originais >=500 e autorização explícita. Não repetir placeholder SAR nem copiar imagem sem licença."
-          }
-        },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VERITAS/r0001.json",
-          "sha": "e607b7dc6df921ab4814d617693acc87bb320d05"
-        },
-        "blockers": [
-          {
-            "owner": "VISUS",
-            "reason": "Relatório atual não possui fotografia candidata, dimensões ou autorização; fontes novas corroboram SKU textual, não identidade visual ou direitos."
           }
         ]
       }
