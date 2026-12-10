@@ -82,7 +82,7 @@ export function dispatch(queue,source,now,read){
      if(b?.status==='candidate_confirmed'&&keys.every(k=>b.quality_gate?.[k]===true))validCandidates++;
    }
    // Fully evidenced audit candidates first, then products with a confirmed component.
-   return 4*confirmed+3*validCandidates+(x.roles.includes('VERITAS')?(confirmed+validCandidates===2?3:0):2);
+   return 4*confirmed+3*validCandidates+(x.roles.includes('VERITAS')?(confirmed+validCandidates===2?3:1):(confirmed+validCandidates>0?2:0));
  }
  const focus=[...byGTIN.values()].sort((a,b)=>score(b)-score(a)||Number(b.retry)-Number(a.retry)||a.due.localeCompare(b.due)||a.source_line-b.source_line).slice(0,3).map(x=>x.gtin);
  const rank=new Map(focus.map((g,i)=>[g,i]));
