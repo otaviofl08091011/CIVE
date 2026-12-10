@@ -559,6 +559,49 @@ def evaluate(role,t,row,p,model,web,gh,peers):
                            "rights_basis_candidate":"owner_attested_permission_obtained" if scope and a.get("scope_conflict") is False else None}
     return result
 
+def checkpoint_context(packet,t):
+    # Match compiler's JSON.stringify order and values exactly, not an invented context.
+    role=packet["role"]
+    ticket="r"+str(t["round"]).zfill(4) if role=="VERITAS" else t["ticket"]
+    return {"campaign":packet["campaign"],"role":role,"gtin":t["gtin"],"ticket":ticket,
+            "due":t["due"],"attempt":t.get("attempt"),"source_line":t["source_line"],
+            "revision":{k:packet["revisions"][k] for k in ("csv","protocol","criteria","decisions")},
+            "task":t["tasks"].get(role),"peer_report_revision":t.get("peer_report_revision"),
+            "last_audit":t.get("last_audit")}
+
+def checkpoint_candidate(packet,t,result):
+    # A checkpoint is a research handoff, not approval or a report.
+    meta=t.get("checkpoint",{})
+    if meta.get("stage")!="not_started":return None
+    ctx=checkpoint_context(packet,t)
+    key=hashlib.sha256(json.dumps(ctx,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+    path=f'{ROOT}/runtime-checkpoints/{ctx["role"]}/{ctx["gtin"]}/{ctx["ticket"]}/{key}/research.json'
+    if meta.get("context_key")!=key or meta.get("path")!=path or meta.get("ticket")!=ctx["ticket"]:
+        raise ValueError("checkpoint context mismatch")
+    evidence=[];seen=set()
+    for e in (result.get("evidence") or result.get("research_observations") or [])[:12]:
+        if not isinstance(e,dict):continue
+        url=e.get("url","")
+        try:
+            u=urlsplit(url)
+            if u.scheme!="https" or not u.hostname or u.username or u.password:continue
+            datetime.fromisoformat(e["observed_at"].replace("Z","+00:00"))
+        except (ValueError,KeyError,TypeError,AttributeError):continue
+        group_name=compact(e.get("publisher_group"));fact=compact(e.get("fact"))
+        if not group_name or not 12<=len(fact)<=500 or (url,fact) in seen:continue
+        evidence.append({"url":url,"publisher_group":group_name,"fact":fact,"observed_at":e["observed_at"]})
+        seen.add((url,fact))
+    if not evidence:return None
+    body={"version":"checkpoint-001","stage":"research","approved":False,
+          "campaign":ctx["campaign"],"role":ctx["role"],"gtin":ctx["gtin"],"ticket":ctx["ticket"],
+          "context_key":key,"observed_at":now(),"evidence":evidence,
+          "unresolved":["Research observations only; re-fetch and verify each source and presentation."]+
+             [str(x)[:200] for x in result.get("blockers",[])[:12]],
+          "next_action":"Resume independent research and revalidate current ticket, peer hashes and gates; never treat checkpoint as approval."}
+    while evidence and len(json.dumps(body,ensure_ascii=False,separators=(",",":")))>12000:
+        evidence.pop()
+    return {"path":path,"body":body} if evidence else None
+
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("role",choices=(*ROLES,"AUTO"));args=ap.parse_args()
     if args.role=="AUTO":
@@ -602,6 +645,8 @@ def main():
         total_calls=model.calls
         for k in usage_totals:usage_totals[k]+=model.usage[k]
         completed+=1
+        handoff=checkpoint_candidate(p,t,result)
+        if handoff:log(event="checkpoint_candidate",role=args.role,gtin=t["gtin"],snapshot=gh.ref,writes=False,**handoff)
         log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=calls,usage_totals=model.usage,writes=False,**result)
     log(event="cloud_batch_summary",worker=WORKER_VERSION,role=args.role,selected=len(selected),completed=completed,
         unprocessed=len(selected)-completed,calls=total_calls,usage_totals=usage_totals,elapsed_seconds=round(time.monotonic()-started,2),writes=False)
