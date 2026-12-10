@@ -288,6 +288,8 @@ def discover_urls(row):
     u=urlsplit(endpoint)
     if u.scheme!="https" or not u.hostname or u.username or u.password or u.query or u.fragment:
         raise ValueError("invalid configured search endpoint")
+    # The operator-configured endpoint is distinct from research page allowlists.
+    # The provider refuses redirect and checks public DNS for cloud searches.
     search=Search(endpoint)
     results=[]
     queries=[row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]
@@ -425,8 +427,7 @@ def peer_image_pages(pages,web,peers,scope):
     # Peer URLs are candidates; fetch original page under current allowlist and robots.
     urls=[e.get("url") for e in vis.get("evidence",[]) if isinstance(e,dict)]
     origins=[]
-    for raw in dict.fromkeys(x for x in urls if isinstance(x,str)):
-        if len(origins)>=3:break
+    for raw in list(dict.fromkeys(x for x in urls if isinstance(x,str)))[:3]:
         try:
             p=web.page(original_url(raw))
             if not restricted_image_page(p) and target in p.get("images",[])+[x["url"] for x in p.get("img_links",[])]:
@@ -471,6 +472,9 @@ def pending_research(pages,row,reason,error=None):
 def evaluate(role,t,row,p,model,web,gh,peers):
     pages=research(t,row,role,model,web,peers)
     if not pages:return {"status":"pending_evidence","approved":False,"blockers":["no_retrieved_sources"],"evidence":[]}
+    # Avoid even downloading images when the text evidence cannot corroborate identity.
+    if len({x["publisher_group"] for x in pages})<2:
+        return pending_research(pages,row,"insufficient_distinct_publishers")
     scope=owner_scope(gh,t["gtin"]) if role!="NOMEN" else False
     image_pages=peer_image_pages(pages,web,peers,scope) if role=="VERITAS" else pages
     im,url,origin=candidate_image(image_pages,web,peers,scope,role,row) if role!="NOMEN" else (None,None,None)
@@ -490,9 +494,6 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
     instruction+=" Explicitly set independent_sources_confirmed true only when sources substantively corroborate identity and do not merely repeat the same upstream bulletin/feed; no_unresolved_identity_conflict true only when exact presentation has no unresolved contradiction. Quote literal source substrings, with distinct sources when supported."
     instruction+=" At least one literal evidence quote must link the exact GTIN to the product brand in the same excerpt. If not available, identity stays unconfirmed."
-    # A single accessible source cannot pass identity; skip costly inference in this case.
-    if len({x["publisher_group"] for x in pages})<2:
-        return pending_research(pages,row,"insufficient_distinct_publishers")
     try:
         a=model.ask(instruction,data,im,role=role)
     except (ModelResponseError,requests.RequestException,RuntimeError) as exc:
@@ -570,22 +571,39 @@ def main():
     gh=ReadOnlyGitHub(os.environ["GITHUB_TOKEN"]);source=gh.source()
     controls={k:gh.get(v) for k,v in CONTROL.items()}
     p=gh.get(ROOT+"/runtime-inbox/"+args.role+".json")["body"]
-    tasks=validate_packet(p,args.role,controls,source);t=choose_ticket(tasks)
+    tasks=validate_packet(p,args.role,controls,source)
     log(event="packet_validated",role=args.role,snapshot=gh.ref,tickets=len(tasks))
-    if t is None:log(event="no_due_ticket",role=args.role,writes=False);return
-    validate_current_ticket(t,args.role,controls)
-    peers={}
-    if args.role=="VERITAS":
-        peers={r:gh.read_ref(t["peer_report_revision"][r]) for r in ROLES[:2]}
-        for role,peer in peers.items():
-            if not isinstance(peer,dict) or peer.get("gtin")!=t["gtin"] or peer.get("role")!=role:raise ValueError("peer identity mismatch")
-    else:
-        if gh.get(t["report_path"],True) is not None:raise ValueError("ticket already has report")
-    model=Gemini(os.environ["GEMINI_API_KEY"])
-    web=ResearchWeb();web.deadline=model.deadline
-    result=evaluate(args.role,t,source[t["gtin"]],p,model,web,gh,peers)
-    # Results are observations only, not authority to update the catalog.
-    log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,usage_totals=model.usage,writes=False,**result)
+    if not tasks:log(event="no_due_ticket",role=args.role,writes=False);return
+    # Default remains one ticket. Opt-in batch uses dispatch order, including retry slots.
+    limit=int(os.getenv("CIVE_DRY_RUN_TICKETS","1"))
+    if limit not in (1,2,3):raise ValueError("invalid dry run batch limit")
+    selected=[choose_ticket(tasks)] if limit==1 else tasks[:limit]
+    # Validate every selected ticket before any model call. No writes, including on errors.
+    for t in selected:validate_current_ticket(t,args.role,controls)
+    started=time.monotonic();job_deadline=started+MAX_TICKET_SECONDS
+    usage_totals={"promptTokenCount":0,"candidatesTokenCount":0,"totalTokenCount":0}
+    total_calls=0;completed=0
+    web=ResearchWeb();web.deadline=job_deadline
+    for t in selected:
+        if total_calls>=MAX_CALLS or time.monotonic()>=job_deadline-15:break
+        peers={}
+        if args.role=="VERITAS":
+            peers={r:gh.read_ref(t["peer_report_revision"][r]) for r in ROLES[:2]}
+            for role,peer in peers.items():
+                if not isinstance(peer,dict) or peer.get("gtin")!=t["gtin"] or peer.get("role")!=role:raise ValueError("peer identity mismatch")
+        else:
+            if gh.get(t["report_path"],True) is not None:raise ValueError("ticket already has report")
+        model=Gemini(os.environ["GEMINI_API_KEY"])
+        model.deadline=job_deadline
+        model.calls=total_calls
+        result=evaluate(args.role,t,source[t["gtin"]],p,model,web,gh,peers)
+        calls=model.calls-total_calls
+        total_calls=model.calls
+        for k in usage_totals:usage_totals[k]+=model.usage[k]
+        completed+=1
+        log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=calls,usage_totals=model.usage,writes=False,**result)
+    log(event="cloud_batch_summary",worker=WORKER_VERSION,role=args.role,selected=len(selected),completed=completed,
+        unprocessed=len(selected)-completed,calls=total_calls,usage_totals=usage_totals,elapsed_seconds=round(time.monotonic()-started,2),writes=False)
 
 if __name__=="__main__":
     try:main()
