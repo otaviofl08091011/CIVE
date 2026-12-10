@@ -17,19 +17,19 @@ export function transition(item,audit,now){
   if(role==="NOMEN"&&audit.blockers?.some(b=>b.owner==="NOMEN"))confirmed[role]=false;
   if(role==="VISUS"&&audit.blockers?.some(b=>b.owner==="VISUS"))confirmed[role]=false;
  }
- if(!Array.isArray(audit.blockers)||audit.blockers.some(b=>!["NOMEN","VISUS"].includes(b.owner)||!b.reason))fail("unrouted blocker");
+ if(!Array.isArray(audit.blockers)||audit.blockers.some(b=>!["NOMEN","VISUS","VERITAS"].includes(b.owner)||!b.reason))fail("unrouted blocker");
  const passed=confirmed.NOMEN&&confirmed.VISUS&&audit.audit_confirmed===true&&audit.blockers.length===0;
- if(!passed&&confirmed.NOMEN&&confirmed.VISUS)confirmed.NOMEN=false;
+ const auditOnly=!passed&&confirmed.NOMEN&&confirmed.VISUS;
  for(const role of ["NOMEN","VISUS"]){
   const task=item.tasks[role],report=audit.reports[role];const previous={path:report.path,sha:report.sha};
   if(confirmed[role])next.tasks[role]={...task,status:"confirmed",previous};
   else{const attempt=task.attempt+1;next.tasks[role]={ticket:"r"+String(attempt).padStart(4,"0"),attempt,status:"pending",previous,reason:audit.actions?.[role]||"Buscar novas evidências para resolver os critérios pendentes."}}
  }
  next.audit_round=audit.round;next.last_audit=audit.ref;next.blockers=audit.blockers;next.approved=passed;
- next.state=passed?"resolvido":!confirmed.NOMEN&&!confirmed.VISUS?"correcao_ambos":!confirmed.NOMEN?"correcao_nomen":"correcao_visus";
+ next.state=passed?"resolvido":auditOnly?"em_auditoria":!confirmed.NOMEN&&!confirmed.VISUS?"correcao_ambos":!confirmed.NOMEN?"correcao_nomen":"correcao_visus";
  const retries=Math.max(...Object.values(next.tasks).filter(t=>t.status==="pending").map(t=>t.attempt),0);
- const delay=retries>=7?7*86400000:retries>=4?86400000:0;
- if(!passed&&delay)next.state="aguardando_evidencia";
+ const delay=auditOnly?(item.audit_round>=6?86400000:60000):retries>=7?7*86400000:retries>=4?86400000:0;
+ if(!passed&&delay&&!auditOnly)next.state="aguardando_evidencia";
  next.due=passed?null:new Date(Date.parse(now)+delay).toISOString();
  return next;
 }

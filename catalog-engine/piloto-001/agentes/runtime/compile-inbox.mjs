@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const expected={"protocol":"a45b84913c21808b338e1550e6df4f8f7c3000f8","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"0a5c17bc58a6b905f5f355bfa1022c16a7d857bf"};
+const expected={"protocol":"3c5e8013c735c6d559acf715bdf6a89a43a7dbb6","criteria":"1679050432d51b4509edaf798305901f60c61512","decisions":"8d7778a0c37566c03133a0a31cd880aabaec65b4"};
 const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-001",
@@ -91,7 +91,8 @@ const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-022",
     "rule": "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque."
-  }
+  },
+  {"case_id":"CIVE-PROVAO-023","rule":"CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."}
 ];
 function validGTIN(g){return typeof g==="string"&&/^\d{13}$/.test(g)&&[...g].reduce((a,n,i)=>a+Number(n)*(i%2?3:1),0)%10===0}
 function buildInbox({dispatch,queue,queueLines,sourceLines,revisions,expected,policyDigest,role,now}){

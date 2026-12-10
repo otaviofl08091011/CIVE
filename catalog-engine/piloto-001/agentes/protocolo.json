@@ -62,7 +62,8 @@
     "Resolvido no catálogo se título e imagem identificam corretamente o produto, com inspeção real, permissão de uso, evidências e auditoria dos hashes atuais. Validade, perecibilidade, conservação e mercado não são gates de identidade.",
     "Nova evidência contra produto resolvido deve ser registrada e sinalizada para reabertura validada; nesta versão o executor bloqueia alteração de itens terminais.",
     "No máximo 3 tickets por agente por rodada; preencher capacidade com novos GTINs sem deixar correções elegíveis indefinidamente esperando. A fila contém tarefas abertas e resolvidas; não remover pendências.",
-    "Somente staging; sem merge/deploy, sem serviços pagos, sem alterar produção."
+    "Somente staging; sem merge/deploy, sem serviços pagos, sem alterar produção.",
+    "V5 audit-only failure routes to VERITAS; preserve confirmed peer tickets. Completion-first scheduling."
   ],
   "queue_schema": {
     "version": "0.4.0",
@@ -163,7 +164,7 @@
       "audit_confirmed": "boolean",
       "blockers": [
         {
-          "owner": "NOMEN|VISUS",
+          "owner": "NOMEN|VISUS|VERITAS",
           "reason": "concrete unresolved issue"
         }
       ],
@@ -172,7 +173,7 @@
         "VISUS": "concrete next action"
       }
     },
-    "report_validation": "Each evidence entry requires URL, publisher_group, fact/excerpt and observed_at/date. VISUS rights requires permission string plus source_url; image URL and actual visual inspection sufficient to identify exact product; dimensions if known must be positive, no fixed pixel minimum. Public availability does not establish reuse rights. Legacy reports may be returned for structured documentation. A declaração CIVE-AUT-IMAGENS-20261206 é uma base operacional de permissão fornecida pelo proprietário para o escopo registrado; não é prova de licença independente. Exigir verificação de escopo, URL original e ausência de conflito conhecido.",
+    "report_validation": "Evidence requires URL, publisher group, fact/excerpt and observation date. Actual inspection and correct presentation required. Dimensions informational. PROVAO-023 replaces individual license research with owner attestation and traceability; known explicit restrictions block. No claim of independent license.",
     "execution_receipt": "Decision applied only when receipt exists with matching batch SHA and applied entry. Report rejection reasons; never silently edit queue."
   },
   "campaign": {
@@ -182,17 +183,16 @@
     "progress": "catalog-engine/piloto-001/agentes/progresso-1000.json",
     "target": 1000,
     "admission": "all distinct pinned source GTINs, preserve existing item state and history",
-    "selection": "Use executor dispatch for each role. When first passes and retries coexist, two first passes and one retry per three slots; fill spare slots. Never bypass evidence gates.",
+    "selection": "Completion-first: confirmed peers first, then correction tickets, then new GTINs; preserve gates.",
     "metrics": "NOMEN/VISUS/VERITAS counts unique GTINs with recorded reports; all_three distinct GTINs with a report by all 3; resolved counts only items meeting all approval gates. Queue admission not investigation.",
     "refresh": "GitHub Actions refreshes dispatch on agent report and decision pushes. VERITAS submits heartbeat if dispatch empty while unresolved items remain due. Do not overwrite queue or dispatch."
   },
   "owner_image_authorization": {
-    "id": "CIVE-AUT-IMAGENS-20261206",
-    "path": "catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
-    "source_url": "https://github.com/otaviofl08091011/CIVE/blob/catalogo-piloto-001/catalog-engine/piloto-001/agentes/supervisao/autorizacao-imagens-20261206.json",
-    "scope": "coorte inicial de 100 GTINs listados no registro",
+    "id": "CIVE-PROVAO-023",
+    "path": "catalog-engine/piloto-001/agentes/supervisao/autorizacao-global-v5.json",
+    "scope": "global_catalog_staging",
     "basis": "owner_attests_permission_obtained",
-    "rule": "Para candidato coberto pela autorização declarada, sem conflito de escopo conhecido, registrar rights.permission='owner_attested_permission_obtained' e rights.source_url apontando ao registro; manter URL original e rastreabilidade. Não afirmar licença independente verificada. Se origem/escopo contraditório ou expressamente restrito, manter pendência e encaminhar. VERITAS verifica registro, GTIN e origem; demais gates intactos. Não enviar e-mails."
+    "rule": "CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."
   },
   "catalog_identity_policy": {
     "decision_id": "CIVE-PROVAO-022",

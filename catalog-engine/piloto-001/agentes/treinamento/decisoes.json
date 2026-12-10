@@ -369,6 +369,17 @@
         "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque."
       ],
       "limits": "Substitui exigências de validade/perecibilidade/mercado como gates do catálogo e exigências estéticas conflitantes, não apaga decisões antigas. Não autoriza foto de concentração ou apresentação incompatível; não dispensa direitos, inspeção visual, evidência, GTIN ou auditoria. Não altera aplicativo ou produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-023",
+      "role": "VISUS",
+      "decision": "owner_global_image_authorization",
+      "scope": "global_catalog_staging",
+      "owner_justification": "O proprietário declarou já ter resolvido os direitos de uso e que a falta de pesquisa individual não deve bloquear.",
+      "derived_guidance": [
+        "CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."
+      ],
+      "limits": "Não aprova produto nem dispensa identidade ou inspeção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."

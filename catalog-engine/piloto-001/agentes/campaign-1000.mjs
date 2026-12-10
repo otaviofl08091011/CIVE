@@ -66,5 +66,7 @@ export function dispatch(queue,source,now,read){
   if(due&&refs.NOMEN&&refs.VISUS)candidates.VERITAS.push({gtin:g,source_line:index.get(g),due:item.due,retry:seen.VERITAS,round:item.audit_round+1,peer_report_revision:refs,tasks:item.tasks,last_audit:item.last_audit,blockers:item.blockers});
  }
  for(const role of roles)stats.ready[role]=candidates[role].length;
- return {stats,worklist:Object.fromEntries(roles.map(r=>[r,choose(candidates[r])]))};
+ const near=g=>Object.values(queue.items[g].tasks).filter(t=>t.status==='confirmed').length;
+ const select=r=>[...candidates[r]].sort((a,b)=>near(b.gtin)-near(a.gtin)||Number(b.retry)-Number(a.retry)||a.due.localeCompare(b.due)||a.source_line-b.source_line).slice(0,3);
+ return {stats,worklist:Object.fromEntries(roles.map(r=>[r,select(r)]))};
 }

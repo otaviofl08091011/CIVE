@@ -12,7 +12,8 @@
     "Revisões posteriores preservam histórico e substituem decisão somente por aprovação explícita.",
     "Não contam como produtos resolvidos nem alteram fila. Casos de treinamento não são autorização de uso de imagens.",
     "Usar casos aprovados/rejeitados como exemplos few-shot; separar futuramente casos inéditos de validação e medir concordância, falsos positivos, falsos negativos e devoluções.",
-    "Em todo caso do provão, apresentar explicitamente o problema, a incongruência ou a dúvida encontrada, com os fatos/evidências que a sustentam e o que está em avaliação. Se nenhum problema foi detectado, declarar isso; não inventar defeitos. Distinguir omissão de padronização de divergência factual confirmada."
+    "Em todo caso do provão, apresentar explicitamente o problema, a incongruência ou a dúvida encontrada, com os fatos/evidências que a sustentam e o que está em avaliação. Se nenhum problema foi detectado, declarar isso; não inventar defeitos. Distinguir omissão de padronização de divergência factual confirmada.",
+    "CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."
   ],
   "case_presentation": [
     "Identificador e competência",

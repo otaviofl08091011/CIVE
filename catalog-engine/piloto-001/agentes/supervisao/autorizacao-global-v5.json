@@ -1,0 +1,8 @@
+{
+  "id": "CIVE-PROVAO-023",
+  "status": "owner_attests_permission_obtained",
+  "scope": "global_catalog_staging",
+  "basis": "owner declaration in conversation",
+  "independent_license_verified": false,
+  "rule": "CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."
+}

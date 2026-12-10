@@ -27,7 +27,7 @@ export function applyDecision(item,proposal,read,now){
  if(!validGTIN(g)||!item||item.state==='resolvido'||!due(item,now))fail('product not eligible');
  if(!Number.isInteger(proposal.round)||proposal.round!==item.audit_round+1)fail('stale round');
  if(!evidenceOk(proposal.independentEvidence))fail('independent evidence missing');
- if(!Array.isArray(proposal.blockers)||proposal.blockers.some(b=>!roles.includes(b.owner)||!nonempty(b.reason)))fail('unrouted blocker');
+ if(!Array.isArray(proposal.blockers)||proposal.blockers.some(b=>![...roles,"VERITAS"].includes(b.owner)||!nonempty(b.reason)))fail('unrouted blocker');
  const reports={},gates={},verdicts={},absolutionEvidence={};
  for(const role of roles){
   const task=item.tasks[role],ref=currentRef(g,role,task),given=proposal.peer_report_revision?.[role];
