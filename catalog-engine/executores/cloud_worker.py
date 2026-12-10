@@ -645,8 +645,11 @@ def main():
         total_calls=model.calls
         for k in usage_totals:usage_totals[k]+=model.usage[k]
         completed+=1
-        handoff=checkpoint_candidate(p,t,result)
-        if handoff:log(event="checkpoint_candidate",role=args.role,gtin=t["gtin"],snapshot=gh.ref,writes=False,**handoff)
+        try:
+            handoff=checkpoint_candidate(p,t,result)
+            if handoff:log(event="checkpoint_candidate",role=args.role,gtin=t["gtin"],snapshot=gh.ref,writes=False,**handoff)
+        except (ValueError,KeyError,TypeError):
+            log(event="checkpoint_handoff_blocked",role=args.role,gtin=t["gtin"],reason="invalid_checkpoint_context",writes=False)
         log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=calls,usage_totals=model.usage,writes=False,**result)
     log(event="cloud_batch_summary",worker=WORKER_VERSION,role=args.role,selected=len(selected),completed=completed,
         unprocessed=len(selected)-completed,calls=total_calls,usage_totals=usage_totals,elapsed_seconds=round(time.monotonic()-started,2),writes=False)
