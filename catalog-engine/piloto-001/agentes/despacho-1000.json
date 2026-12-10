@@ -1,52 +1,8 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-09T23:29:07.913Z",
+  "generated_at": "2026-12-10T03:50:15.466Z",
   "worklist": {
     "NOMEN": [
-      {
-        "gtin": "7898582271696",
-        "source_line": 32,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898582271696/NOMEN/r0001.json",
-        "task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "peer_task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "last_audit": null
-      },
-      {
-        "gtin": "7898582271672",
-        "source_line": 33,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898582271672/NOMEN/r0001.json",
-        "task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "peer_task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "last_audit": null
-      },
       {
         "gtin": "7896382708466",
         "source_line": 5,
@@ -79,53 +35,64 @@
           "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708466/VERITAS/r0002.json",
           "sha": "d946f55da1e2efcac65b704b05e4ca39dd73eedd"
         }
+      },
+      {
+        "gtin": "7894916503754",
+        "source_line": 13,
+        "due": "2026-12-06T19:09:19.296Z",
+        "retry": true,
+        "ticket": "r0002",
+        "attempt": 2,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0002.json",
+        "task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/NOMEN/r0001.json",
+            "sha": "39f8862a8a57dadb0e08fd08be185cc55ac85c4c"
+          },
+          "reason": "Preservar título; corrigir perishable:true e validade do lote fechado conforme bula e Provão 016/017."
+        },
+        "peer_task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VISUS/r0001.json",
+            "sha": "ff6260cacedc27d5668a2cf6f55025435bb9248c"
+          },
+          "reason": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503754/VERITAS/r0001.json",
+          "sha": "e912e76d2b6ef0e8aa4bfb746d11c3e28a046ddb"
+        }
+      },
+      {
+        "gtin": "7898582271696",
+        "source_line": 32,
+        "due": "2026-12-03T20:23:22.147Z",
+        "retry": false,
+        "ticket": "r0001",
+        "attempt": 1,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7898582271696/NOMEN/r0001.json",
+        "task": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "status": "pending",
+          "attempt": 1,
+          "previous": null
+        },
+        "last_audit": null
       }
     ],
     "VISUS": [
-      {
-        "gtin": "7896658002113",
-        "source_line": 24,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658002113/VISUS/r0001.json",
-        "task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "peer_task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "last_audit": null
-      },
-      {
-        "gtin": "7896658002120",
-        "source_line": 25,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "ticket": "r0001",
-        "attempt": 1,
-        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7896658002120/VISUS/r0001.json",
-        "task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "peer_task": {
-          "ticket": "r0001",
-          "status": "pending",
-          "attempt": 1,
-          "previous": null
-        },
-        "last_audit": null
-      },
       {
         "gtin": "7896016808197",
         "source_line": 3,
@@ -158,125 +125,215 @@
           "path": "catalog-engine/piloto-001/agentes/ciclos/7896016808197/VERITAS/r0003.json",
           "sha": "807907cd37a8b5978d5745a4f4fa8f627f66481b"
         }
+      },
+      {
+        "gtin": "7894916503761",
+        "source_line": 14,
+        "due": "2026-12-06T19:09:19.296Z",
+        "retry": true,
+        "ticket": "r0002",
+        "attempt": 2,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0002.json",
+        "task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0001.json",
+            "sha": "0b0a3eb25ab281b18379659801dab1cddfcb5d34"
+          },
+          "reason": "Buscar imagem real exata em fontes diferentes; verificar dimensões, identidade e vincular autorização declarada CIVE-AUT-IMAGENS-20261206. Sem e-mails."
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "status": "confirmed",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0001.json",
+          "sha": "6787d360f8300d916e57991af9b2fff63c5a31c7"
+        }
+      },
+      {
+        "gtin": "7891045164559",
+        "source_line": 11,
+        "due": "2026-12-06T17:37:50.836Z",
+        "retry": true,
+        "ticket": "r0002",
+        "attempt": 2,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0002.json",
+        "task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VISUS/r0001.json",
+            "sha": "35fb6beb8091b576f9d4726c858d6d9de022067a"
+          },
+          "reason": "Buscar acervo original autorizado da apresentação brasileira; não repetir imagem genérica, confirmar variante, dimensões e licença."
+        },
+        "peer_task": {
+          "ticket": "r0002",
+          "attempt": 2,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/NOMEN/r0001.json",
+            "sha": "c710e3d717324927ccf72b9ec26ab53e6d0a337d"
+          },
+          "reason": "Preservar título e identidade; registrar perishable:true e validade do lote fechado, 36 meses desde fabricação na bula atual, sem calcular vencimento sem dados do lote."
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891045164559/VERITAS/r0001.json",
+          "sha": "f2e6c72ef018c9041c92d06846e04d6767a925ce"
+        }
       }
     ],
     "VERITAS": [
       {
-        "gtin": "7891317485153",
-        "source_line": 15,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "round": 1,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/NOMEN/r0001.json",
-            "sha": "6b8647058ca40a41b1fe7a0695f63edace3c3bcc"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/VISUS/r0001.json",
-            "sha": "cbdbd3e8c89d5f19f0461bb851470204efcbcd1d"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "pending",
-            "attempt": 1,
-            "previous": null
-          },
-          "VISUS": {
-            "ticket": "r0001",
-            "status": "pending",
-            "attempt": 1,
-            "previous": null
-          }
-        },
-        "last_audit": null,
-        "blockers": []
-      },
-      {
-        "gtin": "7891317181604",
-        "source_line": 16,
-        "due": "2026-12-03T20:23:22.147Z",
-        "retry": false,
-        "round": 1,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/NOMEN/r0001.json",
-            "sha": "0e3ef52dc5ec9d210eb0ad24d9ae2cf254b30718"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/VISUS/r0001.json",
-            "sha": "1e891513b0931ee87441b529e7c8c72b8ca14402"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "pending",
-            "attempt": 1,
-            "previous": null
-          },
-          "VISUS": {
-            "ticket": "r0001",
-            "status": "pending",
-            "attempt": 1,
-            "previous": null
-          }
-        },
-        "last_audit": null,
-        "blockers": []
-      },
-      {
-        "gtin": "7896382708442",
-        "source_line": 4,
+        "gtin": "7896382708480",
+        "source_line": 6,
         "due": "2026-12-03T20:33:02.877Z",
         "retry": true,
-        "round": 3,
+        "round": 2,
         "peer_report_revision": {
           "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/NOMEN/r0001.json",
-            "sha": "2d3fb253564f2054c5c37fe7e288b526d7e31f6e"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+            "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
           },
           "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0002.json",
-            "sha": "6b13896312774b442123af526a8aadc823860ccb"
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0002.json",
+            "sha": "f09e7721fc3b67cc4b2f0df4aa7988c87d54fa27"
           }
         },
         "tasks": {
           "NOMEN": {
             "ticket": "r0001",
+            "status": "confirmed",
             "attempt": 1,
-            "status": "pending",
             "previous": {
-              "path": "catalog-engine/piloto-001/agentes/NOMEN/7896382708442.json",
-              "sha": "224ec232cf64ce760ff746eb4da7903088364ee8"
-            },
-            "reason": "Atualizar relatório estruturado de 50 mg 30 comprimidos com classificação, fontes datadas e registro."
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/NOMEN/r0001.json",
+              "sha": "b6f589b1491d6834b0798b39b2c484638960155a"
+            }
           },
           "VISUS": {
             "ticket": "r0002",
             "attempt": 2,
             "status": "pending",
             "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VISUS/r0001.json",
-              "sha": "ad9f5d0353c1d7134a9bf5449d16dde26780862b"
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VISUS/r0001.json",
+              "sha": "e2a3823ad4db94c35e7d166d3fea6eac6bb30844"
             },
             "reason": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
           }
         },
         "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708442/VERITAS/r0002.json",
-          "sha": "fe7a1b431115b206dd57a52f2b0ca72ac6d34040"
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VERITAS/r0001.json",
+          "sha": "d0dacec586a38fb41f03b6ddb019d0f8f0ed2946"
         },
         "blockers": [
           {
             "owner": "VISUS",
             "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+          }
+        ]
+      },
+      {
+        "gtin": "7896382708497",
+        "source_line": 7,
+        "due": "2026-12-03T20:33:02.877Z",
+        "retry": true,
+        "round": 2,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+            "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
           },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0002.json",
+            "sha": "0cda6c0fc3d2458700a151c7ad53cb4ac78b101b"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "confirmed",
+            "attempt": 1,
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+              "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+            }
+          },
+          "VISUS": {
+            "ticket": "r0002",
+            "attempt": 2,
+            "status": "pending",
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
+              "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
+            },
+            "reason": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VERITAS/r0001.json",
+          "sha": "4a47716e48de10d00c48176f10d608f07ff30a84"
+        },
+        "blockers": [
           {
-            "owner": "NOMEN",
-            "reason": "Relatório legado sem gates e evidências datadas estruturadas."
+            "owner": "VISUS",
+            "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+          }
+        ]
+      },
+      {
+        "gtin": "7896382708503",
+        "source_line": 8,
+        "due": "2026-12-04T02:27:18.961Z",
+        "retry": true,
+        "round": 2,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+            "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0002.json",
+            "sha": "22d59f47f3cbeed06a3f362c64fb2f1628c21003"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "confirmed",
+            "attempt": 1,
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/NOMEN/r0001.json",
+              "sha": "84ee65e8cc3bd69bca231e42ca1420f4dc52f471"
+            }
+          },
+          "VISUS": {
+            "ticket": "r0002",
+            "attempt": 2,
+            "status": "pending",
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VISUS/r0001.json",
+              "sha": "dc29d8e83a27b32ba8e79ad18d222720156eddcf"
+            },
+            "reason": "Investigar referências de embalagem brasileira 200 mg/30 em RD Saúde e FarmaClass ou acervo oficial Lilly; verificar visualmente variante, dimensões originais >=500 e autorização explícita. Não repetir placeholder SAR nem copiar imagem sem licença."
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708503/VERITAS/r0001.json",
+          "sha": "e607b7dc6df921ab4814d617693acc87bb320d05"
+        },
+        "blockers": [
+          {
+            "owner": "VISUS",
+            "reason": "Relatório atual não possui fotografia candidata, dimensões ou autorização; fontes novas corroboram SKU textual, não identidade visual ou direitos."
           }
         ]
       }
