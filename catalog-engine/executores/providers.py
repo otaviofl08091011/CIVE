@@ -20,20 +20,23 @@ def public_url(url):
     u=urlsplit(url)
     if u.scheme not in {"https","http"} or not u.hostname or u.username or u.password or u.port not in (None,80,443):
         raise ValueError("unsupported public URL")
-    addrs=socket.getaddrinfo(u.hostname,u.port or (443 if u.scheme=="https" else 80),type=socket.SOCK_STREAM)
-    if not addrs or any(not ipaddress.ip_address(a[4][0]).is_global for a in addrs):
-        raise ValueError("non-public address")
     allow=[s.strip().lower() for s in os.getenv("CIVE_ALLOWED_DOMAINS","").split(",") if s.strip()]
     if allow and not any(u.hostname.lower()==s or u.hostname.lower().endswith("."+s) for s in allow):
         raise ValueError("domain outside approved allowlist")
+    addrs=socket.getaddrinfo(u.hostname,u.port or (443 if u.scheme=="https" else 80),type=socket.SOCK_STREAM)
+    if not addrs or any(not ipaddress.ip_address(a[4][0]).is_global for a in addrs):
+        raise ValueError("non-public address")
     return url
 
 class PublicWeb:
     def __init__(self):
         self.s=requests.Session(); self.s.trust_env=False
-        self.robots={}; self.last={}
+        self.robots={}; self.last={}; self.deadline=None
+    def check_deadline(self):
+        if self.deadline is not None and time.monotonic()>=self.deadline:raise TimeoutError("research deadline")
     def fetch(self,url,limit=1_500_000,robot=True):
         # No redirects to avoid crossing robots/publisher boundaries. Respect robots; no bypass.
+        self.check_deadline()
         url=public_url(url); u=urlsplit(url); origin=u.scheme+"://"+u.netloc
         if robot:
             if origin not in self.robots:
@@ -45,12 +48,17 @@ class PublicWeb:
                 self.robots[origin]=p
             if not self.robots[origin].can_fetch(UA,url): raise ValueError("robots disallow")
         delay=max(2,(self.robots.get(origin).crawl_delay(UA) or 0) if origin in self.robots else 0)
-        time.sleep(max(0,delay-(time.monotonic()-self.last.get(origin,0))))
+        pause=max(0,delay-(time.monotonic()-self.last.get(origin,0)))
+        if self.deadline is not None and time.monotonic()+pause>=self.deadline:raise TimeoutError("crawl delay exceeds budget")
+        time.sleep(pause)
+        self.check_deadline()
         self.last[origin]=time.monotonic()
-        with self.s.get(url,headers={"User-Agent":UA,"Accept":"*/*"},timeout=(10,25),allow_redirects=False,stream=True) as r:
+        remaining=35 if self.deadline is None else max(0.1,self.deadline-time.monotonic())
+        with self.s.get(url,headers={"User-Agent":UA,"Accept":"*/*"},timeout=(min(10,remaining),min(25,remaining)),allow_redirects=False,stream=True) as r:
             if r.status_code!=200: return r.status_code,b"",r.headers.get("Content-Type","")
             data=bytearray()
             for chunk in r.iter_content(16384):
+                self.check_deadline()
                 data.extend(chunk)
                 if len(data)>limit: raise ValueError("response too large")
             return r.status_code,bytes(data),r.headers.get("Content-Type","")
@@ -68,8 +76,9 @@ class PublicWeb:
         if status!=200 or not ctype.lower().startswith("image/"): raise ValueError("not an accessible image")
         with Image.open(io.BytesIO(data)) as im:
             if im.format not in {"PNG","JPEG","WEBP"}: raise ValueError("unsupported image format")
-            im.load(); w,h=im.size
+            w,h=im.size
             if w*h>30_000_000: raise ValueError("image too large")
+            im.load()
             im.thumbnail((1500,1500))
             out=io.BytesIO(); im.convert("RGB").save(out,"JPEG",quality=92)
         return {"width":w,"height":h,"sha256":hashlib.sha256(data).hexdigest(),"b64":base64.b64encode(out.getvalue()).decode()}
