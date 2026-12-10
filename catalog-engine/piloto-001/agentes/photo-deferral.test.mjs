@@ -11,7 +11,7 @@ const read=p=>{if(!files.has(p))throw Error('missing');return files.get(p);};
 const item={state:'em_auditoria',due:now,audit_round:4,tasks:{NOMEN:{ticket:'r0001',attempt:1,status:'pending'},VISUS:{ticket:'r0005',attempt:5,status:'pending',previous:{path:prefix+'r0004.json',sha:sha(4)}}}};
 const p={gtin:g,round:5,ref:{path:'synthetic-audit',sha:'b'.repeat(40)},peer_report_revision:{NOMEN:{path:npath,sha:'a'.repeat(40)},VISUS:{path:prefix+'r0005.json',sha:sha(5)}},independentEvidence:ev,verdicts:{NOMEN:'confirm',VISUS:'confirm'},gates:{NOMEN:n,VISUS:v},audit_confirmed:true,blockers:[],photo_deferred:true,photo_search_verified:true};
 assert.equal(photoSearchHistory(g,read(prefix+'r0005.json'),read).eligible,true);
-const out=applyDecision(item,p,read,now);assert.equal(out.approved,true);assert.equal(out.state,'resolvido');assert.equal(out.photo_status,'pending_enrichment');assert.equal(out.photo_enrichment.status,'pending');
+const out=applyDecision(item,p,read,now);assert.equal(out.approved,true);assert.equal(out.state,'resolvido');assert.equal(out.photo_status,'awaiting_customer_photo');assert.deepEqual(out.photo_submission,{mode:'customer_manual',trigger:'product_registration',automatic_search:false});assert.equal(out.photo_enrichment,undefined);assert.equal(out.due,null);
 assert.equal(applyDecision(item,{...p,photo_deferred:false},read,now).approved,false);
 assert.equal(applyDecision(item,{...p,gates:{NOMEN:{...n,identity_confirmed:false},VISUS:v}},read,now).approved,false);
 assert.equal(applyDecision(item,{...p,audit_confirmed:false},read,now).approved,false);

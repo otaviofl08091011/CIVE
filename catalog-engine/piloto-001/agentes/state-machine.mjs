@@ -28,7 +28,7 @@ export function transition(item,audit,now){
  }
  next.audit_round=audit.round;next.last_audit=audit.ref;next.blockers=audit.blockers;next.approved=passed;
  if(audit.photo_search)next.photo_search=audit.photo_search;
- if(passed){next.photo_status=audit.photo_deferred===true?"pending_enrichment":"verified";if(audit.photo_deferred===true)next.photo_enrichment={status:"pending",reason:"PROVAO-024: photo not found after documented searches",due:new Date(Date.parse(now)+7*86400000).toISOString()};}
+ if(passed){next.photo_status=audit.photo_deferred===true?"awaiting_customer_photo":"verified";delete next.photo_enrichment;if(audit.photo_deferred===true)next.photo_submission={mode:"customer_manual",trigger:"product_registration",automatic_search:false};else delete next.photo_submission;}
  next.state=passed?"resolvido":auditOnly?"em_auditoria":!confirmed.NOMEN&&!confirmed.VISUS?"correcao_ambos":!confirmed.NOMEN?"correcao_nomen":"correcao_visus";
  const retries=Math.max(...Object.values(next.tasks).filter(t=>t.status==="pending").map(t=>t.attempt),0);
  const visualProgress=confirmed.NOMEN&&!confirmed.VISUS&&audit.photo_search?.rounds>0&&audit.photo_search.rounds<5&&audit.photo_search.rounds>(item.photo_search?.rounds||0);

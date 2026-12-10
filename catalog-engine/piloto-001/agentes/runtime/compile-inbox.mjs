@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {attachCheckpoint} from './checkpoint.mjs';
 import path from 'node:path';
 import {createHash} from 'node:crypto';
-const expected={"protocol":"76fe2becdee335620806d0a2e086d9dc5769f64a","criteria":"a95d32b4e9c7cd7c2fd5f2382f9972e14c1e6e5e","decisions":"b7cd6d0b56575c74ab0aa26753e7e934b2e9d82b"};
+const expected={"protocol":"7d1e64911325d01487db79021a7a40a6c7d46f7d","criteria":"3061ff83b0f1a1be8d745fafc146ca475d64a00f","decisions":"4664ca655dea684a3b17fadce5955fa5ce263d87"};
 const policyDigest=[
   {
     "case_id": "CIVE-PROVAO-001",
@@ -93,7 +93,7 @@ const policyDigest=[
     "rule": "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque."
   },
   {"case_id":"CIVE-PROVAO-023","rule":"CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."},
-  {"case_id":"CIVE-PROVAO-024","rule":"CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar foto pendente de enriquecimento futuro. Uma foto disponível continua sujeita aos gates anteriores."}
+  {"case_id":"CIVE-PROVAO-024","rule":"CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar produto sem foto, disponível para inclusão manual pelo cliente no aplicativo ao cadastrar o produto. Não agendar novas buscas automáticas nem devolver o produto aprovado à fila VISUS. Uma foto disponível continua sujeita aos gates anteriores."}
 ];
 function validGTIN(g){return typeof g==="string"&&/^\d{13}$/.test(g)&&[...g].reduce((a,n,i)=>a+Number(n)*(i%2?3:1),0)%10===0}
 function buildInbox({dispatch,queue,queueLines,sourceLines,revisions,expected,policyDigest,role,now}){

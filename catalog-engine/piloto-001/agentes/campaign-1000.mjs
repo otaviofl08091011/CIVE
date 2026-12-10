@@ -44,7 +44,7 @@ export function dispatch(queue,source,now,read){
  for(const [g,item] of Object.entries(queue.items)){
   if(!index.has(g))throw Error('unexpected GTIN in queue');
   stats.enrolled++;stats.states[item.state]=(stats.states[item.state]||0)+1;
-  if(item.approved===true&&item.state==='resolvido'){stats.resolved++;if(item.photo_status==='pending_enrichment')stats.resolved_without_photo++;else if(item.photo_status==='verified')stats.resolved_with_photo++;else stats.resolved_photo_unknown++;}
+  if(item.approved===true&&item.state==='resolvido'){stats.resolved++;if(['awaiting_customer_photo','pending_enrichment'].includes(item.photo_status))stats.resolved_without_photo++;else if(item.photo_status==='verified')stats.resolved_with_photo++;else stats.resolved_photo_unknown++;}
   const due=typeof item.due==='string'&&Number.isFinite(Date.parse(item.due))&&Date.parse(item.due)<=Date.parse(now)&&item.state!=='resolvido';
   const refs={},seen={};
   for(const role of ['NOMEN','VISUS']){

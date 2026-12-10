@@ -386,11 +386,11 @@
       "role": "VISUS",
       "decision": "allow_product_approval_without_photo_after_search_exhaustion",
       "scope": "global_catalog_staging",
-      "owner_justification": "Após 5 ou 6 ciclos procurando em vários sites, se a imagem não for encontrada, aprovar sem foto e receber imagem futuramente.",
+      "owner_justification": "Após 5 ou 6 ciclos procurando em vários sites, se a imagem não for encontrada, aprovar sem foto. A foto será incluída manualmente pelo cliente no aplicativo ao cadastrar o produto sem foto; não haverá pesquisas automáticas futuras.",
       "derived_guidance": [
-        "CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar foto pendente de enriquecimento futuro. Uma foto disponível continua sujeita aos gates anteriores."
+        "CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar produto sem foto, disponível para inclusão manual pelo cliente no aplicativo ao cadastrar o produto. Não agendar novas buscas automáticas nem devolver o produto aprovado à fila VISUS. Uma foto disponível continua sujeita aos gates anteriores."
       ],
-      "limits": "Não dispensa identidade ou auditoria. Não conta tentativa técnica sem pesquisa. Não inventar foto."
+      "limits": "Não dispensa identidade ou auditoria. Não conta tentativa técnica sem pesquisa. Não inventar foto. A contribuição manual não reabre a aprovação comercial nem implica publicação global automática."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
