@@ -183,7 +183,7 @@ class Gemini:
         except ValueError:raise ModelResponseError("response_invalid_json") from None
         return validate_answer(x,schema)
 def original_url(url):
-    # Only previously documented or expressly reviewed source URLs.
+    # Source candidate: never evidence until re-fetched and validated.
     url=urldefrag(url)[0]
     if urlsplit(url).scheme!="https":raise ValueError("HTTPS required")
     return public_url(url)
@@ -290,7 +290,7 @@ def discover_urls(row):
         raise ValueError("invalid configured search endpoint")
     # The operator-configured endpoint is distinct from research page allowlists.
     # The provider refuses redirect and checks public DNS for cloud searches.
-    search=Search(endpoint)
+    search=Search(endpoint,public_only=True)
     results=[]
     queries=[row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]
     for q in queries[:MAX_SEARCH_QUERIES]:
@@ -385,15 +385,15 @@ def quantity_signature(text):
 
 def title_checks(title,row):
     """Check only clear single-dose and single-package cases, keep other cases for review."""
-    title_values=quantity_signature(title)
+    title_values=quantity_signature(re.split(r"\s*\+\s*(?=cop(?:o)?\b|colher\b|seringa\s+dosad|dosador\b)",normalize_identity_text(title),maxsplit=1)[0])
     source=normalize_identity_text(row.get("source_presentation"))
     # Remove accessory quantities from package comparison; the Provão 021 check is separate.
-    core=re.split(r"\s*\+\s*",source,maxsplit=1)[0]
+    core=re.split(r"\s*\+\s*(?=cop(?:o)?\b|colher\b|seringa\s+dosad|dosador\b)",source,maxsplit=1)[0]
     expected=quantity_signature(core)
     doses={x for x in expected if x[0] in {"mg","mcg","g","ui"} or "/" in x[0]}
     volumes={x for x in expected if x[0]=="ml"}
     return {
-        "dose_matches": len(doses)!=1 or doses<=title_values,
+        "dose_matches": not doses or doses<=title_values,
         "volume_matches": len(volumes)!=1 or volumes<=title_values,
         "explicit_quantity_matches": count_matches(title,core)
     }
@@ -550,6 +550,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
                            "model_reason":compact(a.get("reason"))[:600]}
     if role=="NOMEN":result["diagnostics"]["deterministic_title_checks"]=checks
     if role!="NOMEN":
+        result["diagnostics"]["owner_scope_candidate"]=bool(scope and im and origin and a.get("scope_conflict") is False)
         result["diagnostics"]["image_state"]=("inspected_candidate" if im else "outside_owner_scope" if not scope else
             "image_processing_disabled" if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1" else
             "no_peer_image" if role=="VERITAS" and not peers.get("VISUS",{}).get("image_reference") else "no_accessible_candidate")
