@@ -24,3 +24,15 @@ A pesquisa usa resultados do buscador, abre somente páginas públicas que não 
 - A execução por 24h exige computador/servidor do proprietário; o presente ambiente de chat não é servidor persistente.
 - O teste CI usa dados sintéticos e o snapshot real para integridade, não confirma a qualidade do modelo nem pesquisa/visão reais.
 - A chave GitHub é restrita ao repositório, mas não ao branch no escopo do token; os executores restringem paths e branch em código. Não use token com outras permissões.
+
+
+## Cloud Worker v4 — experimental read-only runtime
+
+The Google Cloud pilot runs `python cloud_worker.py AUTO` (or one explicit role). It is separate from the older local Compose worker above. Do not switch local workers to write mode based on cloud CI alone.
+
+- Explicit `CIVE_ALLOW_API=1` is required; `CIVE_WRITE=0` and `CIVE_ALLOW_GROUNDING=0` are mandatory. Default is one ticket per role execution. Optional `CIVE_DRY_RUN_TICKETS=2` or `3` respects dispatched order and current ticket/round validation. No deployment or environment change is performed by CI.
+- Per role invocation, at most four Gemini HTTP attempts (including retry), max 2,048 generated tokens per request, 90,000 UTF-8 text bytes per request excluding image payload, and a cooperative 240-second research/inference deadline. These are not global quota/spending guarantees; DNS, network and GitHub calls may overrun the cooperative deadline. Configure external task timeout separately. With 3 roles, the aggregate upper bound is 12 attempted model calls per single job execution, not per day.
+- The optional `CIVE_ALLOW_SEARCH=1` requires an operator-configured HTTPS `CIVE_SEARCH_URL`; cloud search refuses private DNS results and redirects. No search endpoint is provisioned by this change. Source pages still require approved domains and robots permission. Domain diversity and literal excerpts do not prove editorial independence by themselves.
+- The image gate remains conservative: `CIVE_ALLOW_IMAGE_PROCESSING=1` plus actual GTIN membership in the pinned owner declaration and cohort manifest are needed for image bytes. Peer image-origin pages are fetched separately from independent VERITAS evidence. No image is persisted. Exact asset/rights validation remains pending; no claim of independent license.
+- `cloud_dry_run` logs results and token usage. `cloud_batch_summary` distinguishes selected, completed and unprocessed tickets. `checkpoint_candidate` emits a handoff compatible with the current compiler only when no checkpoint exists for that context, containing literal research observations (not approvals). This is not a GitHub write or automatically resumed persistent state. Import requires separate current-context validation and authorization.
+- Tests use synthetic observations and pinned real compiler/context fixtures; they do not call Gemini or validate real-world product identity. Numerical checks are conservative and limited to recognized explicit formats; complex presentations remain subject to independent evidence and review. No final catalog approval is granted by cloud dry run.
