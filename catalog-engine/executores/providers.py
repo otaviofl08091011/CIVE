@@ -84,10 +84,31 @@ class PublicWeb:
         return {"width":w,"height":h,"sha256":hashlib.sha256(data).hexdigest(),"b64":base64.b64encode(out.getvalue()).decode()}
 
 class Search:
-    def __init__(self,url): self.url=url.rstrip("/")
+    def __init__(self,url,public_only=False):
+        self.url=url.rstrip("/"); self.public_only=public_only
     def query(self,q,images=False):
-        r=requests.get(self.url+"/search",params={"q":q,"format":"json","language":"pt-BR","categories":"images" if images else "general"},timeout=45)
-        r.raise_for_status(); rows=r.json().get("results",[])
+        params={"q":q,"format":"json","language":"pt-BR","categories":"images" if images else "general"}
+        if not self.public_only:
+            r=requests.get(self.url+"/search",params=params,timeout=45)
+            r.raise_for_status(); rows=r.json().get("results",[])
+        else:
+            u=urlsplit(self.url)
+            if u.scheme!="https" or not u.hostname or u.port not in (None,443) or u.username or u.password or u.query or u.fragment:
+                raise ValueError("invalid public search endpoint")
+            addrs=socket.getaddrinfo(u.hostname,443,type=socket.SOCK_STREAM)
+            if not addrs or any(not ipaddress.ip_address(a[4][0]).is_global for a in addrs):
+                raise ValueError("non-public search address")
+            with requests.Session() as session:
+                session.trust_env=False
+                with session.get(self.url+"/search",params=params,timeout=(5,12),allow_redirects=False,stream=True) as r:
+                    if r.status_code!=200:raise ValueError("search HTTP response")
+                    data=bytearray(); end=time.monotonic()+15
+                    for chunk in r.iter_content(16384):
+                        if time.monotonic()>end:raise TimeoutError("search deadline")
+                        data.extend(chunk)
+                        if len(data)>1_000_000:raise ValueError("search response too large")
+                    rows=json.loads(data).get("results",[])
+        if not isinstance(rows,list):raise ValueError("invalid search result")
         return [x for x in rows if isinstance(x,dict) and isinstance(x.get("url"),str)][:12]
 
 class Model:
