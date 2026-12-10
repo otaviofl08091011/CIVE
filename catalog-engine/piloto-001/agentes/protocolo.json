@@ -58,13 +58,14 @@
     "NOMEN/VISUS consultam a fila a cada rodada, priorizando tickets de correção elegíveis; não pulam GTIN por existir relatório legado.",
     "Em caso de ausência de evidência, reabrir a tarefa com nova estratégia, evitar repetir fontes já rejeitadas. Após 3 tentativas sem progresso, manter aberto com rechecagem em 24h; após 6, rechecagem em 7 dias. Nova evidência pode antecipar retorno. Sem limite terminal de tentativas.",
     "VERITAS pode absolver uma divergência com evidência independente, mas não dispensar identidade exata, qualidade, licença, ou rastreabilidade.",
-    "Título confirmado não equivale a produto resolvido: imagem identificável e auditoria ainda necessárias. Não exigir estoque atual ou pesquisa de mercado; não afirmar disponibilidade sem prova.",
-    "Resolvido no catálogo se título e imagem identificam corretamente o produto, com inspeção real, permissão de uso, evidências e auditoria dos hashes atuais. Validade, perecibilidade, conservação e mercado não são gates de identidade.",
+    "Título confirmado isoladamente não equivale a aprovação: auditoria independente e imagem válida ou dispensa 024 necessárias. Não exigir estoque atual ou pesquisa de mercado.",
+    "Resolvido somente com título validado e auditoria independente; fotografia válida ou dispensa comprovada 024. Validade, perecibilidade, conservação e mercado não são gates de identidade.",
     "Nova evidência contra produto resolvido deve ser registrada e sinalizada para reabertura validada; nesta versão o executor bloqueia alteração de itens terminais.",
     "No máximo 3 tickets por agente por rodada; preencher capacidade com novos GTINs sem deixar correções elegíveis indefinidamente esperando. A fila contém tarefas abertas e resolvidas; não remover pendências.",
     "Somente staging; sem merge/deploy, sem serviços pagos, sem alterar produção.",
     "V5 audit-only failure routes to VERITAS; preserve confirmed peer tickets. Completion-first scheduling.",
-    "CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar produto sem foto, disponível para inclusão manual pelo cliente no aplicativo ao cadastrar o produto. Não agendar novas buscas automáticas nem devolver o produto aprovado à fila VISUS. Uma foto disponível continua sujeita aos gates anteriores."
+    "CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar produto sem foto, disponível para inclusão manual pelo cliente no aplicativo ao cadastrar o produto. Não agendar novas buscas automáticas nem devolver o produto aprovado à fila VISUS. Uma foto disponível continua sujeita aos gates anteriores.",
+    "CIVE-PROVAO-025: aceitar contribuições de qualquer GTIN válido, inclusive fora da CMED. Título comercial validado e padronizado pelo NOMEN e confirmado pelo VERITAS é obrigatório em todo produto aprovado. Fotografia opcional somente pela exceção 024. Cliente contribui apenas com campos globais ausentes, nunca substitui título ou foto aprovados; bloquear também no servidor, inclusive concorrência. NOMEN pesquisa e normaliza título, VISUS inspeciona a foto enviada (mãos, fundo, ângulo e estética permitidos; produto e apresentação reconhecíveis e embalagem em boas condições), VERITAS confirma identidade e correspondência, NEXUS coordena. Cadastro privado provisório não depende da aprovação global. Sem nova pesquisa automática de foto de produto já aprovado sem foto; apenas contribuição manual. Não publicar dados privados, foto pessoal ou contribuição não validada; não exigir dados de estoque, lote ou validade. Manter segregação de clientes e não alterar produção."
   ],
   "queue_schema": {
     "version": "0.4.0",
@@ -200,7 +201,7 @@
   "catalog_identity_policy": {
     "decision_id": "CIVE-PROVAO-022",
     "rule": "Catálogo global: identificar GTIN/produto por título e imagem suficiente para reconhecimento. Foto real inspecionada, legível para identificar a apresentação; fundo, ângulo, mãos e estética não são gates. Sem mínimo fixo de pixels; dimensões reais positivas quando conhecidas, nunca inventar. Não exigir pesquisa de validade, perecibilidade, conservação ou situação de mercado para aprovar identidade. Data de vencimento é registrada pelo cliente na prateleira/unidade/lote a partir da embalagem. Preservar autorização, evidências, distinção entre apresentações e auditoria. Não inferir validade nem declarar estoque.",
-    "visual_gate_semantics": "all_visual_checks_pass means the actual image is sufficient to identify correct product and presentation, not perfect aesthetics. dimensions_verified remains a legacy informational field, not an approval gate. Image reference and permission still mandatory.",
+    "visual_gate_semantics": "all_visual_checks_pass means the actual image is sufficient to identify correct product and presentation, not perfect aesthetics. dimensions_verified remains a legacy informational field, not an approval gate. Image reference and permission still mandatory. Image reference and permission apply only when a photo is present; PROVAO-024 governs absence.",
     "expiry": "Customer records exact printed expiry for each store unit/lot; catalog does not infer dates."
   },
   "photo_deferral": {
@@ -216,5 +217,20 @@
       "trigger": "product_registration",
       "automatic_search": false
     }
+  },
+  "collaborative_catalog": {
+    "id": "CIVE-PROVAO-025",
+    "scope": "isolated staging implementation; production bridge pending",
+    "entrypoint": "catalog-engine/executores/collaborative_v5.py",
+    "identity": "GTIN-8/12/13/14 checksum, canonical GTIN-14, preserve leading zeroes",
+    "title_required": true,
+    "photo_optional_only_after": "CIVE-PROVAO-024",
+    "new_gtin_outside_campaign": true,
+    "approved_fields": "immutable to customer",
+    "customer_photos": "recognizable exact product and presentation, adequate condition, privacy-safe, hands and background allowed",
+    "global_publish": "trusted reducer compare-and-set; approved title required; no replacement",
+    "private_registration": "independent of global review",
+    "automatic_post_approval_photo_search": false,
+    "rule": "CIVE-PROVAO-025: aceitar contribuições de qualquer GTIN válido, inclusive fora da CMED. Título comercial validado e padronizado pelo NOMEN e confirmado pelo VERITAS é obrigatório em todo produto aprovado. Fotografia opcional somente pela exceção 024. Cliente contribui apenas com campos globais ausentes, nunca substitui título ou foto aprovados; bloquear também no servidor, inclusive concorrência. NOMEN pesquisa e normaliza título, VISUS inspeciona a foto enviada (mãos, fundo, ângulo e estética permitidos; produto e apresentação reconhecíveis e embalagem em boas condições), VERITAS confirma identidade e correspondência, NEXUS coordena. Cadastro privado provisório não depende da aprovação global. Sem nova pesquisa automática de foto de produto já aprovado sem foto; apenas contribuição manual. Não publicar dados privados, foto pessoal ou contribuição não validada; não exigir dados de estoque, lote ou validade. Manter segregação de clientes e não alterar produção."
   }
 }

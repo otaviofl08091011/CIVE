@@ -45,7 +45,7 @@ def load_controls(gh):
 def packet(gh,role,controls,source):
     p=gh.get(ROOT+"/runtime-inbox/"+role+".json")["body"]
     tasks=v4.validate_packet(p,role,controls,source)
-    if not {"CIVE-PROVAO-023","CIVE-PROVAO-024"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
+    if not {"CIVE-PROVAO-023","CIVE-PROVAO-024","CIVE-PROVAO-025"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
     return p,tasks
 def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
     windows=[{**p,"text":v4.source_excerpt(p,row,6500)} for p in pages]

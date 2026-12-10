@@ -43,8 +43,8 @@ jobs:
           set -euo pipefail
           python3 -m venv /tmp/cive-v5
           /tmp/cive-v5/bin/pip install -r requirements.txt
-          /tmp/cive-v5/bin/python -m compileall -q worker.py providers.py cloud_worker.py cloud_v5.py v5_core.py
-          /tmp/cive-v5/bin/python -m unittest -v test_workers test_cloud_worker test_v5_core test_cloud_v5
+          /tmp/cive-v5/bin/python -m compileall -q worker.py providers.py cloud_worker.py cloud_v5.py v5_core.py collaborative_v5.py
+          /tmp/cive-v5/bin/python -m unittest -v test_workers test_cloud_worker test_v5_core test_cloud_v5 test_collaborative_v5
       - name: Test and apply pending decisions
         shell: bash
         run: |
