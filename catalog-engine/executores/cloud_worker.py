@@ -26,6 +26,9 @@ WORKER_VERSION = "v4"
 MAX_PAGE_ATTEMPTS = 12
 MAX_PAGES = 5
 MAX_IMAGE_ATTEMPTS = 4
+MAX_REQUEST_TEXT_BYTES = 90000
+MAX_TICKET_SECONDS = 240
+MAX_SEARCH_QUERIES = 3
 # Discovery seeds, not evidence: re-fetch under robots and existing domain allowlist.
 REVIEWED_SEEDS = {
     "7898582271696": ["https://consultaremedios.com.br/respiran/5mg-ml-caixa-com-1-frasco-com-120ml-de-xarope-infantil-copo-medidor/p"],
@@ -121,9 +124,13 @@ class Gemini:
     def __init__(self,key,session=None):
         self.key=key; self.s=session or requests.Session(); self.s.trust_env=False; self.calls=0
         self.model=os.getenv("CIVE_GEMINI_MODEL",MODEL)
+        self.deadline=time.monotonic()+MAX_TICKET_SECONDS
+        self.usage={"promptTokenCount":0,"candidatesTokenCount":0,"totalTokenCount":0}
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}",self.model):raise ValueError("bad model")
     def call(self,parts,instruction,schema=None):
         if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
+        if sum(len(p.get("text","").encode("utf-8")) for p in parts)+len(instruction.encode("utf-8"))>MAX_REQUEST_TEXT_BYTES:
+            raise RuntimeError("model text budget exceeded")
         payload={"systemInstruction":{"parts":[{"text":instruction}]},
                  "contents":[{"role":"user","parts":parts}],
                  "generationConfig":{"temperature":0,"maxOutputTokens":2048}}
@@ -131,11 +138,13 @@ class Gemini:
         if schema is not None:payload["generationConfig"]["responseJsonSchema"]=schema
         for attempt in range(2):
             if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
+            remaining=self.deadline-time.monotonic()
+            if remaining<12:raise RuntimeError("ticket deadline reached")
             self.calls+=1
             try:
                 r=self.s.post("https://generativelanguage.googleapis.com/v1beta/models/"+self.model+":generateContent",
                               headers={"x-goog-api-key":self.key,"Content-Type":"application/json"},
-                              json=payload,timeout=(10,60),allow_redirects=False)
+                              json=payload,timeout=(min(10,remaining/3),min(60,remaining-5)),allow_redirects=False)
             except requests.ConnectTimeout:
                 if attempt or self.calls>=MAX_CALLS:raise
                 log(event="gemini_retry",reason="connect_timeout",call=self.calls);time.sleep(2);continue
@@ -146,7 +155,12 @@ class Gemini:
         try:d=r.json()
         except ValueError:raise ModelResponseError("api_invalid_json") from None
         if not isinstance(d,dict):raise ModelResponseError("api_response_not_object")
-        log(event="gemini_usage",call=self.calls,usage=d.get("usageMetadata",{}))
+        usage=d.get("usageMetadata",{})
+        if isinstance(usage,dict):
+            for k in self.usage:
+                v=usage.get(k)
+                if type(v) is int and v>=0:self.usage[k]+=v
+        log(event="gemini_usage",call=self.calls,usage=usage)
         candidates=d.get("candidates")
         if not isinstance(candidates,list) or not candidates or not isinstance(candidates[0],dict):
             raise ModelResponseError("no_candidate")
@@ -276,7 +290,8 @@ def discover_urls(row):
         raise ValueError("invalid configured search endpoint")
     search=Search(endpoint)
     results=[]
-    for q in [row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]:
+    queries=[row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]
+    for q in queries[:MAX_SEARCH_QUERIES]:
         try:
             for hit in search.query(q):
                 if isinstance(hit.get("url"),str):results.append(hit["url"])
@@ -291,8 +306,16 @@ def research(t,row,role,model,web,peers):
     used={urldefrag(u)[0] for u in used if isinstance(u,str)}
     seen=set(); pages=[]; failures={}; attempts=0; examined=0
     pending=list(dict.fromkeys(checkpoint_urls(t)+reviewed_urls(row)))
-    if len(pending)<5:pending=list(dict.fromkeys(pending+discover_urls(row)))
-    while pending and attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES:
+    # Discovery is lazy: consume existing evidence seeds before paying latency for search.
+    searched=False; started=time.monotonic()
+    deadline=getattr(web,"deadline",None)
+    if not isinstance(deadline,(float,int)):deadline=started+MAX_TICKET_SECONDS
+    while attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES and time.monotonic()<deadline-15:
+        if not pending:
+            if searched:break
+            searched=True
+            pending=[u for u in discover_urls(row) if u not in seen]
+            if not pending:break
         examined+=1
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
         groups={p["publisher_group"] for p in pages}
@@ -307,6 +330,7 @@ def research(t,row,role,model,web,peers):
             seen.add(u);attempts+=1
             p=web.page(u)
             if any(p["text"]==x["text"] for x in pages):continue
+            if role=="VERITAS" and p["publisher_group"] in used_groups:continue
             if row["gtin"] not in p["text"] and compact(row["brand"]).casefold() not in p["text"].casefold():continue
             pages.append(p)
             for link in p.get("links",[]):
@@ -334,8 +358,10 @@ def identity_proof(ev,row):
     linked=[e for e in ev if literal_number(e["fact"],gtin) and brand and brand in normalize_identity_text(e["fact"])]
     # Conservative duplicate test across hosts; identical product facts may be true but
     # cannot alone establish genuinely independent origin.
-    fingerprints={normalize_identity_text(e["fact"]) for e in ev}
-    return bool(linked) and len(fingerprints)>=2 and distinct_sources(ev)
+    # Require corroboration of brand from another publisher, not merely an unrelated quote.
+    brand_evidence=[e for e in ev if brand in normalize_identity_text(e["fact"])]
+    return any(a["publisher_group"]!=b["publisher_group"] and normalize_identity_text(a["fact"])!=normalize_identity_text(b["fact"])
+               for a in linked for b in brand_evidence) and distinct_sources(brand_evidence)
 
 def evidence_ok(ev,pages,row):
     return identity_proof(ev,row) and exact_gtin(row["gtin"],pages,ev)
@@ -382,14 +408,38 @@ def owner_scope(gh,g):
     a=gh.get(AUTH_PATH)["body"]
     s=a["scope"];m=gh.get(s["cohort_manifest"])
     if m["sha"]!=s["manifest_sha"] or a.get("id")!="CIVE-AUT-IMAGENS-20261206" or a.get("status")!="owner_attests_permission_obtained" or a.get("campaign")!=CAMPAIGN:return False
-    return g in s["gtins"]
+    manifest=m["body"]
+    if manifest.get("campaign")!=CAMPAIGN or manifest.get("source_sha")!=SOURCE_SHA:return False
+    cohort={x.get("gtin") for group_data in manifest.get("groups",[]) for x in group_data.get("products",[])}
+    return g in s["gtins"] and g in cohort
+
+def restricted_image_page(page):
+    return bool(re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida|uso (?:de imagem )?n[aã]o autorizado",page["text"],re.I))
+
+def peer_image_pages(pages,web,peers,scope):
+    """Read peer image provenance separately, never as independent text evidence."""
+    if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return pages
+    vis=peers.get("VISUS") or {}
+    target=vis.get("image_reference")
+    if not isinstance(target,str) or not target:return pages
+    # Peer URLs are candidates; fetch original page under current allowlist and robots.
+    urls=[e.get("url") for e in vis.get("evidence",[]) if isinstance(e,dict)]
+    origins=[]
+    for raw in dict.fromkeys(x for x in urls if isinstance(x,str)):
+        if len(origins)>=3:break
+        try:
+            p=web.page(original_url(raw))
+            if not restricted_image_page(p) and target in p.get("images",[])+[x["url"] for x in p.get("img_links",[])]:
+                origins.append(p);break
+        except (ValueError,OSError,requests.RequestException):continue
+    return pages+origins
 
 def candidate_image(pages,web,peers,scope,role,row=None):
     # Image bytes only for the authorized cohort, from an actual retrieved page.
     if not scope or os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1":return None,None,None
     seen=set(); attempts=0
     for p in pages:
-        if re.search(r"imagem meramente ilustrativa|proibida a reprodu[cç][aã]o|reprodu[cç][aã]o proibida",p["text"],re.I):continue
+        if restricted_image_page(p):continue
         links=[x["url"] for x in p.get("img_links",[]) if relevant_link(x,row)] if row else []
         for u in list(dict.fromkeys(links+p.get("images",[])))[:6]:
             if u in seen:continue
@@ -403,11 +453,27 @@ def candidate_image(pages,web,peers,scope,role,row=None):
     # Do not presume that a previous image reference has authorized scope.
     return None,None,None
 
+def pending_research(pages,row,reason,error=None):
+    # Extract real literal short windows as observations only, not verified evidence.
+    # No model or official gate is asserted; can be re-fetched on later investigation.
+    observations=[]
+    for p in pages:
+        low=p["text"].casefold()
+        pos=low.find(row["gtin"])
+        if pos<0:pos=low.find(compact(row["brand"]).casefold())
+        if pos<0:continue
+        quote=compact(p["text"][max(0,pos-180):pos+220])
+        if len(quote)>=12:
+            observations.append({"url":p["url"],"publisher_group":p["publisher_group"],"fact":quote,"observed_at":p["observed_at"]})
+    return {"status":"pending_evidence","approved":False,"blockers":[reason],"evidence":[],
+            "research_observations":observations,"diagnostics":{"error":error,"observations_only":True}}
+
 def evaluate(role,t,row,p,model,web,gh,peers):
     pages=research(t,row,role,model,web,peers)
     if not pages:return {"status":"pending_evidence","approved":False,"blockers":["no_retrieved_sources"],"evidence":[]}
     scope=owner_scope(gh,t["gtin"]) if role!="NOMEN" else False
-    im,url,origin=candidate_image(pages,web,peers,scope,role,row) if role!="NOMEN" else (None,None,None)
+    image_pages=peer_image_pages(pages,web,peers,scope) if role=="VERITAS" else pages
+    im,url,origin=candidate_image(image_pages,web,peers,scope,role,row) if role!="NOMEN" else (None,None,None)
     instruction={
       "NOMEN":"Return proposed_title, reason, evidence [{source,quote}], and boolean brand_confirmed,identity_confirmed,presentation_confirmed,normalized_title. Exact GTIN, concentration, form and package. Liquid per mL when equivalent; omit doser capacity, retain verified accessory. Block identity conflict.",
       "VISUS":"Return reason, evidence [{source,quote}], inspected,identity_confirmed,recognizable,scope_conflict booleans. Only actual supplied image; exact Brazilian brand, dose, form, count. Background, hands, angle and pixel count are not gates. No claim of license.",
@@ -424,7 +490,13 @@ def evaluate(role,t,row,p,model,web,gh,peers):
     log(event="context_budget",role=role,gtin=t["gtin"],source_chars=sum(len(x["text"]) for x in compact_pages),baseline_chars=sum(min(len(x["text"]),8500) for x in pages),worker=WORKER_VERSION)
     instruction+=" Explicitly set independent_sources_confirmed true only when sources substantively corroborate identity and do not merely repeat the same upstream bulletin/feed; no_unresolved_identity_conflict true only when exact presentation has no unresolved contradiction. Quote literal source substrings, with distinct sources when supported."
     instruction+=" At least one literal evidence quote must link the exact GTIN to the product brand in the same excerpt. If not available, identity stays unconfirmed."
-    a=model.ask(instruction,data,im,role=role)
+    # A single accessible source cannot pass identity; skip costly inference in this case.
+    if len({x["publisher_group"] for x in pages})<2:
+        return pending_research(pages,row,"insufficient_distinct_publishers")
+    try:
+        a=model.ask(instruction,data,im,role=role)
+    except (ModelResponseError,requests.RequestException,RuntimeError) as exc:
+        return pending_research(pages,row,"model_unavailable",type(exc).__name__)
     ev=anchored_evidence(a,compact_pages);strong=evidence_ok(ev,compact_pages,row) and a.get("independent_sources_confirmed") is True and a.get("no_unresolved_identity_conflict") is True
     # One adaptive second pass only when independently sourced material exists but evidence is insufficient.
     if not strong and len({x["publisher_group"] for x in pages})>=2 and any(x["text"]!=y["text"] for x,y in zip(pages,compact_pages)):
@@ -480,7 +552,7 @@ def evaluate(role,t,row,p,model,web,gh,peers):
         result["diagnostics"]["image_state"]=("inspected_candidate" if im else "outside_owner_scope" if not scope else
             "image_processing_disabled" if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING","0")!="1" else
             "no_peer_image" if role=="VERITAS" and not peers.get("VISUS",{}).get("image_reference") else "no_accessible_candidate")
-        result["diagnostics"]["rights_state"]="dry_run_exact_asset_review_required"
+        result["diagnostics"]["rights_state"]="scope_conflict" if a.get("scope_conflict") is True else "dry_run_exact_asset_review_required"
     if im:result["image"]={"url":url,"origin":origin,"width":im["width"],"height":im["height"],"sha256":im["sha256"],
                            "rights_basis_candidate":"owner_attested_permission_obtained" if scope and a.get("scope_conflict") is False else None}
     return result
@@ -510,9 +582,10 @@ def main():
     else:
         if gh.get(t["report_path"],True) is not None:raise ValueError("ticket already has report")
     model=Gemini(os.environ["GEMINI_API_KEY"])
-    result=evaluate(args.role,t,source[t["gtin"]],p,model,ResearchWeb(),gh,peers)
+    web=ResearchWeb();web.deadline=model.deadline
+    result=evaluate(args.role,t,source[t["gtin"]],p,model,web,gh,peers)
     # Results are observations only, not authority to update the catalog.
-    log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,writes=False,**result)
+    log(event="cloud_dry_run",worker=WORKER_VERSION,role=args.role,gtin=t["gtin"],snapshot=gh.ref,model=model.model,calls=model.calls,usage_totals=model.usage,writes=False,**result)
 
 if __name__=="__main__":
     try:main()
