@@ -89,13 +89,20 @@ def run_visus(gh,t,row,policy,model,web):
     def acquire(c):
         p=by_url.get(c["origin"]) or web.page(v4.original_url(c["origin"]))
         if v4.restricted_image_page(p) or explicit_restriction(p):raise ValueError("restricted or illustrative source")
-        return p,web.image(v4.original_url(c["url"]))
+        target=v4.original_url(c["url"])
+        linked=p.get("images",[])+[x["url"] for x in p.get("img_links",[])]
+        if not any(u.split("#",1)[0]==target for u in linked):raise ValueError("image not linked by origin")
+        return p,web.image(target)
     def authorize(c,p,im):return authorization(t["gtin"],c["url"],c["origin"],im["sha256"],declaration,p,BRANCH)
     def inspect(c,p,im):
         src=[p]+[x for x in pages if x["url"]!=p["url"]]
         a,ev,strong=checked_answer(model,"VISUS",row,src,policy,image=im,url=c["url"])
         return {**a,"evidence":ev,"evidence_ok":strong and a.get("scope_conflict") is False}
-    selected=select_candidates(candidates(web,pages,row),acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
+    prior=t["tasks"]["VISUS"].get("previous")
+    history=gh.read_ref(prior) if prior else {}
+    rejected={x["url"] for x in (history or {}).get("candidate_attempts",[]) if x.get("reason") in ("identity_or_visual_evidence_failed","restriction_or_invalid_provenance")}
+    available=(c for c in candidates(web,pages,row) if c["url"] not in rejected)
+    selected=select_candidates(available,acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
     if not selected["candidate"]:
         return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":selected["attempts"]}
     c,im,a=selected["candidate"],selected["asset"],selected["inspection"]
@@ -110,8 +117,10 @@ def run_veritas(gh,t,row,policy,model,web):
     if v.get("image_reference") and v.get("source_page") and v.get("image_sha256"):
         try:
             origin=web.page(v4.original_url(v["source_page"]))
-            if not v4.restricted_image_page(origin):
-                candidate=web.image(v4.original_url(v["image_reference"]))
+            target=v4.original_url(v["image_reference"])
+            linked=origin.get("images",[])+[x["url"] for x in origin.get("img_links",[])]
+            if not v4.restricted_image_page(origin) and any(u.split("#",1)[0]==target for u in linked):
+                candidate=web.image(target)
                 if candidate["sha256"]==v["image_sha256"]:
                     rights=authorization(t["gtin"],v["image_reference"],v["source_page"],candidate["sha256"],gh.get(AUTH_PATH)["body"],origin,BRANCH)
                     if rights:im=candidate
@@ -151,7 +160,7 @@ def execute_role(gh,role,t,p,source,deadline):
     v4.log(event="v5_report",role=role,gtin=t["gtin"],saved=saved,usage=model.usage,blockers=result.get("blockers",[]))
     return saved
 def nexus(gh,source,focus=None,max_seconds=900):
-    deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();selected=focus;baseline=None
+    deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();attempted={};selected=focus;baseline=None
     while time.monotonic()<deadline-20:
         controls=load_controls(gh);q=controls["queue"]["body"];choices=[]
         if selected and q["items"].get(selected,{}).get("approved"):
@@ -174,7 +183,13 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if t["gtin"]!=selected:continue
             key=(role,selected,t.get("ticket"),t.get("round"))
             if key in done:continue
-            if execute_role(gh,role,t,p,source,deadline):done.add(key);progressed=True;break
+            count,last=attempted.get(key,(0,0))
+            if count>=2 or (count and time.monotonic()-last<60):continue
+            attempted[key]=(count+1,time.monotonic())
+            try:
+                if execute_role(gh,role,t,p,source,deadline):done.add(key);progressed=True;break
+            except (ValueError,OSError,requests.RequestException,RuntimeError) as exc:
+                v4.log(event="v5_role_retry",role=role,gtin=selected,error=type(exc).__name__)
         if not progressed:time.sleep(10)
     v4.log(event="v5_timeout_unresolved",gtin=selected,approved=0);return False
 def main():
@@ -182,6 +197,8 @@ def main():
     if not 60<=args.max_seconds<=1800:raise ValueError("invalid budget")
     if os.getenv("CIVE_V5_STAGING")!="1" or os.getenv("CIVE_WRITE")!="1" or os.getenv("CIVE_ALLOW_API")!="1" or os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("explicit staging/API opt-in required")
     if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS
+    if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING")!="1":raise ValueError("explicit image-processing opt-in required")
+    if os.getenv("CIVE_ALLOW_SEARCH")!="1" or not os.getenv("CIVE_SEARCH_URL"):raise ValueError("configured public HTTPS search endpoint required")
     gh=StagingGitHub(os.environ["GITHUB_TOKEN"]);source=gh.source()
     if args.gtin and args.gtin not in source:raise ValueError("GTIN outside campaign")
     raise SystemExit(0 if nexus(gh,source,args.gtin,args.max_seconds) else 2)

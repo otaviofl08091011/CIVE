@@ -57,6 +57,10 @@ export function applyDecision(item,proposal,read,now){
    const dim=b.dimensions;
    if(dim!=null&&(!Number.isFinite(dim.width)||!Number.isFinite(dim.height)||Math.min(dim.width,dim.height)<=0))fail('invalid image dimensions');
    if(!nonempty(b.rights?.permission)||!/^https?:\/\//.test(b.rights?.source_url||''))gates.VISUS.rights_verified=false;
+   if(b.execution_mode==='cloud-v5-staging'){
+    const r=b.rights||{};
+    if(r.policy_id!=='CIVE-PROVAO-023'||r.permission!=='owner_attested_permission_obtained'||r.independent_license_verified!==false||r.gtin!==g||r.asset_sha256!==b.image_sha256||!/^([a-f0-9]{64})$/.test(b.image_sha256||'')||r.origin!==b.source_page||!/^https:\/\//.test(b.source_page||'')||r.source_url!=='https://github.com/otaviofl08091011/CIVE/blob/catalogo-cerebro-v5/catalog-engine/piloto-001/agentes/supervisao/autorizacao-global-v5.json')gates.VISUS.rights_verified=false;
+   }
   }
  }
  const audit={gtin:g,round:proposal.round,ref:proposal.ref,independentEvidence:proposal.independentEvidence,reports,verdicts,gates,absolutionEvidence,classification_confirmed:proposal.classification_confirmed===true,market_status_documented:proposal.market_status_documented===true,audit_confirmed:proposal.audit_confirmed===true,blockers:proposal.blockers,actions:proposal.actions||{}};
