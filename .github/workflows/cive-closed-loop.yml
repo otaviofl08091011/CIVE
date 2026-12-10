@@ -9,6 +9,7 @@ on:
       - 'catalog-engine/piloto-001/agentes/ciclos/**'
       - 'catalog-engine/piloto-001/agentes/campaign-1000*.mjs'
       - 'catalog-engine/piloto-001/agentes/campanha-1000.json'
+      - 'catalog-engine/piloto-001/agentes/photo-deferral*.mjs'
       - 'catalog-engine/piloto-001/agentes/state-machine*.mjs'
       - 'catalog-engine/piloto-001/agentes/closed-loop-runtime*.mjs'
       - 'catalog-engine/piloto-001/agentes/apply-batches.mjs'
@@ -57,6 +58,7 @@ jobs:
             git clean -fd -- "$root/execucoes" "$root/ciclos"
             node "$root/state-machine.test.mjs"
             node "$root/v5-reducer.test.mjs"
+            node "$root/photo-deferral.test.mjs"
             node "$root/closed-loop-runtime.test.mjs"
             node "$root/campaign-1000.test.mjs"
             node --test "$root/runtime/checkpoint.test.mjs"

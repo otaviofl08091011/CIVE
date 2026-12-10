@@ -32,7 +32,7 @@ export function queueText(q){
 // read(path) yields {body,sha} or null for non-existent file; failures other than missing must propagate.
 export function dispatch(queue,source,now,read){
  const index=new Map(source.map((g,i)=>[g,i+2]));
- const stats={target:source.length,enrolled:0,NOMEN:0,VISUS:0,VERITAS:0,all_three:0,resolved:0,states:{},ready:{NOMEN:0,VISUS:0,VERITAS:0}};
+ const stats={target:source.length,enrolled:0,NOMEN:0,VISUS:0,VERITAS:0,all_three:0,resolved:0,resolved_with_photo:0,resolved_without_photo:0,resolved_photo_unknown:0,states:{},ready:{NOMEN:0,VISUS:0,VERITAS:0}};
  const candidates={NOMEN:[],VISUS:[],VERITAS:[]};
  const cache=new Map();
  function get(p,g,role,t){
@@ -44,7 +44,7 @@ export function dispatch(queue,source,now,read){
  for(const [g,item] of Object.entries(queue.items)){
   if(!index.has(g))throw Error('unexpected GTIN in queue');
   stats.enrolled++;stats.states[item.state]=(stats.states[item.state]||0)+1;
-  if(item.approved===true&&item.state==='resolvido')stats.resolved++;
+  if(item.approved===true&&item.state==='resolvido'){stats.resolved++;if(item.photo_status==='pending_enrichment')stats.resolved_without_photo++;else if(item.photo_status==='verified')stats.resolved_with_photo++;else stats.resolved_photo_unknown++;}
   const due=typeof item.due==='string'&&Number.isFinite(Date.parse(item.due))&&Date.parse(item.due)<=Date.parse(now)&&item.state!=='resolvido';
   const refs={},seen={};
   for(const role of ['NOMEN','VISUS']){

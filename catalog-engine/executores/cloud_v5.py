@@ -45,13 +45,14 @@ def load_controls(gh):
 def packet(gh,role,controls,source):
     p=gh.get(ROOT+"/runtime-inbox/"+role+".json")["body"]
     tasks=v4.validate_packet(p,role,controls,source)
-    if not any(x.get("case_id")=="CIVE-PROVAO-023" for x in p["policy"]):raise ValueError("V5 policy not compiled")
+    if not {"CIVE-PROVAO-023","CIVE-PROVAO-024"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
     return p,tasks
 def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
     windows=[{**p,"text":v4.source_excerpt(p,row,6500)} for p in pages]
     data={"product":{k:row[k] for k in ("gtin","brand","manufacturer","source_presentation","registration","raw_title")},"policy":policy,"sources":[{"source":i,"url":p["url"],"text":p["text"]} for i,p in enumerate(windows)],"peer_reports":peers or {},"candidate_image_url":url}
     prompt={"NOMEN":"Confirm exact identity, presentation, title and brand. Normalize according to policy. No expiry or market gate.","VISUS":"Inspect actual image, exact brand, dose, form, count. Recognizable enough to identify. Angle, hands, background and pixels are not gates.","VERITAS":"Independently verify exact peer title and inspect same peer image. Confirm identity only if evidence supports it."}[role]
     prompt+=" Cite literal source substrings, including exact GTIN and brand in one excerpt; substantive independent sources required. No inferred expiry or stock. Do not assess individual license availability; scope_conflict means concrete known explicit restriction, not absent license."
+    if role=="VERITAS" and image is None:prompt+=" No photograph supplied: verify text identity independently; keep image_confirmed, inspected and recognizable false. Absence of a photograph alone does not constitute an identity conflict."
     ans=model.ask(prompt,data,image,role=role)
     ev=anchored_evidence(ans,windows)
     strong=v4.evidence_ok(ev,windows,row) and ans.get("independent_sources_confirmed") is True and ans.get("no_unresolved_identity_conflict") is True
@@ -101,6 +102,37 @@ def run_nomen(gh,t,row,policy,model,web):
         plausible=5<=len(title)<=350 and row["brand"].casefold() in title.casefold()
         gates={k:bool(strong and plausible and a.get(k) is True and all(checks.values())) for k in N_KEYS}
     return {**base_report(t,"NOMEN",ev,gates),"proposed_title":title}
+def photo_search_history(gh,gtin,current):
+    from urllib.parse import urlsplit
+    prefix=f"{ROOT}/ciclos/{gtin}/VISUS/"
+    rounds=[];seen=set();last=float("inf");b=current
+    for _ in range(64):
+        if not isinstance(b,dict):break
+        ticket=b.get("ticket","");m=re.fullmatch(r"r(\d{4,})",ticket)
+        if not m or b.get("gtin")!=gtin or b.get("role")!="VISUS" or ticket in seen or int(m[1])>=last:break
+        seen.add(ticket);last=int(m[1]);s=b.get("search_round") or {}
+        pages=[]
+        if b.get("execution_mode")=="cloud-v5-staging" and b.get("image_reference","missing") is None and s.get("policy_id")=="CIVE-PROVAO-024" and s.get("outcome")=="no_usable_image" and s.get("completed") is True:
+            for p in s.get("pages",[])[:20]:
+                try:
+                    u=urlsplit(p["url"]);datetime.fromisoformat(p["observed_at"].replace("Z","+00:00"))
+                    if u.scheme=="https" and u.hostname and not u.username and not u.password and p["publisher_group"].strip() and re.fullmatch(r"[a-f0-9]{64}",p["text_sha256"]):
+                        pages.append((u.scheme+"://"+u.netloc+u.path,u.hostname.removeprefix("www.")))
+                except (ValueError,KeyError,TypeError,AttributeError):continue
+            if pages:rounds.append((ticket,pages))
+        p=b.get("previous_report")
+        if not p or not re.fullmatch(r"[a-f0-9]{40}",p.get("sha","")) or not p.get("path","").startswith(prefix) or not re.fullmatch(r"r\d{4,}\.json",p["path"][len(prefix):]):break
+        try:
+            b=gh.read_ref(p)
+            if p["path"]!=prefix+b.get("ticket","")+".json":break
+        except (ValueError,KeyError,OSError,requests.RequestException,AttributeError):break
+    urls=set();hosts=set();tickets=[]
+    for ticket,pages in reversed(rounds):
+        if not any(u not in urls for u,h in pages):continue
+        tickets.append(ticket)
+        for u,h in pages:urls.add(u);hosts.add(h)
+    return {"rounds":len(tickets),"sites":len(hosts),"tickets":tickets,"eligible":len(tickets)>=5 and len(hosts)>=3}
+
 def run_visus(gh,t,row,policy,model,web):
     pages=v4.research(t,row,"VISUS",model,web,{},extra_urls=seed_urls(t,"VISUS",gh))
     declaration=gh.get(AUTH_PATH)["body"]
@@ -124,7 +156,11 @@ def run_visus(gh,t,row,policy,model,web):
     selected=select_candidates(available,acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
     if not selected["candidate"]:
         observations=v4.pending_research(pages,row,"no_usable_image").get("research_observations",[])
-        return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":selected["attempts"],"research_observations":observations}
+        attempts=selected["attempts"]
+        # Actual retrieved pages, not requested URLs. A pure infrastructure/model failure does not count.
+        completed=bool(pages) and (not attempts or any(not x.get("reason","").startswith("candidate_error:") for x in attempts))
+        search_round={"policy_id":"CIVE-PROVAO-024","outcome":"no_usable_image","completed":completed,"pages":[{"url":p["url"],"publisher_group":p["publisher_group"],"observed_at":p["observed_at"],"text_sha256":hashlib.sha256(p["text"].encode()).hexdigest()} for p in pages[:20]]}
+        return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":attempts,"research_observations":observations,"search_round":search_round}
     c,im,a=selected["candidate"],selected["asset"],selected["inspection"]
     return {**base_report(t,"VISUS",a["evidence"],dict.fromkeys(V_KEYS,True)),"image_reference":c["url"],"source_page":c["origin"],"image_sha256":im["sha256"],"dimensions":{"width":im["width"],"height":im["height"]},"rights":selected["rights"],"candidate_attempts":selected["attempts"]}
 def run_veritas(gh,t,row,policy,model,web):
@@ -154,9 +190,12 @@ def run_veritas(gh,t,row,policy,model,web):
     n=peers["NOMEN"];ng={k:bool(strong and a.get("title_confirmed") is True and n.get("quality_gate",{}).get(k) is True) for k in N_KEYS}
     vg={"identity_confirmed":bool(strong and im and a.get("image_confirmed") is True),"actual_visual_inspection":bool(im and a.get("inspected") is True),"all_visual_checks_pass":bool(im and a.get("recognizable") is True),"rights_verified":bool(rights and a.get("scope_conflict") is False)}
     vg={k:bool(val and v.get("quality_gate",{}).get(k) is True) for k,val in vg.items()}
+    history=photo_search_history(gh,t["gtin"],v) if v.get("image_reference","missing") is None else {"eligible":False}
+    deferred=history["eligible"] and all(ng.values()) and im is None
     gates={"NOMEN":ng,"VISUS":vg};verdicts={r:"confirm" if all(g.values()) else "unresolved" for r,g in gates.items()}
+    if deferred:verdicts["VISUS"]="confirm"
     blockers=[{"owner":r,"reason":",".join(k for k,val in gates[r].items() if not val)} for r in gates if verdicts[r]!="confirm"]
-    return {"gtin":t["gtin"],"round":t["round"],"observed_at":now(),"peer_report_revision":refs,"independentEvidence":ev,"verdicts":verdicts,"gates":gates,"blockers":blockers,"actions":{r:"Resolve only remaining identity/evidence gates" for r in gates},"audit_confirmed":not blockers,"execution_mode":"cloud-v5-staging"}
+    return {"gtin":t["gtin"],"round":t["round"],"observed_at":now(),"peer_report_revision":refs,"independentEvidence":ev,"verdicts":verdicts,"gates":gates,"blockers":blockers,"actions":{r:"Resolve only remaining identity/evidence gates" for r in gates},"audit_confirmed":not blockers,"photo_deferred":deferred,"photo_search_verified":bool(history["eligible"]),"execution_mode":"cloud-v5-staging"}
 def current(gh,role,t,source):
     controls=load_controls(gh);p,tasks=packet(gh,role,controls,source)
     matches=[x for x in tasks if x["gtin"]==t["gtin"]]

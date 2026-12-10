@@ -35,7 +35,7 @@ for(const name of pending){
    const next=applyDecision(q.items[p.gtin],{...p,ref},load,now);
    writeNew(auditPath,auditBody);
    q.items[p.gtin]=next;
-   result.applied.push({gtin:p.gtin,state:next.state,approved:next.approved,audit:ref,tickets:Object.fromEntries(Object.entries(next.tasks).map(([r,t])=>[r,t.ticket]))});
+   result.applied.push({gtin:p.gtin,state:next.state,approved:next.approved,photo_status:next.photo_status||null,audit:ref,tickets:Object.fromEntries(Object.entries(next.tasks).map(([r,t])=>[r,t.ticket]))});
   }catch(e){result.rejected.push({gtin:p.gtin,reason:String(e.message)})}
  }
  if(batch.request_admission===true&&!campaign){const a=admit(q,source,now);q=a.queue;result.admitted=a.admitted}

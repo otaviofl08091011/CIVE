@@ -13,6 +13,7 @@ export function transition(item,audit,now){
   if(!["confirm","absolve","reject","unresolved"].includes(verdict))fail("invalid verdict");
   const gates=role==="NOMEN"?["brand_confirmed","identity_confirmed","presentation_confirmed","normalized_title"]:["identity_confirmed","actual_visual_inspection","all_visual_checks_pass","rights_verified"];
   confirmed[role]=["confirm","absolve"].includes(verdict)&&gates.every(k=>audit.gates?.[role]?.[k]===true)&&report.evidence?.length>0;
+  if(role==="VISUS"&&audit.photo_deferred===true&&audit.photo_search?.eligible===true&&verdict==="confirm")confirmed.VISUS=true;
   if(verdict==="absolve"&&!audit.absolutionEvidence?.[role]?.length)confirmed[role]=false;
   if(role==="NOMEN"&&audit.blockers?.some(b=>b.owner==="NOMEN"))confirmed[role]=false;
   if(role==="VISUS"&&audit.blockers?.some(b=>b.owner==="VISUS"))confirmed[role]=false;
@@ -26,9 +27,12 @@ export function transition(item,audit,now){
   else{const attempt=task.attempt+1;next.tasks[role]={ticket:"r"+String(attempt).padStart(4,"0"),attempt,status:"pending",previous,reason:audit.actions?.[role]||"Buscar novas evidências para resolver os critérios pendentes."}}
  }
  next.audit_round=audit.round;next.last_audit=audit.ref;next.blockers=audit.blockers;next.approved=passed;
+ if(audit.photo_search)next.photo_search=audit.photo_search;
+ if(passed){next.photo_status=audit.photo_deferred===true?"pending_enrichment":"verified";if(audit.photo_deferred===true)next.photo_enrichment={status:"pending",reason:"PROVAO-024: photo not found after documented searches",due:new Date(Date.parse(now)+7*86400000).toISOString()};}
  next.state=passed?"resolvido":auditOnly?"em_auditoria":!confirmed.NOMEN&&!confirmed.VISUS?"correcao_ambos":!confirmed.NOMEN?"correcao_nomen":"correcao_visus";
  const retries=Math.max(...Object.values(next.tasks).filter(t=>t.status==="pending").map(t=>t.attempt),0);
- const delay=auditOnly?(item.audit_round>=6?86400000:60000):retries>=7?7*86400000:retries>=4?86400000:0;
+ const visualProgress=confirmed.NOMEN&&!confirmed.VISUS&&audit.photo_search?.rounds>0&&audit.photo_search.rounds<5&&audit.photo_search.rounds>(item.photo_search?.rounds||0);
+ const delay=auditOnly?(item.audit_round>=6?86400000:60000):visualProgress?0:retries>=7?7*86400000:retries>=4?86400000:0;
  if(!passed&&delay&&!auditOnly)next.state="aguardando_evidencia";
  next.due=passed?null:new Date(Date.parse(now)+delay).toISOString();
  return next;

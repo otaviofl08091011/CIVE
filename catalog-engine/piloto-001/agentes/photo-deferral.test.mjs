@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {applyDecision,root} from './closed-loop-runtime.mjs';
+import {photoSearchHistory} from './photo-deferral.mjs';
+const g='7896382708480',now='2026-12-10T04:00:00Z',files=new Map(),sha=i=>String(i).repeat(40);
+const prefix=root+'/ciclos/'+g+'/VISUS/';
+const ev=[{url:'https://audit.invalid/identity',publisher_group:'audit',fact:'synthetic',observed_at:now}];
+const n={brand_confirmed:true,identity_confirmed:true,presentation_confirmed:true,normalized_title:true},v={identity_confirmed:false,actual_visual_inspection:false,all_visual_checks_pass:false,rights_verified:false};
+for(let i=1;i<=5;i++){const ticket='r000'+i;files.set(prefix+ticket+'.json',{sha:sha(i),body:{gtin:g,role:'VISUS',ticket,execution_mode:'cloud-v5-staging',image_reference:null,evidence:[],quality_gate:v,previous_report:i>1?{path:prefix+'r000'+(i-1)+'.json',sha:sha(i-1)}:null,search_round:{policy_id:'CIVE-PROVAO-024',completed:true,outcome:'no_usable_image',pages:[{url:'https://site'+(i%3)+'.invalid/product'+i,publisher_group:'site'+i%3,observed_at:now,text_sha256:'a'.repeat(64)}]}}});}
+const npath=root+'/ciclos/'+g+'/NOMEN/r0001.json';files.set(npath,{sha:'a'.repeat(40),body:{gtin:g,role:'NOMEN',ticket:'r0001',proposed_title:'synthetic title',evidence:ev,quality_gate:n}});
+const read=p=>{if(!files.has(p))throw Error('missing');return files.get(p);};
+const item={state:'em_auditoria',due:now,audit_round:4,tasks:{NOMEN:{ticket:'r0001',attempt:1,status:'pending'},VISUS:{ticket:'r0005',attempt:5,status:'pending',previous:{path:prefix+'r0004.json',sha:sha(4)}}}};
+const p={gtin:g,round:5,ref:{path:'synthetic-audit',sha:'b'.repeat(40)},peer_report_revision:{NOMEN:{path:npath,sha:'a'.repeat(40)},VISUS:{path:prefix+'r0005.json',sha:sha(5)}},independentEvidence:ev,verdicts:{NOMEN:'confirm',VISUS:'confirm'},gates:{NOMEN:n,VISUS:v},audit_confirmed:true,blockers:[],photo_deferred:true,photo_search_verified:true};
+assert.equal(photoSearchHistory(g,read(prefix+'r0005.json'),read).eligible,true);
+const out=applyDecision(item,p,read,now);assert.equal(out.approved,true);assert.equal(out.state,'resolvido');assert.equal(out.photo_status,'pending_enrichment');assert.equal(out.photo_enrichment.status,'pending');
+assert.equal(applyDecision(item,{...p,photo_deferred:false},read,now).approved,false);
+assert.equal(applyDecision(item,{...p,gates:{NOMEN:{...n,identity_confirmed:false},VISUS:v}},read,now).approved,false);
+assert.equal(applyDecision(item,{...p,audit_confirmed:false},read,now).approved,false);
+assert.throws(()=>applyDecision(item,{...p,independentEvidence:[]},read,now));
+const bad=structuredClone(read(prefix+'r0005.json'));bad.body.search_round.completed=false;
+assert.throws(()=>applyDecision(item,p,k=>k===prefix+'r0005.json'?bad:read(k),now));
+const repeated=structuredClone(read(prefix+'r0005.json'));repeated.body.search_round.pages=read(prefix+'r0004.json').body.search_round.pages;
+assert.throws(()=>applyDecision(item,p,k=>k===prefix+'r0005.json'?repeated:read(k),now));
+const corrupt=structuredClone(read(prefix+'r0003.json'));corrupt.sha='f'.repeat(40);
+assert.throws(()=>applyDecision(item,p,k=>k===prefix+'r0003.json'?corrupt:read(k),now));
+assert.throws(()=>applyDecision(item,{...p,photo_search_verified:false},read,now));
+console.log('PROVAO-024 synthetic tests passed (5 searches, 3 sites, exact peer history, identity and independent audit mandatory)');

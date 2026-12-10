@@ -1,4 +1,5 @@
 import {transition} from './state-machine.mjs';
+import {photoSearchHistory} from './photo-deferral.mjs';
 const roles=['NOMEN','VISUS'];
 const keys={NOMEN:['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title'],VISUS:['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','rights_verified']};
 const root='catalog-engine/piloto-001/agentes';
@@ -28,7 +29,7 @@ export function applyDecision(item,proposal,read,now){
  if(!Number.isInteger(proposal.round)||proposal.round!==item.audit_round+1)fail('stale round');
  if(!evidenceOk(proposal.independentEvidence))fail('independent evidence missing');
  if(!Array.isArray(proposal.blockers)||proposal.blockers.some(b=>![...roles,"VERITAS"].includes(b.owner)||!nonempty(b.reason)))fail('unrouted blocker');
- const reports={},gates={},verdicts={},absolutionEvidence={};
+ const reports={},gates={},verdicts={},absolutionEvidence={};let photoSearch=null,photoDeferred=false;
  for(const role of roles){
   const task=item.tasks[role],ref=currentRef(g,role,task),given=proposal.peer_report_revision?.[role];
   if(given?.path!==ref.path||!shaOk(given?.sha))fail('wrong report reference '+role);
@@ -52,6 +53,14 @@ export function applyDecision(item,proposal,read,now){
   }
   if(role==='NOMEN'&&!nonempty(b.proposed_title))gates.NOMEN.normalized_title=false;
   if(role==='VISUS'){
+   if(b.execution_mode==='cloud-v5-staging'&&b.image_reference===null&&b.search_round){
+    if(JSON.stringify(b.previous_report??null)!==JSON.stringify(task.previous??null)&&task.status!=='confirmed')fail('invalid visual history link');
+    photoSearch=photoSearchHistory(g,loaded,read);
+    if(proposal.photo_deferred===true){
+     if(!photoSearch.eligible||v!=='confirm'||proposal.photo_search_verified!==true)fail('photo deferral without verified search history');
+     photoDeferred=true;
+    }
+   }
    if(!/^https?:\/\//.test(b.image_reference||''))gates.VISUS.identity_confirmed=false;
    // Dimensions are informational; reject no image solely for size. Actual recognizability is audited.
    const dim=b.dimensions;
@@ -63,7 +72,8 @@ export function applyDecision(item,proposal,read,now){
    }
   }
  }
- const audit={gtin:g,round:proposal.round,ref:proposal.ref,independentEvidence:proposal.independentEvidence,reports,verdicts,gates,absolutionEvidence,classification_confirmed:proposal.classification_confirmed===true,market_status_documented:proposal.market_status_documented===true,audit_confirmed:proposal.audit_confirmed===true,blockers:proposal.blockers,actions:proposal.actions||{}};
+ if(proposal.photo_deferred===true&&!photoDeferred)fail('invalid photo deferral');
+ const audit={photo_deferred:photoDeferred,photo_search:photoSearch,gtin:g,round:proposal.round,ref:proposal.ref,independentEvidence:proposal.independentEvidence,reports,verdicts,gates,absolutionEvidence,classification_confirmed:proposal.classification_confirmed===true,market_status_documented:proposal.market_status_documented===true,audit_confirmed:proposal.audit_confirmed===true,blockers:proposal.blockers,actions:proposal.actions||{}};
  // A legacy report lacks complete structured gates: it may be kept only via independently evidenced absolution and otherwise gets requeued.
  return transition(item,audit,now);
 }

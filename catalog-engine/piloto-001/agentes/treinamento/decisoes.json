@@ -380,6 +380,17 @@
         "CIVE-PROVAO-023: autorização global declarada pelo proprietário para o catálogo em staging; não pesquisar licença individual nem limitar a coorte. Registrar origem, hash da imagem e declaração. Restrições expressas conhecidas e controles de acesso permanecem; não alegar licença independente. Identidade, inspeção real, rastreabilidade e auditoria continuam obrigatórias."
       ],
       "limits": "Não aprova produto nem dispensa identidade ou inspeção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-024",
+      "role": "VISUS",
+      "decision": "allow_product_approval_without_photo_after_search_exhaustion",
+      "scope": "global_catalog_staging",
+      "owner_justification": "Após 5 ou 6 ciclos procurando em vários sites, se a imagem não for encontrada, aprovar sem foto e receber imagem futuramente.",
+      "derived_guidance": [
+        "CIVE-PROVAO-024: após cinco ciclos VISUS documentados, com buscas efetivas em vários sites e nenhuma foto correta utilizável, o produto pode ser integralmente aprovado sem fotografia, desde que NOMEN e auditoria independente confirmem identidade e apresentação sem conflito. Não contar falha técnica isolada, tentativa nominal ou repetição sem pesquisa nova. Nunca inventar imagem ou marcar inspeção/licença como realizadas; registrar foto pendente de enriquecimento futuro. Uma foto disponível continua sujeita aos gates anteriores."
+      ],
+      "limits": "Não dispensa identidade ou auditoria. Não conta tentativa técnica sem pesquisa. Não inventar foto."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."
