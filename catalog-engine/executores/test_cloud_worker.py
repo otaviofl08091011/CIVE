@@ -357,6 +357,12 @@ class V4CheckpointTests(unittest.TestCase):
         self.assertEqual(checkpoint_candidate(p,t,pending_research(PAGES,ROW,"fixture"))["body"]["ticket"],"r0002")
         t["round"]=3
         with self.assertRaisesRegex(ValueError,"checkpoint context mismatch"):checkpoint_candidate(p,t,pending_research(PAGES,ROW,"fixture"))
+    def test_checkpoint_key_matches_real_compiler_snapshot(self):
+        # Actual inbox fixture retrieved from staging on 2026-12-10.
+        p={"role":"VISUS","campaign":CAMPAIGN,"revisions":{"csv":"9b226f9038c1c6a14f40c2777661bb910ec05e9f","protocol":"a45b84913c21808b338e1550e6df4f8f7c3000f8","criteria":"25e989ffe04b6878a514804cccbbb66f93fbff38","decisions":"0a5c17bc58a6b905f5f355bfa1022c16a7d857bf"}}
+        t={"gtin":"7896658002120","ticket":"r0001","due":"2026-12-03T20:23:22.147Z","attempt":1,"source_line":25,"tasks":{"NOMEN":{"ticket":"r0001","status":"pending","attempt":1,"previous":None},"VISUS":{"ticket":"r0001","status":"pending","attempt":1,"previous":None}},"last_audit":None}
+        ctx=checkpoint_context(p,t)
+        self.assertEqual(hashlib.sha256(json.dumps(ctx,ensure_ascii=False,separators=(",",":")).encode()).hexdigest(),"5a24bdc6cdf75e28f1a91b0ebbff3b0155f42d86b88cb4eef8b4833c846b10ae")
     def test_handoff_rejects_credentials(self):
         p,t=self.fixture()
         r={"evidence":[{"url":"https://user:password@example.org/page","publisher_group":"test","fact":"Verzenios 100 mg 30 comprimidos","observed_at":NOW}]}
