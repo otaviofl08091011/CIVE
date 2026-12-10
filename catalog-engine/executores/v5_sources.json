@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "status": "discovery_leads_only",
+  "observed_at": "2026-12-10",
+  "notes": "URLs discovered from public indexed pages and existing reports. Re-fetch under access rules; do not count as evidence before actual verification. Explicit source conflicts remain unresolved. Known generic image links are not accepted photos.",
+  "products": {
+    "7894916503761": {
+      "NOMEN": [
+        "https://consultaremedios.com.br/aglucose/100mg-caixa-com-30-comprimidos/p",
+        "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761"
+      ],
+      "VISUS": [
+        "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+        "https://www.saojoaofarmacias.com.br/aglucose-100mg-30-comprimidos-10086432-1/p",
+        "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+        "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+        "https://www.farmacia3000toledo.com.br/produto/p93479"
+      ],
+      "VERITAS": [
+        "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/portarias/2021/port_sutri1111_2021.html",
+        "https://bula.com.br/preco/aglucose-100mg-acarbose-brace-pharma-30-comprimidos-7894916503761",
+        "https://www.saojoaofarmacias.com.br/aglucose-100mg-30-comprimidos-10086432-1/p",
+        "https://www.farmacia3000toledo.com.br/produto/p93479"
+      ],
+      "known_conflict": "Some retail pages associate the same EAN with registration 1356900350083 rather than 1356900350075; verify and do not silently reconcile."
+    },
+    "7896016808197": {
+      "NOMEN": [
+        "https://www.sara.com.br/produto/orencia-125-mg-ml-solucao-injetavel-subcutanea-cartucho-4-seringa-preenchida-de-vidro-transparente-dispositivo-ultrasafe-passive-extensores-de-apoio-bristol-myers-squibb-farmaceutica-ltda-7896016808197"
+      ],
+      "VISUS": [
+        "https://speciality.agillemed.com.br/medicamentos-especiais/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+        "https://agillecorp.com.br/orencia-sc-125mg-x-4-ser-pree-disp-ext",
+        "https://www.drogariavenancio.com.br/orencia-125-mg-ml-solucao-injetavel-4-seringas-preenchidas-vidro-transparente/p",
+        "https://avfarma.com.br/produto/orencia-125-mg-4-seringas-contendo-1-ml-de-solucao-injetavel/"
+      ],
+      "VERITAS": [
+        "https://olhonoremedio.com.br/medicamento/orencia-125-mg-ml-solucao-injetavel-bristol-505113100020505/",
+        "https://www.drogariavenancio.com.br/orencia-125-mg-ml-solucao-injetavel-4-seringas-preenchidas-vidro-transparente/p"
+      ],
+      "known_conflict": "SC vs IV in some third-party descriptions; keep unresolved if route cannot be reconciled."
+    },
+    "7891106000956": {
+      "NOMEN": [
+        "https://www.sara.com.br/produto/baycuten-n-10-mg-g-0443-mg-g-creme-dermatologica-com-40-g-bayer-sa-7891106000956"
+      ],
+      "VISUS": [
+        "https://www.natusfarma.com.br/baycuten-n-bayer-creme-40g-/p",
+        "https://farmacia.aspp.com.br/baycuten-n-creme-dermatologico-40g/375-01",
+        "https://www.drogariavenancio.com.br/baycuten-n-bayer-40g-creme-dermatologico/p",
+        "https://app.farmaciasindependente.com.br/baycuten-n-creme-40g"
+      ],
+      "VERITAS": [
+        "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-77-de-2024.aspx",
+        "https://www.sara.com.br/produto/baycuten-n-10-mg-g-0443-mg-g-creme-dermatologica-com-40-g-bayer-sa-7891106000956",
+        "https://www.drogariavenancio.com.br/baycuten-n-bayer-40g-creme-dermatologico/p"
+      ]
+    }
+  },
+  "observed_generic_assets": [
+    {
+      "url": "https://cdn.sara.com.br/tempProductMedia/brace_tarja_vermelha_380_712_50.webp",
+      "reason": "generic packaging no product identity"
+    },
+    {
+      "url": "https://product-data.raiadrogasil.io/images/14981921.webp",
+      "reason": "generic tablet package"
+    },
+    {
+      "url": "https://back.apppharma.com.br/public/imagem/tarja_vermelha.png",
+      "reason": "generic packaging"
+    },
+    {
+      "url": "https://cr-net-public-staging.s3.amazonaws.com/pharmaceutic_form/5016FD4FB112D70DA411CE31BD772337.ccb8a79d-043e-4325-a93b-085670d14e91",
+      "reason": "generic pill icon"
+    }
+  ]
+}

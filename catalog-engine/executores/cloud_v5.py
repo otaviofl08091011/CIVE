@@ -3,6 +3,7 @@ The reducer alone owns approvals, queue and receipts. One GTIN per invocation.
 """
 import argparse, base64, hashlib, json, os, re, time
 from datetime import datetime, timezone
+from pathlib import Path
 import requests
 import cloud_worker as v4
 from worker import GitHub, ROOT, ROLES, SOURCE_SHA, N_KEYS
@@ -10,6 +11,7 @@ from providers import Search, anchored_evidence, compact, now
 from v5_core import AUTH_PATH, authorization, image_queries, select_candidates, completion_priority, verified_receipt, explicit_restriction
 V_KEYS=("identity_confirmed","actual_visual_inspection","all_visual_checks_pass","rights_verified")
 BRANCH="catalogo-cerebro-v5"
+SEEDS_PATH=Path(__file__).with_name("v5_sources.json")
 class StagingGitHub(GitHub):
     def __init__(self,token):
         super().__init__(token)
@@ -54,6 +56,23 @@ def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
     ev=anchored_evidence(ans,windows)
     strong=v4.evidence_ok(ev,windows,row) and ans.get("independent_sources_confirmed") is True and ans.get("no_unresolved_identity_conflict") is True
     return ans,ev,strong
+def seed_urls(t,role,gh):
+    # Search is optional; earlier evidence and reviewed source URLs are leads, never automatic proof.
+    catalog=json.loads(SEEDS_PATH.read_text(encoding="utf-8"))
+    cfg=catalog.get("products",{}).get(t["gtin"],{})
+    urls=list(cfg.get(role,[]))
+    if role!="VERITAS":
+        for r in ("NOMEN","VISUS"):
+            ref=t["tasks"].get(r,{}).get("previous")
+            if ref:
+                try:
+                    b=gh.read_ref(ref)
+                    urls.extend(x["url"] for x in (b or {}).get("evidence",[]) if isinstance(x.get("url"),str))
+                except (ValueError,KeyError,OSError,requests.RequestException):continue
+    return list(dict.fromkeys(urls))[:20]
+def generic_candidate(url):
+    # Exact known placeholders or explicit placeholder filename; not a licensing check.
+    return bool(re.search(r"brace_tarja_vermelha|/tarja_vermelha\.png|/pharmaceutic_form/|/14981921\.webp|placeholder|no[-_]image",url or "",re.I))
 def candidates(web,pages,row):
     # First extract candidate assets from actual pages; then six configured image searches.
     for p in pages:
@@ -72,8 +91,8 @@ def candidates(web,pages,row):
         except (ValueError,OSError,requests.RequestException):continue
 def base_report(t,role,ev,gates):
     return {"gtin":t["gtin"],"role":role,"ticket":t["ticket"],"attempt":t["attempt"],"observed_at":now(),"execution_mode":"cloud-v5-staging","status":"candidate_confirmed" if all(gates.values()) else "pending_evidence","approved":False,"evidence":ev,"quality_gate":gates,"blockers":[k for k,v in gates.items() if not v],"previous_report":t["tasks"][role].get("previous")}
-def run_nomen(t,row,policy,model,web):
-    pages=v4.research(t,row,"NOMEN",model,web,{})
+def run_nomen(gh,t,row,policy,model,web):
+    pages=v4.research(t,row,"NOMEN",model,web,{},extra_urls=seed_urls(t,"NOMEN",gh))
     gates=dict.fromkeys(N_KEYS,False);ev=[];title=""
     if len({p["publisher_group"] for p in pages})>=2:
         a,ev,strong=checked_answer(model,"NOMEN",row,pages,policy)
@@ -83,7 +102,7 @@ def run_nomen(t,row,policy,model,web):
         gates={k:bool(strong and plausible and a.get(k) is True and all(checks.values())) for k in N_KEYS}
     return {**base_report(t,"NOMEN",ev,gates),"proposed_title":title}
 def run_visus(gh,t,row,policy,model,web):
-    pages=v4.research(t,row,"VISUS",model,web,{})
+    pages=v4.research(t,row,"VISUS",model,web,{},extra_urls=seed_urls(t,"VISUS",gh))
     declaration=gh.get(AUTH_PATH)["body"]
     by_url={p["url"]:p for p in pages}
     def acquire(c):
@@ -101,7 +120,7 @@ def run_visus(gh,t,row,policy,model,web):
     prior=t["tasks"]["VISUS"].get("previous")
     history=gh.read_ref(prior) if prior else {}
     rejected={x["url"] for x in (history or {}).get("candidate_attempts",[]) if x.get("reason") in ("identity_or_visual_evidence_failed","restriction_or_invalid_provenance")}
-    available=(c for c in candidates(web,pages,row) if c["url"] not in rejected)
+    available=(c for c in candidates(web,pages,row) if c["url"] not in rejected and not generic_candidate(c["url"]))
     selected=select_candidates(available,acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
     if not selected["candidate"]:
         observations=v4.pending_research(pages,row,"no_usable_image").get("research_observations",[])
@@ -112,7 +131,7 @@ def run_veritas(gh,t,row,policy,model,web):
     refs=t["peer_report_revision"];peers={r:gh.read_ref(refs[r]) for r in ("NOMEN","VISUS")}
     for r,b in peers.items():
         if b.get("gtin")!=t["gtin"] or b.get("role")!=r:raise ValueError("peer identity mismatch")
-    pages=v4.research(t,row,"VERITAS",model,web,peers)
+    pages=v4.research(t,row,"VERITAS",model,web,peers,extra_urls=seed_urls(t,"VERITAS",gh))
     if len({p["publisher_group"] for p in pages})<2:
         v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(pages));return None
     v=peers["VISUS"];im=None;rights=None
@@ -156,7 +175,7 @@ def execute_role(gh,role,t,p,source,deadline):
     if gh.get(batch_path(t) if role=="VERITAS" else t["report_path"],True) is not None:return True
     row=source[t["gtin"]];model=v4.Gemini(os.environ["GEMINI_API_KEY"]);model.deadline=min(deadline,time.monotonic()+v4.MAX_TICKET_SECONDS)
     web=v4.ResearchWeb();web.deadline=model.deadline
-    if role=="NOMEN":result=run_nomen(t,row,p["policy"],model,web)
+    if role=="NOMEN":result=run_nomen(gh,t,row,p["policy"],model,web)
     elif role=="VISUS":result=run_visus(gh,t,row,p["policy"],model,web)
     else:result=run_veritas(gh,t,row,p["policy"],model,web)
     if result is None:return False
@@ -206,9 +225,9 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--gtin");ap.add_argument("--max-seconds",type=int,default=900);args=ap.parse_args()
     if not 60<=args.max_seconds<=1800:raise ValueError("invalid budget")
     if os.getenv("CIVE_V5_STAGING")!="1" or os.getenv("CIVE_WRITE")!="1" or os.getenv("CIVE_ALLOW_API")!="1" or os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("explicit staging/API opt-in required")
-    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS
+    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br"
     if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING")!="1":raise ValueError("explicit image-processing opt-in required")
-    if os.getenv("CIVE_ALLOW_SEARCH")!="1" or not os.getenv("CIVE_SEARCH_URL"):raise ValueError("configured public HTTPS search endpoint required")
+    if os.getenv("CIVE_ALLOW_SEARCH")=="1" and not os.getenv("CIVE_SEARCH_URL"):raise ValueError("search enabled but endpoint absent")
     gh=StagingGitHub(os.environ["GITHUB_TOKEN"]);source=gh.source()
     if args.gtin and args.gtin not in source:raise ValueError("GTIN outside campaign")
     raise SystemExit(0 if nexus(gh,source,args.gtin,args.max_seconds) else 2)

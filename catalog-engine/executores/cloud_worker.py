@@ -301,13 +301,13 @@ def discover_urls(row):
             log(event="search_unavailable",error=type(exc).__name__)
     return list(dict.fromkeys(results))[:12]
 
-def research(t,row,role,model,web,peers):
+def research(t,row,role,model,web,peers,extra_urls=()):
     used={e.get("url") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
     used={urldefrag(u)[0] for u in used if isinstance(u,str)}
     seen=set(); pages=[]; failures={}; attempts=0; examined=0
-    pending=list(dict.fromkeys(checkpoint_urls(t)+reviewed_urls(row)))
+    pending=list(dict.fromkeys(checkpoint_urls(t)+list(extra_urls)+reviewed_urls(row)))
     # Discovery is lazy: consume existing evidence seeds before paying latency for search.
     searched=False; started=time.monotonic()
     deadline=getattr(web,"deadline",None)

@@ -1,9 +1,17 @@
 """No external calls: exercise V5 actual adapter contracts with synthetic data."""
 import os, unittest, time
 from unittest.mock import Mock,patch
-from cloud_v5 import StagingGitHub, batch_path, execute_role, run_veritas, run_visus, nexus, ROOT, BRANCH
+from cloud_v5 import StagingGitHub, batch_path, execute_role, run_veritas, run_visus, nexus, ROOT, BRANCH, generic_candidate, seed_urls
 G="7896382708480";T={"gtin":G,"round":2,"peer_report_revision":{"NOMEN":{"sha":"a"*40},"VISUS":{"sha":"b"*40}}}
 class Integration(unittest.TestCase):
+    def test_known_generic_candidate(self):
+        self.assertTrue(generic_candidate("https://cdn.sara.com.br/tempProductMedia/brace_tarja_vermelha_380_712_50.webp"))
+        self.assertTrue(generic_candidate("https://back.apppharma.com.br/public/imagem/tarja_vermelha.png"))
+        self.assertFalse(generic_candidate("https://example.invalid/product-specific.webp"))
+    def test_source_manifest_without_search(self):
+        gh=Mock()
+        self.assertTrue(seed_urls({"gtin":"7894916503761","tasks":{}},"VISUS",gh))
+        gh.read_ref.assert_not_called()
     def test_batch_identity_stable(self):
         self.assertEqual(batch_path(T),batch_path(dict(reversed(list(T.items())))))
         self.assertNotEqual(batch_path(T),batch_path({**T,"round":3}))
