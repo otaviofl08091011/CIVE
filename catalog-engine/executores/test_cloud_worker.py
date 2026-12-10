@@ -1,4 +1,4 @@
-import json, os, unittest, requests, time
+import json, os, unittest, requests, time, hashlib
 from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket, checkpoint_urls,
@@ -6,7 +6,8 @@ from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket
                           ModelResponseError, answer_schema, validate_answer, source_excerpt, relevant_link,
                           discover_urls, expand_excerpt, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS,
                           identity_proof, evidence_ok, title_checks, quantity_signature, validate_current_ticket,
-                          pending_research, peer_image_pages, owner_scope, MAX_REQUEST_TEXT_BYTES)
+                          pending_research, peer_image_pages, owner_scope, MAX_REQUEST_TEXT_BYTES,
+                          checkpoint_context, checkpoint_candidate)
 from worker import N_KEYS
 from providers import PublicWeb, Search, public_url
 G="7896382708466"
@@ -326,5 +327,39 @@ class V4ResourceTests(unittest.TestCase):
         manifest["groups"]=[]
         gh.get.side_effect=[{"body":auth},{"sha":"x","body":manifest}]
         self.assertFalse(owner_scope(gh,G))
+
+
+class V4CheckpointTests(unittest.TestCase):
+    def fixture(self,role="NOMEN"):
+        p={"role":role,"campaign":CAMPAIGN,"revisions":{k:"a"*40 for k in ("csv","protocol","criteria","decisions")}}
+        t={"gtin":G,"ticket":"r0001","round":2,"attempt":1,"due":NOW,"source_line":12,
+           "tasks":{role:{"status":"pending","ticket":"r0001"}}}
+        ctx=checkpoint_context(p,t)
+        key=hashlib.sha256(json.dumps(ctx,ensure_ascii=False,separators=(",",":")).encode()).hexdigest()
+        path=f'catalog-engine/piloto-001/agentes/runtime-checkpoints/{role}/{G}/{ctx["ticket"]}/{key}/research.json'
+        t["checkpoint"]={"stage":"not_started","path":path,"context_key":key,"ticket":ctx["ticket"]}
+        return p,t
+    def test_handoff_only_real_observations(self):
+        p,t=self.fixture()
+        result=pending_research(PAGES,ROW,"fixture")
+        handoff=checkpoint_candidate(p,t,result)
+        self.assertEqual(handoff["path"],t["checkpoint"]["path"])
+        self.assertFalse(handoff["body"]["approved"]);self.assertEqual(handoff["body"]["stage"],"research")
+        self.assertEqual(len(handoff["body"]["evidence"]),2)
+        self.assertNotIn("gates",handoff["body"])
+    def test_handoff_no_overwrite_and_no_empty(self):
+        p,t=self.fixture()
+        self.assertIsNone(checkpoint_candidate(p,t,{"evidence":[]}))
+        t["checkpoint"]["stage"]="research_saved"
+        self.assertIsNone(checkpoint_candidate(p,t,pending_research(PAGES,ROW,"fixture")))
+    def test_handoff_binds_audit_round(self):
+        p,t=self.fixture("VERITAS")
+        self.assertEqual(checkpoint_candidate(p,t,pending_research(PAGES,ROW,"fixture"))["body"]["ticket"],"r0002")
+        t["round"]=3
+        with self.assertRaisesRegex(ValueError,"checkpoint context mismatch"):checkpoint_candidate(p,t,pending_research(PAGES,ROW,"fixture"))
+    def test_handoff_rejects_credentials(self):
+        p,t=self.fixture()
+        r={"evidence":[{"url":"https://user:password@example.org/page","publisher_group":"test","fact":"Verzenios 100 mg 30 comprimidos","observed_at":NOW}]}
+        self.assertIsNone(checkpoint_candidate(p,t,r))
 
 if __name__=="__main__":unittest.main()
