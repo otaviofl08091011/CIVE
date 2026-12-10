@@ -66,7 +66,25 @@ export function dispatch(queue,source,now,read){
   if(due&&refs.NOMEN&&refs.VISUS)candidates.VERITAS.push({gtin:g,source_line:index.get(g),due:item.due,retry:seen.VERITAS,round:item.audit_round+1,peer_report_revision:refs,tasks:item.tasks,last_audit:item.last_audit,blockers:item.blockers});
  }
  for(const role of roles)stats.ready[role]=candidates[role].length;
- const near=g=>Object.values(queue.items[g].tasks).filter(t=>t.status==='confirmed').length;
- const select=r=>[...candidates[r]].sort((a,b)=>near(b.gtin)-near(a.gtin)||Number(b.retry)-Number(a.retry)||a.due.localeCompare(b.due)||a.source_line-b.source_line).slice(0,3);
- return {stats,worklist:Object.fromEntries(roles.map(r=>[r,select(r)]))};
+ // V5: align all role worklists to the same top three GTINs. Current candidate gates
+ // prioritize completing a product; only the authoritative reducer may approve.
+ const byGTIN=new Map();
+ for(const r of roles)for(const t of candidates[r]){
+   const x=byGTIN.get(t.gtin)||{gtin:t.gtin,due:t.due,source_line:t.source_line,retry:false,roles:[]};
+   x.roles.push(r);x.retry ||= t.retry;byGTIN.set(t.gtin,x);
+ }
+ function score(x){
+   const i=queue.items[x.gtin];let confirmed=0,validCandidates=0;
+   for(const r of ['NOMEN','VISUS']){
+     const t=i.tasks[r];if(t.status==='confirmed'){confirmed++;continue;}
+     const p=root+'/ciclos/'+x.gtin+'/'+r+'/'+t.ticket+'.json',b=cache.get(p)?.body;
+     const keys=r==='NOMEN'?['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title']:['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','rights_verified'];
+     if(b?.status==='candidate_confirmed'&&keys.every(k=>b.quality_gate?.[k]===true))validCandidates++;
+   }
+   // Fully evidenced audit candidates first, then products with a confirmed component.
+   return 4*confirmed+3*validCandidates+(x.roles.includes('VERITAS')?1:0);
+ }
+ const focus=[...byGTIN.values()].sort((a,b)=>score(b)-score(a)||Number(b.retry)-Number(a.retry)||a.due.localeCompare(b.due)||a.source_line-b.source_line).slice(0,3).map(x=>x.gtin);
+ const rank=new Map(focus.map((g,i)=>[g,i]));
+ return {stats,focus,worklist:Object.fromEntries(roles.map(r=>[r,candidates[r].filter(t=>rank.has(t.gtin)).sort((a,b)=>rank.get(a.gtin)-rank.get(b.gtin))]))};
 }

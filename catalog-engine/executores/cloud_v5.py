@@ -1,7 +1,7 @@
 """V5 cloud executor. V4 remains read-only. Writes only immutable staging reports/batches.
 The reducer alone owns approvals, queue and receipts. One GTIN per invocation.
 """
-import argparse, base64, json, os, re, time, uuid
+import argparse, base64, hashlib, json, os, re, time
 from datetime import datetime, timezone
 import requests
 import cloud_worker as v4
@@ -104,7 +104,8 @@ def run_visus(gh,t,row,policy,model,web):
     available=(c for c in candidates(web,pages,row) if c["url"] not in rejected)
     selected=select_candidates(available,acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
     if not selected["candidate"]:
-        return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":selected["attempts"]}
+        observations=v4.pending_research(pages,row,"no_usable_image").get("research_observations",[])
+        return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":selected["attempts"],"research_observations":observations}
     c,im,a=selected["candidate"],selected["asset"],selected["inspection"]
     return {**base_report(t,"VISUS",a["evidence"],dict.fromkeys(V_KEYS,True)),"image_reference":c["url"],"source_page":c["origin"],"image_sha256":im["sha256"],"dimensions":{"width":im["width"],"height":im["height"]},"rights":selected["rights"],"candidate_attempts":selected["attempts"]}
 def run_veritas(gh,t,row,policy,model,web):
@@ -112,7 +113,8 @@ def run_veritas(gh,t,row,policy,model,web):
     for r,b in peers.items():
         if b.get("gtin")!=t["gtin"] or b.get("role")!=r:raise ValueError("peer identity mismatch")
     pages=v4.research(t,row,"VERITAS",model,web,peers)
-    if len({p["publisher_group"] for p in pages})<2:return None
+    if len({p["publisher_group"] for p in pages})<2:
+        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(pages));return None
     v=peers["VISUS"];im=None;rights=None
     if v.get("image_reference") and v.get("source_page") and v.get("image_sha256"):
         try:
@@ -126,7 +128,10 @@ def run_veritas(gh,t,row,policy,model,web):
                     if rights:im=candidate
         except (ValueError,OSError,requests.RequestException,KeyError):pass
     a,ev,strong=checked_answer(model,"VERITAS",row,pages,policy,peers,im,v.get("image_reference"))
-    if not ev:return None
+    if not strong:
+        # No independent corroboration is not a peer failure. Do not invalidate a valid title.
+        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(ev))
+        return None
     n=peers["NOMEN"];ng={k:bool(strong and a.get("title_confirmed") is True and n.get("quality_gate",{}).get(k) is True) for k in N_KEYS}
     vg={"identity_confirmed":bool(strong and im and a.get("image_confirmed") is True),"actual_visual_inspection":bool(im and a.get("inspected") is True),"all_visual_checks_pass":bool(im and a.get("recognizable") is True),"rights_verified":bool(rights and a.get("scope_conflict") is False)}
     vg={k:bool(val and v.get("quality_gate",{}).get(k) is True) for k,val in vg.items()}
@@ -142,8 +147,13 @@ def current(gh,role,t,source):
     if any(x.get(k)!=t.get(k) for k in keys):raise ValueError("stale research")
     v4.validate_current_ticket(x,role,controls)
     return x
+def batch_path(t):
+    # One immutable decision per current round + peer revisions, even across process restart.
+    identity=json.dumps([t["gtin"],t["round"],t["peer_report_revision"]],sort_keys=True,separators=(",",":"))
+    return ROOT+"/decisoes/batch-v5-"+t["gtin"]+"-r"+str(t["round"])+"-"+hashlib.sha256(identity.encode()).hexdigest()[:20]+".json"
 def execute_role(gh,role,t,p,source,deadline):
     current(gh,role,t,source)
+    if gh.get(batch_path(t) if role=="VERITAS" else t["report_path"],True) is not None:return True
     row=source[t["gtin"]];model=v4.Gemini(os.environ["GEMINI_API_KEY"]);model.deadline=min(deadline,time.monotonic()+v4.MAX_TICKET_SECONDS)
     web=v4.ResearchWeb();web.deadline=model.deadline
     if role=="NOMEN":result=run_nomen(t,row,p["policy"],model,web)
@@ -152,11 +162,11 @@ def execute_role(gh,role,t,p,source,deadline):
     if result is None:return False
     current(gh,role,t,source)
     if role=="VERITAS":
-        name=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S")+"-"+uuid.uuid4().hex[:12]
-        path=ROOT+"/decisoes/batch-v5-"+name+".json"
+        path=batch_path(t)
         body={"version":"0.4.1","role":"VERITAS","created_at":now(),"request_admission":False,"audits":[result]}
     else:path=t["report_path"];body=result
     saved=gh.create(path,body)
+    if not saved and gh.get(path,True) is not None:return True
     v4.log(event="v5_report",role=role,gtin=t["gtin"],saved=saved,usage=model.usage,blockers=result.get("blockers",[]))
     return saved
 def nexus(gh,source,focus=None,max_seconds=900):
