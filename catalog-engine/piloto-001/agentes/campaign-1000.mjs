@@ -81,8 +81,17 @@ export function dispatch(queue,source,now,read){
      const keys=r==='NOMEN'?['brand_confirmed','identity_confirmed','presentation_confirmed','normalized_title']:['identity_confirmed','actual_visual_inspection','all_visual_checks_pass','rights_verified'];
      if(b?.status==='candidate_confirmed'&&keys.every(k=>b.quality_gate?.[k]===true))validCandidates++;
    }
-   // Fully evidenced audit candidates first, then products with a confirmed component.
-   return 4*confirmed+3*validCandidates+(x.roles.includes('VERITAS')?(confirmed+validCandidates===2?3:1):(confirmed+validCandidates>0?2:0));
+   // Preserve the VISUS -> VERITAS handoff for completed V5 no-image research.
+   // This is dispatch priority only: the reducer must still verify the immutable
+   // history and all approval gates. Legacy or technical failures earn no bonus.
+   const vt=i.tasks.VISUS;
+   const current=cache.get(root+'/ciclos/'+x.gtin+'/VISUS/'+vt.ticket+'.json')?.body;
+   const s=current?.search_round;
+   const documented= current?.execution_mode==='cloud-v5-staging'&&current?.image_reference===null&&s?.policy_id==='CIVE-PROVAO-024'&&s.completed===true&&s.outcome==='no_usable_image'&&Array.isArray(s.pages)&&s.pages.length>0;
+   const continuing=i.tasks.NOMEN.status==='confirmed'&&Number.isInteger(i.photo_search?.rounds)&&i.photo_search.rounds>0&&i.photo_search.rounds<5;
+   const handoff=i.tasks.NOMEN.status==='confirmed'&&documented&&x.roles.includes('VERITAS');
+   const priority=handoff?4:continuing?3:0;
+   return 4*confirmed+3*validCandidates+priority+(x.roles.includes('VERITAS')?(confirmed+validCandidates===2?3:1):(confirmed+validCandidates>0?2:0));
  }
  const focus=[...byGTIN.values()].sort((a,b)=>score(b)-score(a)||Number(b.retry)-Number(a.retry)||a.due.localeCompare(b.due)||a.source_line-b.source_line).slice(0,3).map(x=>x.gtin);
  const rank=new Map(focus.map((g,i)=>[g,i]));
