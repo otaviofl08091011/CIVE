@@ -1,12 +1,14 @@
-import json, os, unittest, requests
+import json, os, unittest, requests, time
 from datetime import datetime, timezone, timedelta
 from unittest.mock import Mock, patch
 from cloud_worker import (validate_packet, ReadOnlyGitHub, Gemini, choose_ticket, checkpoint_urls,
                           candidate_image, research, evaluate, CAMPAIGN, SOURCE_SHA, CONTROL,
                           ModelResponseError, answer_schema, validate_answer, source_excerpt, relevant_link,
                           discover_urls, expand_excerpt, ResearchWeb, MAX_PAGE_ATTEMPTS, MAX_IMAGE_ATTEMPTS,
-                          identity_proof, evidence_ok, title_checks, quantity_signature, validate_current_ticket)
+                          identity_proof, evidence_ok, title_checks, quantity_signature, validate_current_ticket,
+                          pending_research, peer_image_pages, owner_scope, MAX_REQUEST_TEXT_BYTES)
 from worker import N_KEYS
+from providers import PublicWeb, Search, public_url
 G="7896382708466"
 ROW={"gtin":G,"brand":"VERZENIOS","manufacturer":"LILLY","source_presentation":"100 MG 30","registration":"1126001990034","raw_title":"VERZENIOS 100 MG"}
 NOW=datetime.now(timezone.utc).isoformat()
@@ -258,5 +260,71 @@ class V4Tests(unittest.TestCase):
         m=Mock();m.ask.return_value={**{k:True for k in N_KEYS},"independent_sources_confirmed":True,"no_unresolved_identity_conflict":True,"proposed_title":"Medicamento Verzenios 150 mg 30 comprimidos","evidence":E}
         result=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
         self.assertFalse(result["gates"]["presentation_confirmed"]);self.assertEqual(result["status"],"pending_evidence")
+
+
+class V4ResourceTests(unittest.TestCase):
+    @patch("cloud_worker.research",return_value=PAGES[:1])
+    def test_single_publisher_skips_model_and_image(self,_):
+        m=Mock();web=Mock();gh=Mock()
+        result=evaluate("VISUS",{"gtin":G},ROW,{"policy":[]},m,web,gh,{})
+        self.assertEqual(result["blockers"],["insufficient_distinct_publishers"])
+        self.assertEqual(result["evidence"],[]);self.assertTrue(result["research_observations"])
+        m.ask.assert_not_called();web.image.assert_not_called();gh.get.assert_not_called()
+    @patch("cloud_worker.research",return_value=PAGES)
+    def test_first_pass_failure_preserves_observations(self,_):
+        m=Mock();m.ask.side_effect=RuntimeError("Gemini HTTP 503")
+        result=evaluate("NOMEN",{"gtin":G},ROW,{"policy":[]},m,Mock(),Mock(),{})
+        self.assertEqual(result["blockers"],["model_unavailable"]);self.assertFalse(result["approved"])
+        self.assertEqual(len(result["research_observations"]),2);self.assertEqual(result["evidence"],[])
+    def test_oversize_model_request_is_not_billed(self):
+        s=Mock();m=Gemini("synthetic",s)
+        with self.assertRaisesRegex(RuntimeError,"text budget"):m.ask("test",{"data":"x"*MAX_REQUEST_TEXT_BYTES})
+        self.assertEqual(m.calls,0);s.post.assert_not_called()
+    def test_expired_ticket_is_not_billed(self):
+        s=Mock();m=Gemini("synthetic",s);m.deadline=time.monotonic()-1
+        with self.assertRaisesRegex(RuntimeError,"deadline"):m.ask("test",{})
+        self.assertEqual(m.calls,0);s.post.assert_not_called()
+    def test_public_web_deadline(self):
+        w=PublicWeb();w.deadline=time.monotonic()-1
+        with self.assertRaises(TimeoutError):w.fetch("https://example.org")
+    @patch.dict(os.environ,{"CIVE_ALLOWED_DOMAINS":"example.org"})
+    @patch("providers.socket.getaddrinfo")
+    def test_off_list_never_resolves_dns(self,dns):
+        with self.assertRaisesRegex(ValueError,"allowlist"):public_url("https://unapproved.example")
+        dns.assert_not_called()
+    @patch("providers.socket.getaddrinfo",return_value=[(2,1,6,"",("127.0.0.1",443))])
+    def test_cloud_search_refuses_private_host(self,_):
+        with self.assertRaisesRegex(ValueError,"non-public"):Search("https://example.org",public_only=True).query("fixture")
+    def test_combination_drug_strengths(self):
+        row={**ROW,"source_presentation":"10 mg/g + 0,443 mg/g CREM × 40 g"}
+        self.assertTrue(title_checks("Verzenios 10 mg/g + 0,443 mg/g Creme 40 g",row)["dose_matches"])
+        self.assertFalse(title_checks("Verzenios 10 mg/g Creme 40 g",row)["dose_matches"])
+    def test_unrelated_publisher_not_corroboration(self):
+        ev=[{"url":PAGES[0]["url"],"publisher_group":"a","fact":PAGES[0]["text"]},{"url":PAGES[1]["url"],"publisher_group":"b","fact":"Unrelated brand 99 mg"}]
+        self.assertFalse(identity_proof(ev,ROW))
+    @patch.dict(os.environ,{"CIVE_ALLOW_IMAGE_PROCESSING":"1"})
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    def test_peer_image_origin_separate_from_text(self,_):
+        image="https://example.org/pack.jpg"
+        origin={**PAGES[0],"images":[image]}
+        web=Mock();web.page.return_value=origin
+        independent=[PAGES[1]]
+        result=peer_image_pages(independent,web,{"VISUS":{"image_reference":image,"evidence":[{"url":origin["url"]}]}},True)
+        self.assertEqual(independent,[PAGES[1]]);self.assertEqual(result,[PAGES[1],origin])
+    @patch.dict(os.environ,{"CIVE_ALLOW_IMAGE_PROCESSING":"1"})
+    @patch("cloud_worker.original_url",side_effect=lambda u:u)
+    def test_peer_origin_attempt_cap(self,_):
+        web=Mock();web.page.side_effect=ValueError("fixture")
+        peers={"VISUS":{"image_reference":"https://example.org/pack.jpg","evidence":[{"url":"https://example.org/"+str(i)} for i in range(10)]}}
+        self.assertEqual(peer_image_pages([],web,peers,True),[]);self.assertEqual(web.page.call_count,3)
+    def test_scope_requires_manifest_membership(self):
+        gh=Mock()
+        auth={"id":"CIVE-AUT-IMAGENS-20261206","campaign":CAMPAIGN,"status":"owner_attests_permission_obtained","scope":{"cohort_manifest":"manifest","manifest_sha":"x","gtins":[G]}}
+        manifest={"campaign":CAMPAIGN,"source_sha":SOURCE_SHA,"groups":[{"products":[{"gtin":G}]}]}
+        gh.get.side_effect=[{"body":auth},{"sha":"x","body":manifest}]
+        self.assertTrue(owner_scope(gh,G))
+        manifest["groups"]=[]
+        gh.get.side_effect=[{"body":auth},{"sha":"x","body":manifest}]
+        self.assertFalse(owner_scope(gh,G))
 
 if __name__=="__main__":unittest.main()
