@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-11T23:26:49.165Z",
+  "generated_at": "2026-12-11T23:44:52.465Z",
   "source_sha": "9b226f9038c1c6a14f40c2777661bb910ec05e9f",
   "measurement": "Unique GTINs with recorded agent reports; all_three means all 3 have recorded a pass, not necessarily approved. resolved requires all gates.",
   "target": 1000,
@@ -14,14 +14,13 @@
   "resolved_without_photo": 0,
   "resolved_photo_unknown": 0,
   "states": {
-    "correcao_visus": 6,
+    "correcao_visus": 7,
     "correcao_ambos": 6,
-    "aguardando_evidencia": 1,
     "novo": 987
   },
   "ready": {
     "NOMEN": 972,
-    "VISUS": 983,
+    "VISUS": 984,
     "VERITAS": 16
   }
 }

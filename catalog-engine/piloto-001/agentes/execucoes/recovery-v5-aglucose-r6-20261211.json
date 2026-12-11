@@ -1,0 +1,136 @@
+{
+  "request_sha": "eb1ff5e2732f2e5835c19d5773c1edb9de2b986e",
+  "request": {
+    "id": "aglucose-r6-20261211",
+    "gtin": "7894916503761",
+    "expected_round": 6,
+    "latest": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0006.json",
+      "sha": "fe4fb64608fc6535799aa1ea76bd097bf76a77f8"
+    },
+    "prior": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0005.json",
+      "sha": "2ce313005923ec4d3273cf5516dfa45512a759ac"
+    },
+    "reason": "Recover unchanged historical NOMEN checkpoint and reschedule after incomplete VISUS research; require fresh final audit; do not count incomplete cycle."
+  },
+  "executed_at": "2026-12-11T23:44:52.463Z",
+  "before": {
+    "state": "aguardando_evidencia",
+    "audit_round": 6,
+    "due": "2026-12-18T23:26:49.157Z",
+    "tasks": {
+      "NOMEN": {
+        "ticket": "r0002",
+        "attempt": 2,
+        "status": "pending",
+        "previous": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+          "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+        },
+        "reason": "Resolve only remaining identity/evidence gates"
+      },
+      "VISUS": {
+        "ticket": "r0007",
+        "attempt": 7,
+        "status": "pending",
+        "previous": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0006.json",
+          "sha": "0fc6d0e0a02e95624f830123f4f106d46ba95e33"
+        },
+        "reason": "Resolve only remaining identity/evidence gates"
+      }
+    },
+    "last_audit": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0006.json",
+      "sha": "fe4fb64608fc6535799aa1ea76bd097bf76a77f8"
+    },
+    "blockers": [
+      {
+        "owner": "NOMEN",
+        "reason": "brand_confirmed,identity_confirmed,presentation_confirmed,normalized_title"
+      },
+      {
+        "owner": "VISUS",
+        "reason": "identity_confirmed,actual_visual_inspection,all_visual_checks_pass,rights_verified"
+      }
+    ],
+    "approved": false,
+    "photo_search": {
+      "rounds": 4,
+      "sites": 8,
+      "tickets": [
+        "r0002",
+        "r0003",
+        "r0004",
+        "r0005"
+      ],
+      "eligible": false
+    }
+  },
+  "after": {
+    "state": "correcao_visus",
+    "audit_round": 6,
+    "due": "2026-12-11T23:44:52.463Z",
+    "tasks": {
+      "NOMEN": {
+        "ticket": "r0001",
+        "attempt": 1,
+        "status": "confirmed",
+        "previous": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+          "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+        }
+      },
+      "VISUS": {
+        "ticket": "r0007",
+        "attempt": 7,
+        "status": "pending",
+        "previous": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0006.json",
+          "sha": "0fc6d0e0a02e95624f830123f4f106d46ba95e33"
+        },
+        "reason": "Resolve only remaining identity/evidence gates"
+      }
+    },
+    "last_audit": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0006.json",
+      "sha": "fe4fb64608fc6535799aa1ea76bd097bf76a77f8"
+    },
+    "blockers": [
+      {
+        "owner": "VISUS",
+        "reason": "identity_confirmed,actual_visual_inspection,all_visual_checks_pass,rights_verified"
+      },
+      {
+        "owner": "VERITAS",
+        "reason": "Reconfirm title in the next independent audit; recovery is not approval."
+      }
+    ],
+    "approved": false,
+    "photo_search": {
+      "rounds": 4,
+      "sites": 8,
+      "tickets": [
+        "r0002",
+        "r0003",
+        "r0004",
+        "r0005"
+      ],
+      "eligible": false
+    },
+    "recovery_checkpoint": {
+      "id": "aglucose-r6-20261211",
+      "prior": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0005.json",
+        "sha": "2ce313005923ec4d3273cf5516dfa45512a759ac"
+      },
+      "latest": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0006.json",
+        "sha": "fe4fb64608fc6535799aa1ea76bd097bf76a77f8"
+      },
+      "restored_at": "2026-12-11T23:44:52.463Z"
+    }
+  },
+  "approved": false
+}
