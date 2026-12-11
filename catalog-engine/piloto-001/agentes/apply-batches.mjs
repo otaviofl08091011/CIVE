@@ -3,6 +3,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {applyDecision,admit,validateBatch,root,roundTicket} from './closed-loop-runtime.mjs';
 import {enrollAll,queueText,dispatch} from './campaign-1000.mjs';
+import {recover} from './recovery-v5.mjs';
 const readFile=p=>fs.readFileSync(p);
 function gitBlob(buf){return createHash('sha1').update(Buffer.from('blob '+buf.length+'\0')).update(buf).digest('hex')}
 function load(p){const b=readFile(p);return {body:JSON.parse(b.toString('utf8').replace(/^\uFEFF/,'')),sha:gitBlob(b)}}
@@ -19,6 +20,17 @@ if(campaign){
  const x=enrollAll(q,source,gitBlob(readFile('catalog-engine/piloto-001/cmed-candidatos.csv')),campaign,new Date().toISOString());
  q=x.queue;
  if(x.admitted.length){q.updated_at=new Date().toISOString();console.log(JSON.stringify({campaign:campaign.id,newly_enrolled:x.admitted.length,total:Object.keys(q.items).length}));}
+}
+// Explicit, single-use staging recovery request. No worker writes the queue.
+const recoveryPath=root+'/supervisao/recovery-v5-aglucose-r6-20261211.json';
+const recoveryReceipt=receiptDir+'/recovery-v5-aglucose-r6-20261211.json';
+if(campaign&&fs.existsSync(recoveryPath)&&!fs.existsSync(recoveryReceipt)){
+ const req=load(recoveryPath),now=new Date().toISOString();
+ const before=q.items[req.body.gtin];
+ const next=recover(before,req.body,load,now);
+ q.items[req.body.gtin]=next;q.updated_at=now;
+ writeNew(recoveryReceipt,{request_sha:req.sha,request:req.body,executed_at:now,before,after:next,approved:false});
+ console.log(JSON.stringify({recovery:req.body.id,gtin:req.body.gtin,approved:false}));
 }
 for(const name of pending){
  const now=new Date().toISOString(), batchRef=load(batchDir+'/'+name),batch=batchRef.body;

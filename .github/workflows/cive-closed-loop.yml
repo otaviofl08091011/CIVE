@@ -64,6 +64,7 @@ jobs:
             git clean -fd -- "$root/execucoes" "$root/ciclos"
             node "$root/state-machine.test.mjs"
             node "$root/v5-reducer.test.mjs"
+            node "$root/recovery-v5.test.mjs"
             node "$root/photo-deferral.test.mjs"
             node "$root/closed-loop-runtime.test.mjs"
             node "$root/campaign-1000.test.mjs"

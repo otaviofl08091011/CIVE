@@ -118,4 +118,26 @@ class ResearchRecovery(unittest.TestCase):
         self.assertEqual(log.call_args.kwargs["approved"],0)
         self.assertEqual(log.call_args.kwargs["roles"],["VERITAS"])
 
+
+class ContinuityRecovery(unittest.TestCase):
+    @patch("cloud_v5.v4.log")
+    @patch("cloud_v5.load_controls")
+    def test_deferred_focus_stops(self,load,log):
+        load.return_value={"queue":{"body":{"items":{G:{"state":"aguardando_evidencia","due":"2099-01-01T00:00:00Z","approved":False}}}}}
+        self.assertFalse(nexus(Mock(),{G:{}},G,900))
+        self.assertEqual(log.call_args.kwargs["event"],"v5_focus_deferred")
+    @patch("cloud_v5.packet",return_value=({},[]))
+    @patch("cloud_v5.load_controls")
+    @patch("cloud_v5.v4.log")
+    def test_no_dispatch_stops(self,log,load,packet):
+        load.return_value={"queue":{"body":{"items":{G:{"approved":False,"audit_round":1}}}}}
+        self.assertFalse(nexus(Mock(),{G:{}},G,900))
+        self.assertEqual(log.call_args.kwargs["event"],"v5_focus_no_work")
+    @patch("cloud_v5.checked_answer",return_value=({"title_confirmed":False},[],True))
+    @patch("cloud_v5.v4.research",return_value=[{"publisher_group":"a"},{"publisher_group":"b"}])
+    def test_inconclusive_title_does_not_create_audit(self,research,answer):
+        gh=Mock();gh.read_ref.side_effect=[{"gtin":G,"role":"NOMEN"},{"gtin":G,"role":"VISUS","image_reference":None}]
+        t={**T,"tasks":{"NOMEN":{"status":"confirmed"}}}
+        self.assertIsNone(run_veritas(gh,t,{},[],Mock(),Mock()))
+
 if __name__=="__main__":unittest.main()

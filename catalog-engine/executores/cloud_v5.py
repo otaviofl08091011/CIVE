@@ -193,6 +193,15 @@ def run_visus(gh,t,row,policy,model,web):
         attempts=selected["attempts"]
         # Actual retrieved pages, not requested URLs. A pure infrastructure/model failure does not count.
         completed=bool(pages) and (not attempts or any(not x.get("reason","").startswith("candidate_error:") for x in attempts))
+        if not completed:
+            v4.log(event="v5_visual_technical_incomplete",gtin=t["gtin"],ticket=t["ticket"],pages=len(pages),attempts=len(attempts))
+            return None
+        from urllib.parse import urlsplit
+        def page_key(u):
+            p=urlsplit(u);return (p.scheme,p.netloc,p.path)
+        if not any(page_key(p["url"]) not in {page_key(u) for u in past_pages} for p in pages):
+            v4.log(event="v5_visual_no_new_page",gtin=t["gtin"],ticket=t["ticket"])
+            return None
         search_round={"policy_id":"CIVE-PROVAO-024","outcome":"no_usable_image","completed":completed,"pages":[{"url":p["url"],"publisher_group":p["publisher_group"],"observed_at":p["observed_at"],"text_sha256":hashlib.sha256(p["text"].encode()).hexdigest()} for p in pages[:20]]}
         return {**base_report(t,"VISUS",[],dict.fromkeys(V_KEYS,False)),"image_reference":None,"candidate_attempts":attempts,"research_observations":observations,"search_round":search_round}
     c,im,a=selected["candidate"],selected["asset"],selected["inspection"]
@@ -221,7 +230,13 @@ def run_veritas(gh,t,row,policy,model,web):
         # No independent corroboration is not a peer failure. Do not invalidate a valid title.
         v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(ev))
         return None
-    n=peers["NOMEN"];ng={k:bool(strong and a.get("title_confirmed") is True and n.get("quality_gate",{}).get(k) is True) for k in N_KEYS}
+    n=peers["NOMEN"]
+    if t.get("tasks",{}).get("NOMEN",{}).get("status")=="confirmed" and a.get("title_confirmed") is not True:
+        # An inconclusive model answer is not evidence of a new title error.
+        # Do not approve, or invalidate a confirmed peer; route to audit retry.
+        v4.log(event="v5_title_reconfirmation_required",gtin=t["gtin"],round=t["round"])
+        return None
+    ng={k:bool(strong and a.get("title_confirmed") is True and n.get("quality_gate",{}).get(k) is True) for k in N_KEYS}
     vg={"identity_confirmed":bool(strong and im and a.get("image_confirmed") is True),"actual_visual_inspection":bool(im and a.get("inspected") is True),"all_visual_checks_pass":bool(im and a.get("recognizable") is True),"rights_verified":bool(rights and a.get("scope_conflict") is False)}
     vg={k:bool(val and v.get("quality_gate",{}).get(k) is True) for k,val in vg.items()}
     history=photo_search_history(gh,t["gtin"],v) if v.get("image_reference","missing") is None else {"eligible":False}
@@ -265,7 +280,7 @@ def execute_role(gh,role,t,p,source,deadline,budget=None):
 def nexus(gh,source,focus=None,max_seconds=900):
     deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();attempted={};selected=focus;baseline=None
     budget=Budget(int(os.getenv("CIVE_MAX_MODEL_CALLS","12")))
-    Search.reset_execution();invalid_controls=0
+    Search.reset_execution();invalid_controls=0;last_write=None
     while time.monotonic()<deadline-20:
         controls=load_controls(gh);q=controls["queue"]["body"];choices=[]
         if selected and q["items"].get(selected,{}).get("approved"):
@@ -274,6 +289,11 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if baseline is not None and item["audit_round"]>baseline and receipt and verified_receipt(item,receipt["body"],selected,item["audit_round"],batch["sha"]):
                 v4.log(event="approved_verified",gtin=selected,elapsed_seconds=round(time.monotonic()-started,2),audit=item["last_audit"]);return True
             if baseline is None:raise ValueError("already approved before execution")
+        if selected and not q["items"].get(selected,{}).get("approved"):
+            item=q["items"].get(selected,{})
+            if item.get("state")=="aguardando_evidencia" and item.get("due") and v4.age(item["due"])<0:
+                v4.log(event="v5_focus_deferred",gtin=selected,due=item["due"],approved=0)
+                return False
         try:
             for role in ("VERITAS","VISUS","NOMEN"):
                 p,tasks=packet(gh,role,controls,source)
@@ -301,12 +321,16 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if count>=2 or (count and time.monotonic()-last<60):continue
             attempted[key]=(count+1,time.monotonic())
             try:
-                task={**t,"_discovery_variant":count} if role=="VERITAS" else t
-                if execute_role(gh,role,task,p,source,deadline,budget):done.add(key);progressed=True;break
+                task={**t,"_discovery_variant":count} if role=="VERITAS" else ({**t,"_discovery_variant":t.get("attempt",1)+count} if role=="VISUS" and count else t)
+                if execute_role(gh,role,task,p,source,deadline,budget):
+                    done.add(key);progressed=True;last_write=time.monotonic();break
             except (ValueError,OSError,requests.RequestException,RuntimeError) as exc:
                 v4.log(event="v5_role_retry",role=role,gtin=selected,error=type(exc).__name__)
         if not progressed:
             active=[(role,selected,t.get("ticket"),t.get("round")) for role,t,p in choices if t["gtin"]==selected]
+            if selected and (not active or all(k in done for k in active)) and (last_write is None or time.monotonic()-last_write>=90):
+                v4.log(event="v5_focus_no_work",gtin=selected,approved=0)
+                return False
             if active and all(k not in done and attempted.get(k,(0,0))[0]>=2 for k in active):
                 v4.log(event="v5_attempts_exhausted",gtin=selected,roles=sorted({k[0] for k in active}),approved=0,usage=budget.usage_by_model);return False
             time.sleep(10)

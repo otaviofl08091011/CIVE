@@ -1,0 +1,14 @@
+{
+  "id": "aglucose-r6-20261211",
+  "gtin": "7894916503761",
+  "expected_round": 6,
+  "latest": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0006.json",
+    "sha": "fe4fb64608fc6535799aa1ea76bd097bf76a77f8"
+  },
+  "prior": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0005.json",
+    "sha": "2ce313005923ec4d3273cf5516dfa45512a759ac"
+  },
+  "reason": "Recover unchanged historical NOMEN checkpoint and reschedule after incomplete VISUS research; require fresh final audit; do not count incomplete cycle."
+}
