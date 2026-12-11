@@ -1,0 +1,24 @@
+{
+  "version": "0.4.1",
+  "batch": "batch-v5-7894916503761-r2-ecb5a5b07e762db8fd6a.json",
+  "batch_sha": "1f024cf50fe3aa82f83f6902d53a6e0f390adc27",
+  "executed_at": "2026-12-11T22:56:57.039Z",
+  "applied": [
+    {
+      "gtin": "7894916503761",
+      "state": "correcao_visus",
+      "approved": false,
+      "photo_status": null,
+      "audit": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0002.json",
+        "sha": "6bf1174853a8882c8e31cca07d6f9c757ec9b388"
+      },
+      "tickets": {
+        "NOMEN": "r0001",
+        "VISUS": "r0003"
+      }
+    }
+  ],
+  "rejected": [],
+  "admitted": []
+}
