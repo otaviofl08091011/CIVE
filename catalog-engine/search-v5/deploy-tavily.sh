@@ -11,15 +11,23 @@ cd "$(dirname "$0")/../.."
 gcloud run jobs describe "$JOB" --project="$PROJECT" --region="$REGION" --format='value(metadata.name)'
 gcloud run jobs executions list --job="$JOB" --project="$PROJECT" --region="$REGION" --format=json | python3 -c 'import json,sys; sys.exit(1) if any(not x.get("status",{}).get("completionTime") for x in json.load(sys.stdin)) else None'
 # No credentials enter git, build args, terminal history, or logs.
-read -rsp "Cole a NOVA chave Tavily (entrada oculta): " KEY </dev/tty
-echo
-[[ "$KEY" == tvly-* ]] || { unset KEY; echo "Chave inválida"; exit 1; }
-if gcloud secrets describe "$SECRET" --project="$PROJECT" >/dev/null 2>&1; then
-  printf '%s' "$KEY" | gcloud secrets versions add "$SECRET" --project="$PROJECT" --data-file=-
+if [[ "${CIVE_USE_EXISTING_SECRET:-0}" == 1 ]]; then
+  # Mobile-friendly: never read or display the secret payload.
+  gcloud secrets describe "$SECRET" --project="$PROJECT" --format='value(name)' >/dev/null
+  STATE="$(gcloud secrets versions describe latest --secret="$SECRET" --project="$PROJECT" --format='value(state)')"
+  [[ "$STATE" == ENABLED ]] || { echo "Cadastre uma versão habilitada de TAVILY_API_KEY no Secret Manager."; exit 1; }
+  echo "Secret existente confirmado; nenhum valor lido."
 else
-  printf '%s' "$KEY" | gcloud secrets create "$SECRET" --project="$PROJECT" --replication-policy=automatic --data-file=-
+  read -rsp "Cole a NOVA chave Tavily (entrada oculta): " KEY </dev/tty
+  echo
+  [[ "$KEY" == tvly-* ]] || { unset KEY; echo "Chave inválida"; exit 1; }
+  if gcloud secrets describe "$SECRET" --project="$PROJECT" >/dev/null 2>&1; then
+    printf '%s' "$KEY" | gcloud secrets versions add "$SECRET" --project="$PROJECT" --data-file=-
+  else
+    printf '%s' "$KEY" | gcloud secrets create "$SECRET" --project="$PROJECT" --replication-policy=automatic --data-file=-
+  fi
+  unset KEY
 fi
-unset KEY
 gcloud secrets add-iam-policy-binding "$SECRET" --project="$PROJECT" --member="serviceAccount:$SA" --role=roles/secretmanager.secretAccessor --quiet >/dev/null
 TAG="tavily-$(git rev-parse --short=12 HEAD)-$(date -u +%Y%m%d%H%M%S)"
 REPO="$REGION-docker.pkg.dev/$PROJECT/cive-runtime/cive-catalog-v5"
