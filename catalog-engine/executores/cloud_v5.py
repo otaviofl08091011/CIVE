@@ -100,7 +100,15 @@ def candidates(web,pages,row,attempt=1):
         if time.monotonic()>web.deadline-20:break
         try:
             for hit in search.query(query,images=True):
-                yield {"url":hit.get("img_src") or hit.get("image"),"origin":hit.get("url")}
+                asset=hit.get("img_src") or hit.get("image")
+                if asset:yield {"url":asset,"origin":hit.get("url")}
+                elif os.getenv("CIVE_SEARCH_PROVIDER")=="tavily":
+                    try:
+                        p=web.page(v4.original_url(hit["url"]))
+                        if v4.restricted_image_page(p):continue
+                        links=[x["url"] for x in p.get("img_links",[]) if v4.relevant_link(x,row)]
+                        for u in list(dict.fromkeys(links+p.get("images",[])))[:4]:yield {"url":u,"origin":p["url"]}
+                    except (ValueError,OSError,requests.RequestException,KeyError):continue
         except (ValueError,OSError,requests.RequestException):continue
 def base_report(t,role,ev,gates):
     return {"gtin":t["gtin"],"role":role,"ticket":t["ticket"],"attempt":t["attempt"],"observed_at":now(),"execution_mode":"cloud-v5-staging","status":"candidate_confirmed" if all(gates.values()) else "pending_evidence","approved":False,"evidence":ev,"quality_gate":gates,"blockers":[k for k,v in gates.items() if not v],"previous_report":t["tasks"][role].get("previous")}
@@ -291,7 +299,14 @@ def nexus(gh,source,focus=None,max_seconds=900):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--gtin");ap.add_argument("--search-smoke",action="store_true");ap.add_argument("--max-seconds",type=int,default=900);args=ap.parse_args()
     if args.search_smoke:
-        if os.getenv("CIVE_ALLOW_SEARCH")!="1" or os.getenv("CIVE_SEARCH_AUTH")!="cloud_run":raise ValueError("authenticated search not enabled")
+        if os.getenv("CIVE_ALLOW_SEARCH")!="1":raise ValueError("search not enabled")
+        if os.getenv("CIVE_SEARCH_PROVIDER")=="tavily":
+            from tavily_v5 import TavilySearch
+            TavilySearch.reset()
+            data=TavilySearch.fetch('"Aglucose" 100 mg 30 comprimidos embalagem 7894916503761')
+            v4.log(event="v5_tavily_smoke",general_results=len(data["pages"]),linked_image_results=len(data["images"]),unlinked_image_results=data["unlinked_image_count"],writes=False,model_calls=0)
+            raise SystemExit(0 if data["pages"] and (data["images"] or data["unlinked_image_count"]) else 3)
+        if os.getenv("CIVE_SEARCH_AUTH")!="cloud_run":raise ValueError("authenticated search not enabled")
         Search.reset_execution();provider=Search(os.environ["CIVE_SEARCH_URL"],public_only=True)
         general=provider.query('"7894916503761" Aglucose');images=provider.query('"Aglucose" embalagem',images=True)
         v4.log(event="v5_search_smoke",general_results=len(general),image_results=len(images),writes=False,model_calls=0)

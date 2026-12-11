@@ -86,10 +86,16 @@ class PublicWeb:
 class Search:
     _cache={};_requests=0
     @classmethod
-    def reset_execution(cls):cls._cache.clear();cls._requests=0
+    def reset_execution(cls):
+        cls._cache.clear();cls._requests=0
+        from tavily_v5 import TavilySearch
+        TavilySearch.reset()
     def __init__(self,url,public_only=False):
         self.url=url.rstrip("/"); self.public_only=public_only
     def query(self,q,images=False):
+        if self.public_only and os.getenv("CIVE_SEARCH_PROVIDER")=="tavily":
+            from tavily_v5 import TavilySearch
+            return TavilySearch.query(q,images)
         authenticated=self.public_only and os.getenv("CIVE_SEARCH_AUTH")=="cloud_run"
         cache_key=(self.url,q,images)
         if authenticated and cache_key in self._cache:return self._cache[cache_key]
