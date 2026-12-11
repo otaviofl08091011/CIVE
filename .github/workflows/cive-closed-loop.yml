@@ -5,6 +5,8 @@ on:
     branches: [catalogo-cerebro-v5]
     paths:
       - 'catalog-engine/executores/**'
+      - 'catalog-engine/search-v5/**'
+      - 'catalog-engine/PROVAO-026.md'
       - 'catalog-engine/piloto-001/agentes/decisoes/**'
       - 'catalog-engine/piloto-001/agentes/ciclos/**'
       - 'catalog-engine/piloto-001/agentes/campaign-1000*.mjs'
@@ -37,6 +39,8 @@ jobs:
         with:
           ref: catalogo-cerebro-v5
           fetch-depth: 1
+      - name: Validate search deployment syntax
+        run: bash -n catalog-engine/search-v5/deploy-026.sh
       - name: V5 core and legacy regression tests
         working-directory: catalog-engine/executores
         run: |
