@@ -60,4 +60,45 @@ class TestAdaptive(unittest.TestCase):
         Search._requests=12
         with patch.dict(os.environ,{"CIVE_SEARCH_AUTH":"cloud_run"}):
             with self.assertRaisesRegex(ValueError,"budget"):Search("https://fixture.run.app",True).query("fixture")
+
+    def test_flash_generation_budget_and_low_thinking(self):
+        m=AdaptiveGemini("fake",Budget());m.escalate("fixture")
+        self.assertEqual(m.generation_config(),{"maxOutputTokens":6144,"thinkingConfig":{"thinkingLevel":"LOW","includeThoughts":False}})
+        m.model=m.base_model
+        self.assertEqual(m.generation_config()["maxOutputTokens"],2048)
+    def test_actual_payload_and_truncated_recovery(self):
+        from cloud_worker import ModelResponseError
+        s=Mock();first=Mock(status_code=200);second=Mock(status_code=200)
+        first.json.return_value={"candidates":[{"finishReason":"MAX_TOKENS","content":{"parts":[{"text":'{"ok":'}]}}],"usageMetadata":{"thoughtsTokenCount":6000,"candidatesTokenCount":10,"totalTokenCount":7000}}
+        second.json.return_value={"candidates":[{"finishReason":"STOP","content":{"parts":[{"text":'{"ok":true}'}]}}],"usageMetadata":{"thoughtsTokenCount":200,"candidatesTokenCount":10,"totalTokenCount":1000}}
+        s.post.side_effect=[first,second]
+        b=Budget(2);m=AdaptiveGemini("fake",b,s);m.escalate("fixture")
+        self.assertEqual(m.ask("test",{}),{"ok":True})
+        cfg=[c.kwargs["json"]["generationConfig"] for c in s.post.call_args_list]
+        self.assertEqual([x["maxOutputTokens"] for x in cfg],[6144,8192])
+        self.assertTrue(all(x["thinkingConfig"]["thinkingLevel"]=="LOW" for x in cfg))
+        self.assertEqual(b.calls,2);self.assertEqual(b.usage_by_model[FLASH]["thoughtsTokenCount"],6200)
+        self.assertTrue(m.format_retry_used);self.assertEqual(m.flash_output_cap,6144)
+    def test_truncated_without_budget_fails_closed(self):
+        from cloud_worker import ModelResponseError
+        s=Mock();s.post.return_value.status_code=200
+        s.post.return_value.json.return_value={"candidates":[{"finishReason":"MAX_TOKENS","content":{"parts":[{"text":'{"ok":true}'}]}}]}
+        b=Budget(1);m=AdaptiveGemini("fake",b,s);m.escalate("fixture")
+        with self.assertRaisesRegex(ModelResponseError,"response_max_tokens"):m.ask("test",{})
+        self.assertEqual(s.post.call_count,1)
+    def test_safety_response_is_not_retried(self):
+        from cloud_worker import ModelResponseError
+        s=Mock();s.post.return_value.status_code=200
+        s.post.return_value.json.return_value={"candidates":[{"finishReason":"SAFETY"}]}
+        m=AdaptiveGemini("fake",Budget(),s);m.escalate("fixture")
+        with self.assertRaisesRegex(ModelResponseError,"response_not_complete"):m.ask("test",{})
+        self.assertEqual(s.post.call_count,1)
+    def test_repeat_truncation_stays_unresolved(self):
+        from cloud_worker import ModelResponseError
+        s=Mock();s.post.return_value.status_code=200
+        s.post.return_value.json.return_value={"candidates":[{"finishReason":"MAX_TOKENS"}]}
+        m=AdaptiveGemini("fake",Budget(),s);m.escalate("fixture")
+        with self.assertRaisesRegex(ModelResponseError,"response_max_tokens"):m.ask("test",{})
+        self.assertEqual(s.post.call_count,2)
+
 if __name__=="__main__":unittest.main()

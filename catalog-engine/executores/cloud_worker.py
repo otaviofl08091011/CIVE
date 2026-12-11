@@ -128,13 +128,15 @@ class Gemini:
         self.deadline=time.monotonic()+MAX_TICKET_SECONDS
         self.usage={"promptTokenCount":0,"candidatesTokenCount":0,"totalTokenCount":0}
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}",self.model):raise ValueError("bad model")
+    def generation_config(self):
+        return {"temperature":0,"maxOutputTokens":2048}
     def call(self,parts,instruction,schema=None):
         if self.calls>=getattr(self,"call_limit",MAX_CALLS):raise RuntimeError("model call cap reached")
         if sum(len(p.get("text","").encode("utf-8")) for p in parts)+len(instruction.encode("utf-8"))>MAX_REQUEST_TEXT_BYTES:
             raise RuntimeError("model text budget exceeded")
         payload={"systemInstruction":{"parts":[{"text":instruction}]},
                  "contents":[{"role":"user","parts":parts}],
-                 "generationConfig":{"temperature":0,"maxOutputTokens":2048}}
+                 "generationConfig":self.generation_config()}
         payload["generationConfig"]["responseMimeType"]="application/json"
         if schema is not None:payload["generationConfig"]["responseJsonSchema"]=schema
         for attempt in range(2):

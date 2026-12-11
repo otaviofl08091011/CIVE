@@ -23,6 +23,31 @@ class AdaptiveGemini(v4.Gemini):
         self.enabled=os.getenv("CIVE_ALLOW_ESCALATION")=="1" and os.getenv("CIVE_QUOTA_REVIEWED")=="1"
         self.escalated=False
         self.trace=[]
+        self.usage["thoughtsTokenCount"]=0
+        self.flash_output_cap=6144
+        self.format_retry_used=False
+    def generation_config(self):
+        if self.model==FLASH:
+            return {"maxOutputTokens":self.flash_output_cap,"thinkingConfig":{"thinkingLevel":"LOW","includeThoughts":False}}
+        return super().generation_config()
+    def ask(self,instruction,data,image=None,role=None):
+        try:
+            return super().ask(instruction,data,image,role)
+        except v4.ModelResponseError as exc:
+            # Exception text is a fixed code emitted by our parser, not model content.
+            v4.log(event="v5_model_response_rejected",role=role,model=self.model,reason=str(exc),calls=self.calls)
+            if str(exc)!="response_max_tokens" or self.model!=FLASH or self.format_retry_used or self.budget.stop_reason or self.budget.remaining()<1 or self.calls>=v4.MAX_CALLS or self.deadline-time.monotonic()<35:
+                raise
+            # One bounded same-model recovery, inside existing role/execution caps.
+            # A partial JSON is never accepted or repaired into an approval.
+            self.format_retry_used=True;self.flash_output_cap=8192
+            v4.log(event="v5_model_format_retry",role=role,model=self.model,reason="response_max_tokens",max_output_tokens=self.flash_output_cap)
+            try:
+                return super().ask(instruction+" Return a concise complete JSON object; use short literal evidence quotes and a brief reason.",data,image,role)
+            except v4.ModelResponseError as retry_exc:
+                v4.log(event="v5_model_response_rejected",role=role,model=self.model,reason=str(retry_exc),calls=self.calls)
+                raise
+            finally:self.flash_output_cap=6144
     def call(self,parts,instruction,schema=None):
         self.budget.check()
         self.call_limit=min(v4.MAX_CALLS,self.calls+self.budget.remaining())
