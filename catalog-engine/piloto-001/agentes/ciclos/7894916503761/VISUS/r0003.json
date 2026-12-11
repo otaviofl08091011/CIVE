@@ -1,0 +1,152 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0003",
+  "attempt": 3,
+  "observed_at": "2026-12-11T22:57:50.665402+00:00",
+  "execution_mode": "cloud-v5-staging",
+  "status": "pending_evidence",
+  "approved": false,
+  "evidence": [],
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "identity_confirmed",
+    "actual_visual_inspection",
+    "all_visual_checks_pass",
+    "rights_verified"
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0002.json",
+    "sha": "64ade8d8958ef762b9dc788eb523608534708bf4"
+  },
+  "image_reference": null,
+  "candidate_attempts": [
+    {
+      "url": "https://bula.com.br/assets/images/thumbnail.png",
+      "origin": "https://bula.com.br/aglucose",
+      "sha256": "f5fb99d48d5438f05244a83590c2098210e3e8f6b5ccd123156371cb059c5645",
+      "reason": "identity_or_visual_evidence_failed"
+    },
+    {
+      "url": "https://drogariasp.vteximg.com.br/arquivos/ids/956016-500-500/de-referencia-tarja-vermelha-em-comprimido-sao-paulo.jpg?v=638298010804430000",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogariasp.vteximg.com.br/arquivos/ids/956016-55-55/de-referencia-tarja-vermelha-em-comprimido-sao-paulo.jpg?v=638298010804430000",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://storage.googleapis.com/retailon-publico/total/produtos/img-tarja-vermelha.png",
+      "origin": "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://storage.googleapis.com/retailon-publico/ultramedpopular/produtos/vermelha_padrao_500x500.webp",
+      "origin": "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://res11.bulas.med.br/v/0.2.133/_imgs/bulas/bulas-med-br-logo.png",
+      "origin": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1418385/aglucose.htm",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://res11.bulas.med.br/v/0.2.133/_imgs/bulas/search-32-w.png",
+      "origin": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1418385/aglucose.htm",
+      "reason": "candidate_error:ValueError"
+    }
+  ],
+  "research_observations": [
+    {
+      "url": "https://bula.com.br/aglucose",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose: para que serve e como usar | Bula Categorias Perguntas 0 Carrinho Buscar... Bula Aglucose Comparando preços nas farmácias… Hoje a partir de em Comparar todas → Princípio ativo: Acarbose Classe Terapêutica: Anti",
+      "observed_at": "2026-12-11T22:57:24.786339+00:00"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-50mg-com-30-comprimidos-brace-pharma-7894916503754",
+      "publisher_group": "sara.com.br",
+      "fact": "Bula | Aglucose 50mg com 30 comprimidos Brace Pharma Aglucose 50mg com 30 comprimidos Brace Pharma Informações detalhadas do produto Aglucose 50mg com 30 comprimidos Brace Pharma Visualizar Bula Princípio Ativo: Acarbose 50mg c",
+      "observed_at": "2026-12-11T22:57:29.722260+00:00"
+    },
+    {
+      "url": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+      "publisher_group": "drogariasaopaulo.com.br",
+      "fact": "Aglucose Acarbose 50mg 30 comprimidos - Drogaria Sao Paulo Drogaria São Paulo Ir direto para a home Navegue pela página Ir direto para o conteúdo Ir direto para a busca Ir direto para a conta Ir direto para a ajuda Ir di",
+      "observed_at": "2026-12-11T22:57:32.429775+00:00"
+    },
+    {
+      "url": "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+      "publisher_group": "redetotalfarma.com.br",
+      "fact": "dicamentos Especiais Ver todos Antibióticos Anticoncepcionais Com Prescrição Sem Prescrição (MIP) Uso Contínuo Controlados (venda na loja) AGLUCOSE 100MG 30CPR Sem avaliações EAN: 7894916503761 Código: 001824 brace-pharma Quantidade 1 Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Sobre o produto Detalhes Ficha Técnica Detalhes Ficha Técnica Buscar Descri",
+      "observed_at": "2026-12-11T22:57:40.206496+00:00"
+    },
+    {
+      "url": "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+      "publisher_group": "ultramedpopular.com.br",
+      "fact": "sas Lojas Nossa História Insira o endereço × Usar minha localização Insira o CEP Buscar Definir como endereço padrão Cancelar Continuar AGLUCOSE 100MG C/30CP * Sem avaliações EAN: 7894916503761 Código: 23285 ems Quantidade 1 Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Sobre o produto Detalhes Ficha Técnica Detalhes Ficha Técnica Descrição do Produto AG",
+      "observed_at": "2026-12-11T22:57:44.624291+00:00"
+    }
+  ],
+  "search_round": {
+    "policy_id": "CIVE-PROVAO-024",
+    "outcome": "no_usable_image",
+    "completed": true,
+    "pages": [
+      {
+        "url": "https://bula.com.br/aglucose",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T22:57:24.786339+00:00",
+        "text_sha256": "bb9251f17af0e7e6a056a8d09c5bba9cfc3822e077ffcfc996119264f02dbc93"
+      },
+      {
+        "url": "https://www.sara.com.br/produto/aglucose-50mg-com-30-comprimidos-brace-pharma-7894916503754",
+        "publisher_group": "sara.com.br",
+        "observed_at": "2026-12-11T22:57:29.722260+00:00",
+        "text_sha256": "70b35d50303112d2ba18156f66070b5af701d3d3223c0417840ecbb25033b6ba"
+      },
+      {
+        "url": "https://www.drogariasaopaulo.com.br/aglucose-50mg-ems-30-comprimidos/p",
+        "publisher_group": "drogariasaopaulo.com.br",
+        "observed_at": "2026-12-11T22:57:32.429775+00:00",
+        "text_sha256": "e34cde0777496183a346234dc678849001f66df07e9133b8b6e2ead0d9b17f2f"
+      },
+      {
+        "url": "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+        "publisher_group": "redetotalfarma.com.br",
+        "observed_at": "2026-12-11T22:57:40.206496+00:00",
+        "text_sha256": "9a1a63df27a5f68f16750e56e16febf522d4082eda5d9aa92eaddade25f3aa9a"
+      },
+      {
+        "url": "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+        "publisher_group": "ultramedpopular.com.br",
+        "observed_at": "2026-12-11T22:57:44.624291+00:00",
+        "text_sha256": "8e4e2b06f22265ebc1ef86a24a5e9134195d7ea249288d6a3640b06d9a8c5211"
+      }
+    ]
+  },
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 9309,
+        "candidatesTokenCount": 581,
+        "totalTokenCount": 9890,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ]
+}
