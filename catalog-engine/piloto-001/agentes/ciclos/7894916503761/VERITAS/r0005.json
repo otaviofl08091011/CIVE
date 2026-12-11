@@ -1,0 +1,89 @@
+{
+  "gtin": "7894916503761",
+  "round": 5,
+  "observed_at": "2026-12-11T23:21:20.968450+00:00",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+      "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0005.json",
+      "sha": "d7855c69a408c6ef1471555a75fb36f9a2d2cb35"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+      "publisher_group": "redetotalfarma.com.br",
+      "fact": "AGLUCOSE 100MG 30CPR Sem avaliações EAN: 7894916503761",
+      "observed_at": "2026-12-11T23:20:15.829645+00:00"
+    },
+    {
+      "url": "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+      "publisher_group": "ultramedpopular.com.br",
+      "fact": "AGLUCOSE 100MG C/30CP * Sem avaliações EAN: 7894916503761",
+      "observed_at": "2026-12-11T23:20:20.212843+00:00"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "rights_verified": false
+    }
+  },
+  "blockers": [
+    {
+      "owner": "VISUS",
+      "reason": "identity_confirmed,actual_visual_inspection,all_visual_checks_pass,rights_verified"
+    }
+  ],
+  "actions": {
+    "NOMEN": "Resolve only remaining identity/evidence gates",
+    "VISUS": "Resolve only remaining identity/evidence gates"
+  },
+  "audit_confirmed": false,
+  "photo_deferred": false,
+  "photo_search_verified": false,
+  "execution_mode": "github-actions-reducer",
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 10403,
+        "candidatesTokenCount": 248,
+        "totalTokenCount": 10651,
+        "thoughtsTokenCount": 0
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 10415,
+        "candidatesTokenCount": 480,
+        "totalTokenCount": 10895,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0005",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-v5-7894916503761-r5-4faea9a119b2672b5229.json",
+    "sha": "adf7233392daf33c2d20c3e709ad9584922db96c"
+  }
+}
