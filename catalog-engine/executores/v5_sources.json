@@ -1,8 +1,8 @@
 {
   "version": 1,
   "status": "discovery_leads_only",
-  "observed_at": "2026-12-10",
-  "notes": "URLs discovered from public indexed pages and existing reports. Re-fetch under access rules; do not count as evidence before actual verification. Explicit source conflicts remain unresolved. Known generic image links are not accepted photos.",
+  "observed_at": "2026-12-11",
+  "notes": "URLs discovered from public indexed pages and existing reports. Re-fetch under access rules; do not count as evidence before actual verification. Explicit source conflicts remain unresolved. Known generic image links are not accepted photos. Additional Aglucose leads 2026-12-11: exact EAN publicly indexed by SEFAZ SP, Drogaria Total, UltraMed, Sara and App Pharma. These are discovery leads, not cloud retrieval or independent confirmation. Actual access, identity, upstream publisher relationships and conflicts must still be checked.",
   "products": {
     "7894916503761": {
       "NOMEN": [
@@ -14,9 +14,19 @@
         "https://www.saojoaofarmacias.com.br/aglucose-100mg-30-comprimidos-10086432-1/p",
         "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
         "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
-        "https://www.farmacia3000toledo.com.br/produto/p93479"
+        "https://www.farmacia3000toledo.com.br/produto/p93479",
+        "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+        "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+        "https://apppharma.com.br/produto/aglucose-mg-com-comprimidos-18724"
       ],
       "VERITAS": [
+        "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+        "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+        "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-69-de-2025.aspx",
+        "https://apppharma.com.br/produto/aglucose-mg-com-comprimidos-18724",
+        "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+        "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+        "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
         "https://www.fazenda.mg.gov.br/empresas/legislacao_tributaria/portarias/2021/port_sutri1111_2021.html",
         "https://bula.com.br/preco/aglucose-100mg-acarbose-brace-pharma-30-comprimidos-7894916503761",
         "https://www.saojoaofarmacias.com.br/aglucose-100mg-30-comprimidos-10086432-1/p",

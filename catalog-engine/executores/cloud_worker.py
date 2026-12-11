@@ -234,7 +234,14 @@ class ResearchWeb(PublicWeb):
             href=node.get("href")
             if isinstance(href,str):links.append({"url":urljoin(url,href),"label":compact(node.get_text(" ",strip=True))[:200]})
         for e in soup(["script","style","noscript","svg","nav","footer"]):e.decompose()
-        txt=compact(soup.get_text(" ",strip=True))[:100000]
+        txt=compact(soup.get_text(" ",strip=True))
+        # Preserve an actual contiguous source excerpt around GTIN on long lists.
+        needle=getattr(self,"focus_gtin",None)
+        if len(txt)>100000 and isinstance(needle,str) and valid_gtin(needle):
+            m=re.search(r"(?<!\d)"+re.escape(needle)+r"(?!\d)",txt)
+            start=max(0,m.start()-12000) if m else 0
+            txt=txt[start:start+100000]
+        else:txt=txt[:100000]
         if not txt:raise ValueError("empty page")
         return {"url":url,"publisher_group":group(url),"text":txt,"observed_at":now(),"images":list(dict.fromkeys(images))[:6],"img_links":img_links,"links":links}
 
@@ -305,7 +312,21 @@ def discover_urls(row,variant=0):
             log(event="search_unavailable",error=type(exc).__name__)
     return list(dict.fromkeys(results))[:12]
 
+def research_error(exc):
+    allowed={"domain outside approved allowlist","non-public address","robots disallow","robots unavailable; fail closed","page not accessible as HTML","empty page","HTTPS required","unsupported public URL","response too large","crawl delay exceeds budget","research deadline"}
+    msg=str(exc)
+    return msg if msg in allowed else type(exc).__name__
+
 def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
+    if isinstance(web,ResearchWeb):web.focus_gtin=row["gtin"]
+    variant=t.get("_discovery_variant",0)
+    rejected_hosts={}
+    def rejected(raw,reason):
+        try:host=urlsplit(raw).hostname
+        except (ValueError,TypeError):host=None
+        if host and len(host)<=253 and re.fullmatch(r"[a-zA-Z0-9.-]+",host) and len(rejected_hosts)<24:
+            counts=rejected_hosts.setdefault(host,{})
+            counts[reason]=counts.get(reason,0)+1
     used={e.get("url") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
@@ -315,15 +336,15 @@ def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
     # Discovery is lazy: consume existing evidence seeds before paying latency for search.
     searched=False; started=time.monotonic()
     # For a repeated visual ticket, discover genuinely new leads before old seeds.
-    if prior_urls and os.getenv("CIVE_ALLOW_SEARCH")=="1":
-        pending=list(dict.fromkeys(discover_urls(row,variant=t.get("attempt",1))+pending));searched=True
+    if (prior_urls or variant) and os.getenv("CIVE_ALLOW_SEARCH")=="1":
+        pending=list(dict.fromkeys(discover_urls(row,variant=variant or t.get("attempt",1))+pending));searched=True
     deadline=getattr(web,"deadline",None)
     if not isinstance(deadline,(float,int)):deadline=started+MAX_TICKET_SECONDS
     while attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES and time.monotonic()<deadline-15:
         if not pending:
             if searched:break
             searched=True
-            pending=[u for u in discover_urls(row) if u not in seen]
+            pending=[u for u in discover_urls(row,variant=variant) if u not in seen]
             if not pending:break
         examined+=1
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
@@ -334,13 +355,15 @@ def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
         pending.sort(key=priority)
         raw=pending.pop(0)
         try:
+            if role=="VERITAS" and (group(raw) in used_hosts or group(raw) in used_groups):
+                rejected(raw,"peer_publisher");continue
             u=original_url(raw)
-            if u in seen or (role=="VERITAS" and (u in used or group(u) in used_hosts or group(u) in used_groups)):continue
+            if u in seen or (role=="VERITAS" and u in used):continue
             seen.add(u);attempts+=1
             p=web.page(u)
-            if any(p["text"]==x["text"] for x in pages):continue
-            if role=="VERITAS" and p["publisher_group"] in used_groups:continue
-            if row["gtin"] not in p["text"] and compact(row["brand"]).casefold() not in p["text"].casefold():continue
+            if any(p["text"]==x["text"] for x in pages):rejected(raw,"duplicate_content");continue
+            if role=="VERITAS" and p["publisher_group"] in used_groups:rejected(raw,"peer_publisher");continue
+            if row["gtin"] not in p["text"] and compact(row["brand"]).casefold() not in p["text"].casefold():rejected(raw,"identity_not_found");continue
             pages.append(p)
             for link in p.get("links",[]):
                 if len(pending)>=30:break
@@ -348,8 +371,8 @@ def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
                     pending.append(link["url"])
         except (ValueError,OSError,requests.RequestException,KeyError) as exc:
             # Never print request text or credentials.
-            kind=type(exc).__name__;failures[kind]=failures.get(kind,0)+1
-    log(event="research_summary",role=role,gtin=t["gtin"],attempts=attempts,pages=len(pages),publisher_groups=len({p["publisher_group"] for p in pages}),failures=failures)
+            kind=research_error(exc);failures[kind]=failures.get(kind,0)+1;rejected(raw,kind)
+    log(event="research_summary",role=role,gtin=t["gtin"],attempts=attempts,pages=len(pages),publisher_groups=len({p["publisher_group"] for p in pages}),failures=failures,rejected_hosts=rejected_hosts,accepted_groups=sorted({p["publisher_group"] for p in pages}),discovery_variant=variant)
     return pages
 
 def normalize_identity_text(value):

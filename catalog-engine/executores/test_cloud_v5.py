@@ -81,4 +81,41 @@ class DispatchFreshness(unittest.TestCase):
         self.assertEqual(p.call_count,3);self.assertEqual(sleep.call_count,2)
         self.assertEqual(log.call_args.kwargs["reason"],"stale control queue")
 
+
+class ResearchRecovery(unittest.TestCase):
+    def test_safe_failure_reasons(self):
+        from cloud_worker import research_error
+        self.assertEqual(research_error(ValueError("domain outside approved allowlist")),"domain outside approved allowlist")
+        self.assertEqual(research_error(ValueError("robots disallow")),"robots disallow")
+        self.assertEqual(research_error(ValueError("private response token")),"ValueError")
+    def test_long_page_keeps_gtin(self):
+        from cloud_worker import ResearchWeb
+        w=ResearchWeb();w.focus_gtin="7894916503761"
+        w.fetch=Mock(return_value=(200,("<html><body>"+("filler "*16000)+" AGLUCOSE 7894916503761 100 MG 30 COMPRIMIDOS "+("tail "*30000)+"</body></html>").encode(),"text/html"))
+        p=w.page("https://example.org/product")
+        self.assertIn("AGLUCOSE 7894916503761",p["text"]);self.assertLessEqual(len(p["text"]),100000)
+    def test_research_new_variant_and_peer_exclusion(self):
+        import cloud_worker as v4
+        row={"gtin":G,"brand":"Verzenios"};w=Mock();w.deadline=time.monotonic()+200
+        w.page.return_value={"url":"https://new.example/p","publisher_group":"new.example","text":"Verzenios "+G,"links":[]}
+        with patch.dict(os.environ,{"CIVE_ALLOW_SEARCH":"1"}),patch.object(v4,"reviewed_urls",return_value=["https://peer.example/p"]),patch.object(v4,"discover_urls",return_value=["https://new.example/p"]) as discover,patch.object(v4,"original_url",side_effect=lambda u:u):
+            pages=v4.research({"gtin":G,"_discovery_variant":1},row,"VERITAS",Mock(),w,{"NOMEN":{"evidence":[{"url":"https://peer.example/old","publisher_group":"peer.example"}]}})
+        discover.assert_called_once_with(row,variant=1)
+        self.assertEqual(len(pages),1);w.page.assert_called_once_with("https://new.example/p")
+    @patch("cloud_v5.time.sleep")
+    @patch("cloud_v5.time.monotonic")
+    @patch("cloud_v5.v4.log")
+    @patch("cloud_v5.execute_role",return_value=False)
+    @patch("cloud_v5.packet")
+    @patch("cloud_v5.load_controls")
+    def test_exhausted_audit_does_not_spin(self,load,packet,execute,log,clock,sleep):
+        tick=iter(range(0,10000,61));clock.side_effect=lambda:next(tick)
+        load.return_value={"queue":{"body":{"items":{G:{"approved":False,"audit_round":1}}}}}
+        packet.side_effect=lambda gh,role,c,s: ({},[T]) if role=="VERITAS" else ({},[])
+        self.assertFalse(nexus(Mock(),{G:{}},G,900))
+        self.assertEqual(execute.call_count,2)
+        self.assertEqual([x.args[2]["_discovery_variant"] for x in execute.call_args_list],[0,1])
+        self.assertEqual(log.call_args.kwargs["approved"],0)
+        self.assertEqual(log.call_args.kwargs["roles"],["VERITAS"])
+
 if __name__=="__main__":unittest.main()

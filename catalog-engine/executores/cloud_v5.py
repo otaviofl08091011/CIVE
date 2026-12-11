@@ -301,10 +301,15 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if count>=2 or (count and time.monotonic()-last<60):continue
             attempted[key]=(count+1,time.monotonic())
             try:
-                if execute_role(gh,role,t,p,source,deadline,budget):done.add(key);progressed=True;break
+                task={**t,"_discovery_variant":count} if role=="VERITAS" else t
+                if execute_role(gh,role,task,p,source,deadline,budget):done.add(key);progressed=True;break
             except (ValueError,OSError,requests.RequestException,RuntimeError) as exc:
                 v4.log(event="v5_role_retry",role=role,gtin=selected,error=type(exc).__name__)
-        if not progressed:time.sleep(10)
+        if not progressed:
+            active=[(role,selected,t.get("ticket"),t.get("round")) for role,t,p in choices if t["gtin"]==selected]
+            if active and all(k not in done and attempted.get(k,(0,0))[0]>=2 for k in active):
+                v4.log(event="v5_attempts_exhausted",gtin=selected,roles=sorted({k[0] for k in active}),approved=0,usage=budget.usage_by_model);return False
+            time.sleep(10)
     v4.log(event="v5_timeout_unresolved",gtin=selected,approved=0,usage=budget.usage_by_model);return False
 def main():
     ap=argparse.ArgumentParser();ap.add_argument("--gtin");ap.add_argument("--search-smoke",action="store_true");ap.add_argument("--max-seconds",type=int,default=900);args=ap.parse_args()
@@ -323,7 +328,7 @@ def main():
         raise SystemExit(0 if general and any(x.get("img_src") or x.get("image") for x in images) else 3)
     if not 60<=args.max_seconds<=1800:raise ValueError("invalid budget")
     if os.getenv("CIVE_V5_STAGING")!="1" or os.getenv("CIVE_WRITE")!="1" or os.getenv("CIVE_ALLOW_API")!="1" or os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("explicit staging/API opt-in required")
-    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br"
+    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br,redetotalfarma.com.br,ultramedpopular.com.br,consultaprodutos.com.br"
     if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING")!="1":raise ValueError("explicit image-processing opt-in required")
     if os.getenv("CIVE_ALLOW_SEARCH")=="1" and not os.getenv("CIVE_SEARCH_URL"):raise ValueError("search enabled but endpoint absent")
     gh=StagingGitHub(os.environ["GITHUB_TOKEN"]);source=gh.source()
