@@ -1,0 +1,152 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0007",
+  "attempt": 7,
+  "observed_at": "2026-12-11T23:48:43.845766+00:00",
+  "execution_mode": "cloud-v5-staging",
+  "status": "pending_evidence",
+  "approved": false,
+  "evidence": [],
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "identity_confirmed",
+    "actual_visual_inspection",
+    "all_visual_checks_pass",
+    "rights_verified"
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0006.json",
+    "sha": "0fc6d0e0a02e95624f830123f4f106d46ba95e33"
+  },
+  "image_reference": null,
+  "candidate_attempts": [
+    {
+      "url": "https://bula.com.br/assets/images/thumbnail.png",
+      "origin": "https://bula.com.br/original/aglucose",
+      "sha256": "f5fb99d48d5438f05244a83590c2098210e3e8f6b5ccd123156371cb059c5645",
+      "reason": "identity_or_visual_evidence_failed"
+    },
+    {
+      "url": "https://drogariavenancio.vteximg.com.br/arquivos/ids/6170766-960-960/medicamento_comprimido_vermelha.jpg.jpg?v=639156860768170000",
+      "origin": "https://bula.com.br/drogaria-venancio/p/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogariavenancio.vteximg.com.br/arquivos/ids/6170766/medicamento_comprimido_vermelha.jpg.jpg?v=639156860768170000",
+      "origin": "https://bula.com.br/drogaria-venancio/p/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogal.vteximg.com.br/arquivos/ids/261926-160-160/148450.jpg?v=638893165572830000",
+      "origin": "https://bula.com.br/preco/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogal.vteximg.com.br/arquivos/ids/261926/148450.jpg?v=638893165572830000",
+      "origin": "https://bula.com.br/preco/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://storage.googleapis.com/retailon-publico/madeira/produtos/tarja-vermelha_0_500x500.webp",
+      "origin": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.farmaciasnissei.com.br/media/pro/caixa-medicamento-comprimidos-tarja-vermelha.webp",
+      "origin": "https://www.farmaciasnissei.com.br/aglucose-acarbose-100mg-30-comprimidos",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.farmaciasnissei.com.br/staticfiles/ecommerce/img/estrelas/Estrela_unica_cinza.add47130e4e9.svg",
+      "origin": "https://www.farmaciasnissei.com.br/aglucose-acarbose-100mg-30-comprimidos",
+      "reason": "candidate_error:ValueError"
+    }
+  ],
+  "research_observations": [
+    {
+      "url": "https://bula.com.br/original/aglucose",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose | Bula Categorias Perguntas 0 Carrinho Buscar... Bula Original Aglucose Revisado clinicamente por: Isabelle Baião de Mello Neto (CRF-MG 24309). Atualizado em: 30 de julho de 2025. IDENTIFICAÇÃO DO MEDICAMENTO Ag",
+      "observed_at": "2026-12-11T23:48:22.292931+00:00"
+    },
+    {
+      "url": "https://bula.com.br/drogaria-venancio/p/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose 50mg Ems 30 Comprimidos na Drogaria Venancio por R$ 35,49 | Loja oficial no Bula Categorias Perguntas 0 Carrinho Buscar... Buscar na Drogaria Venancio Até 2% de volta Carrinho 0 Preços em queda 60 Aglucose 50mg",
+      "observed_at": "2026-12-11T23:48:32.750703+00:00"
+    },
+    {
+      "url": "https://bula.com.br/preco/aglucose-50mg-ems-30-comprimidos-7894916503754",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose 50mg Ems 30 Comprimidos por R$ 35,49: preço nas farmácias | Bula Categorias Perguntas 0 Carrinho Buscar... Aglucose 50mg Ems 30 Comprimidos EMS · EAN 7894916503754 Adicionar ao carrinho Você escolhe a farmácia n",
+      "observed_at": "2026-12-11T23:48:34.817737+00:00"
+    },
+    {
+      "url": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+      "publisher_group": "farmaciamadeira.com.br",
+      "fact": "pedido Entre ou cadastre-se 0 Carrinho R$ 0,00 Departamentos Blog Vitaminas Medicamentos especiais Aglucose 100mg Brace Pharma 30 Comprimidos Sem avaliações ems Quantidade 1 EAN: 7894916503761 Código: 1144 Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Sobre o produ",
+      "observed_at": "2026-12-11T23:48:38.790330+00:00"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+      "publisher_group": "sara.com.br",
+      "fact": "rvação : Armazenar em temperatura ambiente (de 15ºC a 30ºC). Proteger da luz e umidade. Modo de Uso : Oral Registro no Ministério da Saúde (M.S) : 1356900350075 Código de Barras : 7894916503761 Fabricante : SIGMA CNPJ do Fabricante : 00.923.140/0001-31 Fale com o SAC : Temos um time de farmacêuticos à disposição para lhe atender e realizar qualquer esclarecimento quanto aos nossos medicamentos. At",
+      "observed_at": "2026-12-11T23:48:42.452825+00:00"
+    }
+  ],
+  "search_round": {
+    "policy_id": "CIVE-PROVAO-024",
+    "outcome": "no_usable_image",
+    "completed": true,
+    "pages": [
+      {
+        "url": "https://bula.com.br/original/aglucose",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:48:22.292931+00:00",
+        "text_sha256": "4199e3b3174048584aa974aa3bfac811e83ab2d7a817d5809380d525f195c22c"
+      },
+      {
+        "url": "https://bula.com.br/drogaria-venancio/p/aglucose-50mg-ems-30-comprimidos-7894916503754",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:48:32.750703+00:00",
+        "text_sha256": "9f9db4e15b652a2ab9c7810824926f5e312bb635917490be063365dc36176ebb"
+      },
+      {
+        "url": "https://bula.com.br/preco/aglucose-50mg-ems-30-comprimidos-7894916503754",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:48:34.817737+00:00",
+        "text_sha256": "d86e01b61bb57707cf7b10f8371d65f9485f2c1282dc1bd6c4d6c8128a009ffb"
+      },
+      {
+        "url": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+        "publisher_group": "farmaciamadeira.com.br",
+        "observed_at": "2026-12-11T23:48:38.790330+00:00",
+        "text_sha256": "ea916f5115ff4af47e12676594f4db6863f6355fe5a2bb611ec5bc190dad4e6e"
+      },
+      {
+        "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+        "publisher_group": "sara.com.br",
+        "observed_at": "2026-12-11T23:48:42.452825+00:00",
+        "text_sha256": "1a0e0abc4fa4fc127617874df7f344ce707232103d53dd1138b41b303f7f0b1a"
+      }
+    ]
+  },
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 12495,
+        "candidatesTokenCount": 290,
+        "totalTokenCount": 12785,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ]
+}
