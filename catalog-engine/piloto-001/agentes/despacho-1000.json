@@ -1,6 +1,6 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-11T23:25:41.186Z",
+  "generated_at": "2026-12-11T23:26:49.165Z",
   "worklist": {
     "NOMEN": [],
     "VISUS": [
@@ -39,54 +39,6 @@
       }
     ],
     "VERITAS": [
-      {
-        "gtin": "7894916503761",
-        "source_line": 14,
-        "due": "2026-12-11T23:21:35.933Z",
-        "retry": true,
-        "round": 6,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
-            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0006.json",
-            "sha": "0fc6d0e0a02e95624f830123f4f106d46ba95e33"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "confirmed",
-            "attempt": 1,
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
-              "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
-            }
-          },
-          "VISUS": {
-            "ticket": "r0006",
-            "attempt": 6,
-            "status": "pending",
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0005.json",
-              "sha": "d7855c69a408c6ef1471555a75fb36f9a2d2cb35"
-            },
-            "reason": "Resolve only remaining identity/evidence gates"
-          }
-        },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0005.json",
-          "sha": "2ce313005923ec4d3273cf5516dfa45512a759ac"
-        },
-        "blockers": [
-          {
-            "owner": "VISUS",
-            "reason": "identity_confirmed,actual_visual_inspection,all_visual_checks_pass,rights_verified"
-          }
-        ]
-      },
       {
         "gtin": "7896382708480",
         "source_line": 6,
@@ -127,6 +79,54 @@
         "last_audit": {
           "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708480/VERITAS/r0001.json",
           "sha": "d0dacec586a38fb41f03b6ddb019d0f8f0ed2946"
+        },
+        "blockers": [
+          {
+            "owner": "VISUS",
+            "reason": "Sem imagem direta inspecionada, dimensões originais ou licença comprovada."
+          }
+        ]
+      },
+      {
+        "gtin": "7896382708497",
+        "source_line": 7,
+        "due": "2026-12-03T20:33:02.877Z",
+        "retry": true,
+        "round": 2,
+        "peer_report_revision": {
+          "NOMEN": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+            "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+          },
+          "VISUS": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0002.json",
+            "sha": "0cda6c0fc3d2458700a151c7ad53cb4ac78b101b"
+          }
+        },
+        "tasks": {
+          "NOMEN": {
+            "ticket": "r0001",
+            "status": "confirmed",
+            "attempt": 1,
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/NOMEN/r0001.json",
+              "sha": "77726c550e9e425a52d40b69ea5e5784b751db3f"
+            }
+          },
+          "VISUS": {
+            "ticket": "r0002",
+            "attempt": 2,
+            "status": "pending",
+            "previous": {
+              "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VISUS/r0001.json",
+              "sha": "d2b582da4b250f1334f406b76c4d4c90957d5a5d"
+            },
+            "reason": "Buscar referência brasileira exata por registro e GTIN, verificar imagem original e licença explícita; não copiar imagem sem autorização."
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7896382708497/VERITAS/r0001.json",
+          "sha": "4a47716e48de10d00c48176f10d608f07ff30a84"
         },
         "blockers": [
           {
