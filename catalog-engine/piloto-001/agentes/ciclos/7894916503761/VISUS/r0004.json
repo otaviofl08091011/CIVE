@@ -1,0 +1,152 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0004",
+  "attempt": 4,
+  "observed_at": "2026-12-11T23:15:02.036058+00:00",
+  "execution_mode": "cloud-v5-staging",
+  "status": "pending_evidence",
+  "approved": false,
+  "evidence": [],
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "identity_confirmed",
+    "actual_visual_inspection",
+    "all_visual_checks_pass",
+    "rights_verified"
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0003.json",
+    "sha": "7049b2cdbf096c42224519eedaf16d1b755968c5"
+  },
+  "image_reference": null,
+  "candidate_attempts": [
+    {
+      "url": "https://www.sara.com.br/opengraph-image.avif",
+      "origin": "https://www.sara.com.br/bula-do-paciente-aglucose-100mg-com-30-comprimidos-brace-pharma/7894916503761?returnTo=%2Fproduto%2F7894916503761",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://storage.googleapis.com/retailon-publico/madeira/produtos/tarja-vermelha_0_500x500.webp",
+      "origin": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://bula.com.br/assets/images/isabelle.jpg",
+      "origin": "https://bula.com.br/aglucose",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://bula.com.br/assets/images/logo.svg",
+      "origin": "https://bula.com.br/aglucose",
+      "reason": "candidate_error:UnidentifiedImageError"
+    },
+    {
+      "url": "https://bula.com.br/assets/images/anvisa.png",
+      "origin": "https://bula.com.br/aglucose",
+      "sha256": "2b5669d1a80fe93946ef412153906ced388f81fcb66d46ad1a288458523ed88d",
+      "reason": "identity_or_visual_evidence_failed"
+    },
+    {
+      "url": "https://drconsulta.com/conteudo/wp-content/uploads/2019/06/bulas.jpg",
+      "origin": "https://drconsulta.com/conteudo/aglucose-bula",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drconsulta.com/conteudo/wp-content/uploads/2024/08/dr.consulta-logo-perfil-autores-rebrand-150x150.png",
+      "origin": "https://drconsulta.com/conteudo/aglucose-bula",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drconsulta.com/conteudo/wp-content/uploads/2024/08/drconsulta-botao-assinar-cartao-rebrand.webp",
+      "origin": "https://drconsulta.com/conteudo/aglucose-bula",
+      "reason": "candidate_error:ValueError"
+    }
+  ],
+  "research_observations": [
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+      "publisher_group": "sara.com.br",
+      "fact": "rvação : Armazenar em temperatura ambiente (de 15ºC a 30ºC). Proteger da luz e umidade. Modo de Uso : Oral Registro no Ministério da Saúde (M.S) : 1356900350075 Código de Barras : 7894916503761 Fabricante : SIGMA CNPJ do Fabricante : 00.923.140/0001-31 Fale com o SAC : Temos um time de farmacêuticos à disposição para lhe atender e realizar qualquer esclarecimento quanto aos nossos medicamentos. At",
+      "observed_at": "2026-12-11T23:14:27.979276+00:00"
+    },
+    {
+      "url": "https://apppharma.com.br/produto/aglucose-mg-com-comprimidos-18724",
+      "publisher_group": "apppharma.com.br",
+      "fact": "ÊUTICO. LEIA A BULA. 📃 Bula original em PDF Compartilhe esse produto: Informações sobre o produto Marca: Ems Fabricante: EMS Unidade: 30 Comprimidos Principio ativo: ACARBOSE EAN: 7894916503761 Registro MS: 1356900350083 Publicidade Compre já",
+      "observed_at": "2026-12-11T23:14:31.203130+00:00"
+    },
+    {
+      "url": "https://www.sara.com.br/bula-do-paciente-aglucose-100mg-com-30-comprimidos-brace-pharma/7894916503761?returnTo=%2Fproduto%2F7894916503761",
+      "publisher_group": "sara.com.br",
+      "fact": "Bula — Aglucose 100mg com 30 comprimidos Brace Pharma Carregando bula… Bula | Aglucose 100mg com 30 comprimidos Brace Pharma",
+      "observed_at": "2026-12-11T23:14:39.134939+00:00"
+    },
+    {
+      "url": "https://apppharma.com.br/bula-pdf/aglucose-mg-com-comprimidos-18724",
+      "publisher_group": "apppharma.com.br",
+      "fact": "Bula .pdf - Aglucose 100mg com 30 comprimidos | App Pharma Compare preços e economize Clique aqui! 5s Estamos quase lá! Estamos baixando da bula e ela irá abrir automaticamente. Clique aqui",
+      "observed_at": "2026-12-11T23:14:39.506651+00:00"
+    },
+    {
+      "url": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+      "publisher_group": "farmaciamadeira.com.br",
+      "fact": "pedido Entre ou cadastre-se 0 Carrinho R$ 0,00 Departamentos Blog Vitaminas Medicamentos especiais Aglucose 100mg Brace Pharma 30 Comprimidos Sem avaliações ems Quantidade 1 EAN: 7894916503761 Código: 1144 Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Forma de entrega Calcule frete, prazo de entrega e retirada. Calcular Não sabe o seu CEP? Sobre o produ",
+      "observed_at": "2026-12-11T23:14:42.411216+00:00"
+    }
+  ],
+  "search_round": {
+    "policy_id": "CIVE-PROVAO-024",
+    "outcome": "no_usable_image",
+    "completed": true,
+    "pages": [
+      {
+        "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+        "publisher_group": "sara.com.br",
+        "observed_at": "2026-12-11T23:14:27.979276+00:00",
+        "text_sha256": "1a0e0abc4fa4fc127617874df7f344ce707232103d53dd1138b41b303f7f0b1a"
+      },
+      {
+        "url": "https://apppharma.com.br/produto/aglucose-mg-com-comprimidos-18724",
+        "publisher_group": "apppharma.com.br",
+        "observed_at": "2026-12-11T23:14:31.203130+00:00",
+        "text_sha256": "8cec5445934d48a0b50aae3622c93ce033edbf66dcc57cbea185d83f401bde14"
+      },
+      {
+        "url": "https://www.sara.com.br/bula-do-paciente-aglucose-100mg-com-30-comprimidos-brace-pharma/7894916503761?returnTo=%2Fproduto%2F7894916503761",
+        "publisher_group": "sara.com.br",
+        "observed_at": "2026-12-11T23:14:39.134939+00:00",
+        "text_sha256": "4ed7dae9ebf7c853d652f6bfa3635b21a4088425a428f111b1cff85805360c1b"
+      },
+      {
+        "url": "https://apppharma.com.br/bula-pdf/aglucose-mg-com-comprimidos-18724",
+        "publisher_group": "apppharma.com.br",
+        "observed_at": "2026-12-11T23:14:39.506651+00:00",
+        "text_sha256": "555e179e679ece5fa4e9f43426ba6cd6a0649fc69391a7fe7992b59b6e6418c3"
+      },
+      {
+        "url": "https://www.farmaciamadeira.com.br/aglucose-mg-c-cpr-1144",
+        "publisher_group": "farmaciamadeira.com.br",
+        "observed_at": "2026-12-11T23:14:42.411216+00:00",
+        "text_sha256": "ea916f5115ff4af47e12676594f4db6863f6355fe5a2bb611ec5bc190dad4e6e"
+      }
+    ]
+  },
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 7441,
+        "candidatesTokenCount": 286,
+        "totalTokenCount": 7727,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ]
+}
