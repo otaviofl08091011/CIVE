@@ -1,0 +1,90 @@
+{
+  "gtin": "7894916503761",
+  "round": 7,
+  "observed_at": "2026-12-11T23:52:14.499276+00:00",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+      "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0007.json",
+      "sha": "d15fc37861727c16ee57f499a2c044e7700c8b62"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.redetotalfarma.com.br/aglucose-mg-cpr-001824",
+      "publisher_group": "redetotalfarma.com.br",
+      "fact": "AGLUCOSE 100MG 30CPR Sem avaliações EAN: 7894916503761",
+      "observed_at": "2026-12-11T23:51:00.284372+00:00"
+    },
+    {
+      "url": "https://www.ultramedpopular.com.br/aglucose-100mg-c30cp-23285",
+      "publisher_group": "ultramedpopular.com.br",
+      "fact": "AGLUCOSE 100MG C/30CP * Sem avaliações EAN: 7894916503761",
+      "observed_at": "2026-12-11T23:51:02.988356+00:00"
+    },
+    {
+      "url": "https://www.sara.com.br/produto/aglucose-100mg-com-30-comprimidos-brace-pharma-7894916503761",
+      "publisher_group": "sara.com.br",
+      "fact": "Registro no Ministério da Saúde (M.S) : 1356900350075 Código de Barras : 7894916503761 Fabricante : SIGMA",
+      "observed_at": "2026-12-11T23:51:18.538563+00:00"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "confirm",
+    "VISUS": "confirm"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "rights_verified": false
+    }
+  },
+  "blockers": [],
+  "actions": {
+    "NOMEN": "Resolve only remaining identity/evidence gates",
+    "VISUS": "Resolve only remaining identity/evidence gates"
+  },
+  "audit_confirmed": true,
+  "photo_deferred": true,
+  "photo_search_verified": true,
+  "execution_mode": "github-actions-reducer",
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 11508,
+        "candidatesTokenCount": 277,
+        "totalTokenCount": 11785,
+        "thoughtsTokenCount": 0
+      }
+    },
+    {
+      "model": "gemini-3.8-flash",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 11520,
+        "candidatesTokenCount": 277,
+        "totalTokenCount": 11797,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ],
+  "role": "VERITAS",
+  "ticket": "r0007",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-v5-7894916503761-r7-b729019fb78b4e42bb01.json",
+    "sha": "5c9432100b5b15c7284a7f77e4fbbad2ce4d614e"
+  }
+}
