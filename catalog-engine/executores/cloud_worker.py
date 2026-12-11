@@ -59,10 +59,11 @@ class ReadOnlyGitHub(GitHub):
     def create(self,*a,**kw):
         raise PermissionError("cloud pilot has no write route")
 
-def validate_packet(p,role,controls,source):
+def validate_packet(p,role,controls,source,*,max_age=MAX_AGE):
     if p.get("campaign")!=CAMPAIGN or p.get("role")!=role or p.get("policy_status")!="matched":
         raise ValueError("campaign or policy mismatch")
-    if not -60<=age(p["generated_at"])<=MAX_AGE:raise ValueError("stale dispatch; refresh reducer")
+    elapsed=age(p["generated_at"])
+    if elapsed < -60 or (max_age is not None and elapsed>max_age):raise ValueError("stale dispatch; refresh reducer")
     if p["revisions"]["csv"]!=SOURCE_SHA:raise ValueError("source mismatch")
     for k,c in controls.items():
         if p["revisions"].get(k)!=c["sha"]:raise ValueError("stale control "+k)

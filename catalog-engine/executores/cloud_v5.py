@@ -45,7 +45,10 @@ def load_controls(gh):
     return controls
 def packet(gh,role,controls,source):
     p=gh.get(ROOT+"/runtime-inbox/"+role+".json")["body"]
-    tasks=v4.validate_packet(p,role,controls,source)
+    # V5 uses live authoritative revisions, not an arbitrary six-hour TTL.
+    # A stale SHA, future timestamp or changed ticket still fails closed.
+    tasks=v4.validate_packet(p,role,controls,source,max_age=None)
+    for t in tasks:v4.validate_current_ticket(t,role,controls)
     if not {"CIVE-PROVAO-023","CIVE-PROVAO-024","CIVE-PROVAO-025","CIVE-PROVAO-026"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
     return p,tasks
 def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
@@ -262,7 +265,7 @@ def execute_role(gh,role,t,p,source,deadline,budget=None):
 def nexus(gh,source,focus=None,max_seconds=900):
     deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();attempted={};selected=focus;baseline=None
     budget=Budget(int(os.getenv("CIVE_MAX_MODEL_CALLS","12")))
-    Search.reset_execution()
+    Search.reset_execution();invalid_controls=0
     while time.monotonic()<deadline-20:
         controls=load_controls(gh);q=controls["queue"]["body"];choices=[]
         if selected and q["items"].get(selected,{}).get("approved"):
@@ -275,8 +278,15 @@ def nexus(gh,source,focus=None,max_seconds=900):
             for role in ("VERITAS","VISUS","NOMEN"):
                 p,tasks=packet(gh,role,controls,source)
                 choices.extend((role,t,p) for t in tasks if not q["items"][t["gtin"]].get("approved"))
-        except ValueError:
+        except (ValueError,KeyError,TypeError) as exc:
+            invalid_controls+=1
+            # Do not leak request content, credentials or arbitrary upstream errors.
+            msg=str(exc)
+            safe=msg if msg in ("campaign or policy mismatch","stale dispatch; refresh reducer","source mismatch","latest owner decisions missing","batch exceeds policy","invalid ticket","duplicate ticket","V5 policy not compiled","terminal or missing ticket","ticket due mismatch","ticket missing from dispatch","audit round or peer mismatch","stale ticket") or msg in {"stale control "+k for k in v4.CONTROL} else type(exc).__name__
+            v4.log(event="v5_dispatch_rejected",reason=safe,consecutive=invalid_controls,gtin=selected)
+            if invalid_controls>=3:return False
             time.sleep(10);continue
+        invalid_controls=0
         if selected is None and choices:
             selected=min(choices,key=lambda x:(*completion_priority(q["items"][x[1]["gtin"]],x[1]),0 if x[0]=="VERITAS" else 1))[1]["gtin"]
         if selected is not None and baseline is None:baseline=q["items"][selected]["audit_round"]

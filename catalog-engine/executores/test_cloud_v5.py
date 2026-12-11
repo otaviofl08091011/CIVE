@@ -42,4 +42,43 @@ class Integration(unittest.TestCase):
         gh=Mock();gh.read_ref.return_value={"batch_ref":{"path":"decisoes/batch-test.json","sha":"c"*40}}
         gh.get.return_value=None
         with self.assertRaisesRegex(ValueError,"already approved"):nexus(gh,{},G,60)
+
+class DispatchFreshness(unittest.TestCase):
+    def fixture(self):
+        from datetime import datetime,timezone,timedelta
+        import cloud_worker as v4
+        from cloud_v5 import packet
+        old=(datetime.now(timezone.utc)-timedelta(days=2)).isoformat()
+        gtin=G;path=ROOT+"/ciclos/"+G+"/VISUS/r0002.json"
+        t={"gtin":gtin,"due":old,"ticket":"r0002","attempt":2,"report_path":path}
+        controls={k:{"sha":str(i)*40,"body":{}} for i,k in enumerate(v4.CONTROL,1)}
+        controls["queue"]["body"]={"items":{G:{"due":old,"state":"correcao_visus","approved":False,"tasks":{"VISUS":{"status":"pending","ticket":"r0002","attempt":2}}}}}
+        controls["dispatch"]["body"]={"worklist":{"VISUS":[t.copy()]}}
+        p={"campaign":v4.CAMPAIGN,"role":"VISUS","policy_status":"matched","generated_at":old,"revisions":{**{k:c["sha"] for k,c in controls.items()},"csv":v4.SOURCE_SHA},"tasks":[t],"policy":[{"case_id":"CIVE-PROVAO-"+str(i).zfill(3)} for i in range(21,27)]}
+        gh=Mock();gh.get.return_value={"body":p}
+        return v4,packet,gh,p,controls
+    def test_old_but_current_v5_packet(self):
+        v4,packet,gh,p,c=self.fixture()
+        self.assertEqual(packet(gh,"VISUS",c,{G:{}})[1],p["tasks"])
+        with self.assertRaisesRegex(ValueError,"stale dispatch"):v4.validate_packet(p,"VISUS",c,{G:{}})
+    def test_old_packet_changed_revision_rejected(self):
+        _,packet,gh,p,c=self.fixture();c["queue"]["sha"]="f"*40
+        with self.assertRaisesRegex(ValueError,"stale control queue"):packet(gh,"VISUS",c,{G:{}})
+    def test_old_packet_changed_ticket_rejected(self):
+        _,packet,gh,p,c=self.fixture();c["queue"]["body"]["items"][G]["tasks"]["VISUS"]["attempt"]=3
+        with self.assertRaisesRegex(ValueError,"stale ticket"):packet(gh,"VISUS",c,{G:{}})
+    def test_future_packet_rejected(self):
+        from datetime import datetime,timezone,timedelta
+        _,packet,gh,p,c=self.fixture();p["generated_at"]=(datetime.now(timezone.utc)+timedelta(hours=1)).isoformat()
+        with self.assertRaisesRegex(ValueError,"stale dispatch"):packet(gh,"VISUS",c,{G:{}})
+    @patch("cloud_v5.time.sleep")
+    @patch("cloud_v5.v4.log")
+    @patch("cloud_v5.packet",side_effect=ValueError("stale control queue"))
+    @patch("cloud_v5.load_controls")
+    def test_fail_fast_invalid_controls(self,load,p,log,sleep):
+        load.return_value={"queue":{"body":{"items":{G:{"approved":False}}}}}
+        self.assertFalse(nexus(Mock(),{G:{}},G,900))
+        self.assertEqual(p.call_count,3);self.assertEqual(sleep.call_count,2)
+        self.assertEqual(log.call_args.kwargs["reason"],"stale control queue")
+
 if __name__=="__main__":unittest.main()
