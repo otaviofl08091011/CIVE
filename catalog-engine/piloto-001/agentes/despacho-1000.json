@@ -1,9 +1,41 @@
 {
   "campaign": "CIVE-PILOTO-001-1000",
-  "generated_at": "2026-12-11T22:58:14.248Z",
+  "generated_at": "2026-12-11T23:14:09.459Z",
   "worklist": {
     "NOMEN": [],
     "VISUS": [
+      {
+        "gtin": "7894916503761",
+        "source_line": 14,
+        "due": "2026-12-11T23:14:09.454Z",
+        "retry": true,
+        "ticket": "r0004",
+        "attempt": 4,
+        "report_path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0004.json",
+        "task": {
+          "ticket": "r0004",
+          "attempt": 4,
+          "status": "pending",
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0003.json",
+            "sha": "7049b2cdbf096c42224519eedaf16d1b755968c5"
+          },
+          "reason": "Resolve only remaining identity/evidence gates"
+        },
+        "peer_task": {
+          "ticket": "r0001",
+          "status": "confirmed",
+          "attempt": 1,
+          "previous": {
+            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
+            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
+          }
+        },
+        "last_audit": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0003.json",
+          "sha": "7f5546e530e1ca713f23fe0904d4e25e41c4a7bd"
+        }
+      },
       {
         "gtin": "7896016808197",
         "source_line": 3,
@@ -39,54 +71,6 @@
       }
     ],
     "VERITAS": [
-      {
-        "gtin": "7894916503761",
-        "source_line": 14,
-        "due": "2026-12-11T22:56:57.039Z",
-        "retry": true,
-        "round": 3,
-        "peer_report_revision": {
-          "NOMEN": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
-            "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
-          },
-          "VISUS": {
-            "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0003.json",
-            "sha": "7049b2cdbf096c42224519eedaf16d1b755968c5"
-          }
-        },
-        "tasks": {
-          "NOMEN": {
-            "ticket": "r0001",
-            "status": "confirmed",
-            "attempt": 1,
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/NOMEN/r0001.json",
-              "sha": "9c630c2b40b97f0a1a75ed99c84a0bf53bdf0fda"
-            }
-          },
-          "VISUS": {
-            "ticket": "r0003",
-            "attempt": 3,
-            "status": "pending",
-            "previous": {
-              "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0002.json",
-              "sha": "64ade8d8958ef762b9dc788eb523608534708bf4"
-            },
-            "reason": "Resolve only remaining identity/evidence gates"
-          }
-        },
-        "last_audit": {
-          "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VERITAS/r0002.json",
-          "sha": "6bf1174853a8882c8e31cca07d6f9c757ec9b388"
-        },
-        "blockers": [
-          {
-            "owner": "VISUS",
-            "reason": "identity_confirmed,actual_visual_inspection,all_visual_checks_pass,rights_verified"
-          }
-        ]
-      },
       {
         "gtin": "7896382708480",
         "source_line": 6,
