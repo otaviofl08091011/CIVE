@@ -1,0 +1,92 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0006",
+  "attempt": 6,
+  "observed_at": "2026-12-11T23:25:19.671976+00:00",
+  "execution_mode": "cloud-v5-staging",
+  "status": "pending_evidence",
+  "approved": false,
+  "evidence": [],
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "identity_confirmed",
+    "actual_visual_inspection",
+    "all_visual_checks_pass",
+    "rights_verified"
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0005.json",
+    "sha": "d7855c69a408c6ef1471555a75fb36f9a2d2cb35"
+  },
+  "image_reference": null,
+  "candidate_attempts": [
+    {
+      "url": "https://drogariasp.vteximg.com.br/arquivos/ids/956017-500-500/de-referencia-tarja-vermelha-em-comprimido-sao-paulo.jpg?v=638298010806300000",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogariasp.vteximg.com.br/arquivos/ids/956017-55-55/de-referencia-tarja-vermelha-em-comprimido-sao-paulo.jpg?v=638298010806300000",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogariasp.vteximg.com.br/arquivos/ids/447722-55-55/148474---aglucose-100mg-ems-30-comprimidos.jpg?v=638298010805070000",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+      "origin": "https://www.drogariasaopaulo.com.br/aglucose-100mg-ems-30-comprimidos/p",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://decoims.com/consul-remedio/0de75830-a323-4f66-acbd-f5af5ba5cb2c/banner-novo-consulta-remedios-(1).webp",
+      "origin": "https://consultaremedios.com.br/aglucose/bula",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.farmaciasnissei.com.br/media/pro/caixa-medicamento-comprimidos-tarja-vermelha.webp",
+      "origin": "https://www.farmaciasnissei.com.br/aglucose-acarbose-100mg-30-comprimidos",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://www.farmaciasnissei.com.br/staticfiles/ecommerce/img/estrelas/Estrela_unica_cinza.add47130e4e9.svg",
+      "origin": "https://www.farmaciasnissei.com.br/aglucose-acarbose-100mg-30-comprimidos",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://farmaciasnissei.com.br/media/pro/caixa-medicamento-comprimidos-tarja-vermelha.webp",
+      "origin": "https://www.farmaciasnissei.com.br/aglucose-acarbose-100mg-30-comprimidos",
+      "reason": "candidate_error:ValueError"
+    }
+  ],
+  "research_observations": [
+    {
+      "url": "https://bula.com.br/aglucose",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose: para que serve e como usar | Bula Categorias Perguntas 0 Carrinho Buscar... Bula Aglucose Comparando preços nas farmácias… Hoje a partir de em Comparar todas → Princípio ativo: Acarbose Classe Terapêutica: Anti",
+      "observed_at": "2026-12-11T23:24:56.425149+00:00"
+    }
+  ],
+  "search_round": {
+    "policy_id": "CIVE-PROVAO-024",
+    "outcome": "no_usable_image",
+    "completed": false,
+    "pages": [
+      {
+        "url": "https://bula.com.br/aglucose",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:24:56.425149+00:00",
+        "text_sha256": "bb9251f17af0e7e6a056a8d09c5bba9cfc3822e077ffcfc996119264f02dbc93"
+      }
+    ]
+  },
+  "model_trace": []
+}
