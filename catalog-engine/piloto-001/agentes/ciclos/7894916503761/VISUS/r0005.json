@@ -1,0 +1,129 @@
+{
+  "gtin": "7894916503761",
+  "role": "VISUS",
+  "ticket": "r0005",
+  "attempt": 5,
+  "observed_at": "2026-12-11T23:18:28.896835+00:00",
+  "execution_mode": "cloud-v5-staging",
+  "status": "pending_evidence",
+  "approved": false,
+  "evidence": [],
+  "quality_gate": {
+    "identity_confirmed": false,
+    "actual_visual_inspection": false,
+    "all_visual_checks_pass": false,
+    "rights_verified": false
+  },
+  "blockers": [
+    "identity_confirmed",
+    "actual_visual_inspection",
+    "all_visual_checks_pass",
+    "rights_verified"
+  ],
+  "previous_report": {
+    "path": "catalog-engine/piloto-001/agentes/ciclos/7894916503761/VISUS/r0004.json",
+    "sha": "e357c8cf695c78b50fb25f998999ea0320da95c6"
+  },
+  "image_reference": null,
+  "candidate_attempts": [
+    {
+      "url": "https://decoims.com/consul-remedio/0de75830-a323-4f66-acbd-f5af5ba5cb2c/banner-novo-consulta-remedios-(1).webp",
+      "origin": "https://consultaremedios.com.br/aglucose/bula",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://bula.com.br/assets/images/thumbnail.png",
+      "origin": "https://bula.com.br/aglucose",
+      "sha256": "f5fb99d48d5438f05244a83590c2098210e3e8f6b5ccd123156371cb059c5645",
+      "reason": "identity_or_visual_evidence_failed"
+    },
+    {
+      "url": "https://drogariavenancio.vteximg.com.br/arquivos/ids/6170766-160-160/medicamento_comprimido_vermelha.jpg.jpg?v=639156860768170000",
+      "origin": "https://bula.com.br/aglucose/ofertas",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://drogariavenancio.vteximg.com.br/arquivos/ids/8144417-160-160/medicamento_comprimido_vermelha.jpg.jpg?v=639203497974470000",
+      "origin": "https://bula.com.br/aglucose/ofertas",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://bula.com.br/assets/images/thumbnail.png",
+      "origin": "https://bula.com.br/aglucose/ofertas",
+      "sha256": "f5fb99d48d5438f05244a83590c2098210e3e8f6b5ccd123156371cb059c5645",
+      "reason": "duplicate_asset"
+    },
+    {
+      "url": "https://res11.bulas.med.br/v/0.2.133/_imgs/bulas/bulas-med-br-logo.png",
+      "origin": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1418385/aglucose.htm",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://res11.bulas.med.br/v/0.2.133/_imgs/bulas/search-32-w.png",
+      "origin": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1418385/aglucose.htm",
+      "reason": "candidate_error:ValueError"
+    },
+    {
+      "url": "https://res11.bulas.med.br/v/0.2.133/_imgs/bulas/index-32-w.png",
+      "origin": "https://www.bulas.med.br/p/bulas-de-medicamentos/bula/1418385/aglucose.htm",
+      "reason": "candidate_error:ValueError"
+    }
+  ],
+  "research_observations": [
+    {
+      "url": "https://consultaremedios.com.br/aglucose/bula",
+      "publisher_group": "consultaremedios.com.br",
+      "fact": "Aglucose: bula, para que serve e como usar | CR Categorias Todos os departamentos Acessórios para a Saúde Acessórios para a Saúde Porta-comprimidos Alimentos e Bebidas Alimentos e Bebidas Balas Chicletes Chocolate Comple",
+      "observed_at": "2026-12-11T23:18:06.629243+00:00"
+    },
+    {
+      "url": "https://bula.com.br/aglucose",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose: para que serve e como usar | Bula Categorias Perguntas 0 Carrinho Buscar... Bula Aglucose Comparando preços nas farmácias… Hoje a partir de em Comparar todas → Princípio ativo: Acarbose Classe Terapêutica: Anti",
+      "observed_at": "2026-12-11T23:18:18.154616+00:00"
+    },
+    {
+      "url": "https://bula.com.br/aglucose/ofertas",
+      "publisher_group": "bula.com.br",
+      "fact": "Aglucose: ofertas, preços e onde comprar Categorias Perguntas 0 Carrinho Buscar... Onde encontrar Aglucose Compare preços em farmácias parceiras e veja as apresentações disponíveis. Princípio ativo: Acarbose Genérico e o",
+      "observed_at": "2026-12-11T23:18:20.356991+00:00"
+    }
+  ],
+  "search_round": {
+    "policy_id": "CIVE-PROVAO-024",
+    "outcome": "no_usable_image",
+    "completed": true,
+    "pages": [
+      {
+        "url": "https://consultaremedios.com.br/aglucose/bula",
+        "publisher_group": "consultaremedios.com.br",
+        "observed_at": "2026-12-11T23:18:06.629243+00:00",
+        "text_sha256": "7fe891b1b849b6eb3be69217debc17293506858a91ed00ee4edfaf7e25e6ccab"
+      },
+      {
+        "url": "https://bula.com.br/aglucose",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:18:18.154616+00:00",
+        "text_sha256": "bb9251f17af0e7e6a056a8d09c5bba9cfc3822e077ffcfc996119264f02dbc93"
+      },
+      {
+        "url": "https://bula.com.br/aglucose/ofertas",
+        "publisher_group": "bula.com.br",
+        "observed_at": "2026-12-11T23:18:20.356991+00:00",
+        "text_sha256": "afedfbaa9ecf6fee750b124fd154d9f9110b7f67377335f6eb868e2d9a5406fa"
+      }
+    ]
+  },
+  "model_trace": [
+    {
+      "model": "gemini-3.1-flash-lite",
+      "http_attempts": 1,
+      "usage": {
+        "promptTokenCount": 7877,
+        "candidatesTokenCount": 252,
+        "totalTokenCount": 8129,
+        "thoughtsTokenCount": 0
+      }
+    }
+  ]
+}
