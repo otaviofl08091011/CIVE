@@ -6,6 +6,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 import requests
 import cloud_worker as v4
+from adaptive_v5 import AdaptiveGemini,Budget
 from worker import GitHub, ROOT, ROLES, SOURCE_SHA, N_KEYS
 from providers import Search, anchored_evidence, compact, now
 from v5_core import AUTH_PATH, authorization, image_queries, select_candidates, completion_priority, verified_receipt, explicit_restriction
@@ -45,7 +46,7 @@ def load_controls(gh):
 def packet(gh,role,controls,source):
     p=gh.get(ROOT+"/runtime-inbox/"+role+".json")["body"]
     tasks=v4.validate_packet(p,role,controls,source)
-    if not {"CIVE-PROVAO-023","CIVE-PROVAO-024","CIVE-PROVAO-025"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
+    if not {"CIVE-PROVAO-023","CIVE-PROVAO-024","CIVE-PROVAO-025","CIVE-PROVAO-026"}<={x.get("case_id") for x in p["policy"]}:raise ValueError("V5 policy not compiled")
     return p,tasks
 def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
     windows=[{**p,"text":v4.source_excerpt(p,row,6500)} for p in pages]
@@ -56,6 +57,16 @@ def checked_answer(model,role,row,pages,policy,peers=None,image=None,url=None):
     ans=model.ask(prompt,data,image,role=role)
     ev=anchored_evidence(ans,windows)
     strong=v4.evidence_ok(ev,windows,row) and ans.get("independent_sources_confirmed") is True and ans.get("no_unresolved_identity_conflict") is True
+    # Escalation is not a vote or a substitute for evidence. Revalidate the stronger
+    # answer against exactly the same retrieved text and image bytes.
+    needed={"NOMEN":N_KEYS,"VISUS":("inspected","identity_confirmed","recognizable"),"VERITAS":("title_confirmed",)+(("image_confirmed","inspected","recognizable") if image else ())}[role]
+    if (not strong or not all(ans.get(k) is True for k in needed)) and isinstance(model,AdaptiveGemini) and model.can_escalate(role,ans,row,windows,image):
+        model.escalate("evidence_present_analysis_inconclusive")
+        try:
+            ans=model.ask(prompt+" Resolve ambiguity conservatively. If conflict persists, do not confirm.",data,image,role=role)
+            ev=anchored_evidence(ans,windows)
+            strong=v4.evidence_ok(ev,windows,row) and ans.get("independent_sources_confirmed") is True and ans.get("no_unresolved_identity_conflict") is True
+        finally:model.model=model.base_model
     return ans,ev,strong
 def seed_urls(t,role,gh):
     # Search is optional; earlier evidence and reviewed source URLs are leads, never automatic proof.
@@ -74,7 +85,7 @@ def seed_urls(t,role,gh):
 def generic_candidate(url):
     # Exact known placeholders or explicit placeholder filename; not a licensing check.
     return bool(re.search(r"brace_tarja_vermelha|/tarja_vermelha\.png|/pharmaceutic_form/|/14981921\.webp|placeholder|no[-_]image",url or "",re.I))
-def candidates(web,pages,row):
+def candidates(web,pages,row,attempt=1):
     # First extract candidate assets from actual pages; then six configured image searches.
     for p in pages:
         if v4.restricted_image_page(p):continue
@@ -84,7 +95,8 @@ def candidates(web,pages,row):
     endpoint=os.getenv("CIVE_SEARCH_URL","")
     if not endpoint or os.getenv("CIVE_ALLOW_SEARCH")!="1":return
     search=Search(endpoint,public_only=True)
-    for query in image_queries(row):
+    queries=image_queries(row);offset=(attempt-1)%len(queries)
+    for query in queries[offset:]+queries[:offset]:
         if time.monotonic()>web.deadline-20:break
         try:
             for hit in search.query(query,images=True):
@@ -134,7 +146,19 @@ def photo_search_history(gh,gtin,current):
     return {"rounds":len(tickets),"sites":len(hosts),"tickets":tickets,"eligible":len(tickets)>=5 and len(hosts)>=3}
 
 def run_visus(gh,t,row,policy,model,web):
-    pages=v4.research(t,row,"VISUS",model,web,{},extra_urls=seed_urls(t,"VISUS",gh))
+    prior=t["tasks"]["VISUS"].get("previous")
+    history=gh.read_ref(prior) if prior else {}
+    past_pages=set();past_rejected=set();seen=set();b=history
+    for _ in range(20):
+        if not b or b.get("ticket") in seen or b.get("gtin")!=t["gtin"] or b.get("role")!="VISUS":break
+        seen.add(b.get("ticket"))
+        past_pages.update(x["url"] for x in (b.get("search_round") or {}).get("pages",[]) if isinstance(x.get("url"),str))
+        past_rejected.update(x["url"] for x in b.get("candidate_attempts",[]) if x.get("reason")=="restriction_or_invalid_provenance")
+        ref=b.get("previous_report")
+        if not ref:break
+        try:b=gh.read_ref(ref)
+        except (ValueError,KeyError,OSError,requests.RequestException):break
+    pages=v4.research(t,row,"VISUS",model,web,{},extra_urls=seed_urls(t,"VISUS",gh),prior_urls=past_pages)
     declaration=gh.get(AUTH_PATH)["body"]
     by_url={p["url"]:p for p in pages}
     def acquire(c):
@@ -149,11 +173,10 @@ def run_visus(gh,t,row,policy,model,web):
         src=[p]+[x for x in pages if x["url"]!=p["url"]]
         a,ev,strong=checked_answer(model,"VISUS",row,src,policy,image=im,url=c["url"])
         return {**a,"evidence":ev,"evidence_ok":strong and a.get("scope_conflict") is False}
-    prior=t["tasks"]["VISUS"].get("previous")
-    history=gh.read_ref(prior) if prior else {}
-    rejected={x["url"] for x in (history or {}).get("candidate_attempts",[]) if x.get("reason") in ("identity_or_visual_evidence_failed","restriction_or_invalid_provenance")}
-    available=(c for c in candidates(web,pages,row) if c["url"] not in rejected and not generic_candidate(c["url"]))
+    rejected=past_rejected|{x["url"] for x in (history or {}).get("candidate_attempts",[]) if x.get("reason") in ("identity_or_visual_evidence_failed","restriction_or_invalid_provenance")}
+    available=(c for c in candidates(web,pages,row,t["attempt"]) if c["url"] not in rejected and not generic_candidate(c["url"]))
     selected=select_candidates(available,acquire,inspect,authorize,max_attempts=8,can_continue=lambda:model.calls<v4.MAX_CALLS and time.monotonic()<web.deadline-20)
+    if isinstance(model,AdaptiveGemini) and model.budget.stop_reason:raise RuntimeError(model.budget.stop_reason)
     if not selected["candidate"]:
         observations=v4.pending_research(pages,row,"no_usable_image").get("research_observations",[])
         attempts=selected["attempts"]
@@ -209,15 +232,16 @@ def batch_path(t):
     # One immutable decision per current round + peer revisions, even across process restart.
     identity=json.dumps([t["gtin"],t["round"],t["peer_report_revision"]],sort_keys=True,separators=(",",":"))
     return ROOT+"/decisoes/batch-v5-"+t["gtin"]+"-r"+str(t["round"])+"-"+hashlib.sha256(identity.encode()).hexdigest()[:20]+".json"
-def execute_role(gh,role,t,p,source,deadline):
+def execute_role(gh,role,t,p,source,deadline,budget=None):
     current(gh,role,t,source)
     if gh.get(batch_path(t) if role=="VERITAS" else t["report_path"],True) is not None:return True
-    row=source[t["gtin"]];model=v4.Gemini(os.environ["GEMINI_API_KEY"]);model.deadline=min(deadline,time.monotonic()+v4.MAX_TICKET_SECONDS)
+    row=source[t["gtin"]];model=AdaptiveGemini(os.environ["GEMINI_API_KEY"],budget or Budget());model.deadline=min(deadline,time.monotonic()+v4.MAX_TICKET_SECONDS)
     web=v4.ResearchWeb();web.deadline=model.deadline
     if role=="NOMEN":result=run_nomen(gh,t,row,p["policy"],model,web)
     elif role=="VISUS":result=run_visus(gh,t,row,p["policy"],model,web)
     else:result=run_veritas(gh,t,row,p["policy"],model,web)
     if result is None:return False
+    result["model_trace"]=model.trace
     current(gh,role,t,source)
     if role=="VERITAS":
         path=batch_path(t)
@@ -229,6 +253,8 @@ def execute_role(gh,role,t,p,source,deadline):
     return saved
 def nexus(gh,source,focus=None,max_seconds=900):
     deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();attempted={};selected=focus;baseline=None
+    budget=Budget(int(os.getenv("CIVE_MAX_MODEL_CALLS","12")))
+    Search.reset_execution()
     while time.monotonic()<deadline-20:
         controls=load_controls(gh);q=controls["queue"]["body"];choices=[]
         if selected and q["items"].get(selected,{}).get("approved"):
@@ -246,6 +272,8 @@ def nexus(gh,source,focus=None,max_seconds=900):
         if selected is None and choices:
             selected=min(choices,key=lambda x:(*completion_priority(q["items"][x[1]["gtin"]],x[1]),0 if x[0]=="VERITAS" else 1))[1]["gtin"]
         if selected is not None and baseline is None:baseline=q["items"][selected]["audit_round"]
+        if budget.stop_reason or not budget.remaining():
+            v4.log(event="v5_budget_stop",gtin=selected,reason=budget.stop_reason or "execution_cap",usage=budget.usage_by_model);return False
         progressed=False
         for role,t,p in choices:
             if t["gtin"]!=selected:continue
@@ -255,13 +283,19 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if count>=2 or (count and time.monotonic()-last<60):continue
             attempted[key]=(count+1,time.monotonic())
             try:
-                if execute_role(gh,role,t,p,source,deadline):done.add(key);progressed=True;break
+                if execute_role(gh,role,t,p,source,deadline,budget):done.add(key);progressed=True;break
             except (ValueError,OSError,requests.RequestException,RuntimeError) as exc:
                 v4.log(event="v5_role_retry",role=role,gtin=selected,error=type(exc).__name__)
         if not progressed:time.sleep(10)
-    v4.log(event="v5_timeout_unresolved",gtin=selected,approved=0);return False
+    v4.log(event="v5_timeout_unresolved",gtin=selected,approved=0,usage=budget.usage_by_model);return False
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--gtin");ap.add_argument("--max-seconds",type=int,default=900);args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--gtin");ap.add_argument("--search-smoke",action="store_true");ap.add_argument("--max-seconds",type=int,default=900);args=ap.parse_args()
+    if args.search_smoke:
+        if os.getenv("CIVE_ALLOW_SEARCH")!="1" or os.getenv("CIVE_SEARCH_AUTH")!="cloud_run":raise ValueError("authenticated search not enabled")
+        Search.reset_execution();provider=Search(os.environ["CIVE_SEARCH_URL"],public_only=True)
+        general=provider.query('"7894916503761" Aglucose');images=provider.query('"Aglucose" embalagem',images=True)
+        v4.log(event="v5_search_smoke",general_results=len(general),image_results=len(images),writes=False,model_calls=0)
+        raise SystemExit(0 if general and any(x.get("img_src") or x.get("image") for x in images) else 3)
     if not 60<=args.max_seconds<=1800:raise ValueError("invalid budget")
     if os.getenv("CIVE_V5_STAGING")!="1" or os.getenv("CIVE_WRITE")!="1" or os.getenv("CIVE_ALLOW_API")!="1" or os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("explicit staging/API opt-in required")
     if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br"

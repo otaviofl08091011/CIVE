@@ -128,7 +128,7 @@ class Gemini:
         self.usage={"promptTokenCount":0,"candidatesTokenCount":0,"totalTokenCount":0}
         if not re.fullmatch(r"[a-zA-Z0-9._-]{1,100}",self.model):raise ValueError("bad model")
     def call(self,parts,instruction,schema=None):
-        if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
+        if self.calls>=getattr(self,"call_limit",MAX_CALLS):raise RuntimeError("model call cap reached")
         if sum(len(p.get("text","").encode("utf-8")) for p in parts)+len(instruction.encode("utf-8"))>MAX_REQUEST_TEXT_BYTES:
             raise RuntimeError("model text budget exceeded")
         payload={"systemInstruction":{"parts":[{"text":instruction}]},
@@ -137,7 +137,7 @@ class Gemini:
         payload["generationConfig"]["responseMimeType"]="application/json"
         if schema is not None:payload["generationConfig"]["responseJsonSchema"]=schema
         for attempt in range(2):
-            if self.calls>=MAX_CALLS:raise RuntimeError("model call cap reached")
+            if self.calls>=getattr(self,"call_limit",MAX_CALLS):raise RuntimeError("model call cap reached")
             remaining=self.deadline-time.monotonic()
             if remaining<12:raise RuntimeError("ticket deadline reached")
             self.calls+=1
@@ -146,9 +146,9 @@ class Gemini:
                               headers={"x-goog-api-key":self.key,"Content-Type":"application/json"},
                               json=payload,timeout=(min(10,remaining/3),min(60,remaining-5)),allow_redirects=False)
             except requests.ConnectTimeout:
-                if attempt or self.calls>=MAX_CALLS:raise
+                if attempt or self.calls>=getattr(self,"call_limit",MAX_CALLS):raise
                 log(event="gemini_retry",reason="connect_timeout",call=self.calls);time.sleep(2);continue
-            if r.status_code in (500,502,503,504) and not attempt and self.calls<MAX_CALLS:
+            if r.status_code in (500,502,503,504) and not attempt and self.calls<getattr(self,"call_limit",MAX_CALLS):
                 log(event="gemini_retry",reason="transient_http",status=r.status_code,call=self.calls);time.sleep(2);continue
             break
         if r.status_code!=200:raise RuntimeError("Gemini HTTP "+str(r.status_code))
@@ -160,7 +160,7 @@ class Gemini:
             for k in self.usage:
                 v=usage.get(k)
                 if type(v) is int and v>=0:self.usage[k]+=v
-        log(event="gemini_usage",call=self.calls,usage=usage)
+        log(event="gemini_usage",model=self.model,call=self.calls,usage=usage)
         candidates=d.get("candidates")
         if not isinstance(candidates,list) or not candidates or not isinstance(candidates[0],dict):
             raise ModelResponseError("no_candidate")
@@ -281,7 +281,7 @@ def expand_excerpt(page,excerpt,budget=8500):
     start=max(0,min(len(text)-budget,pos-(budget-len(excerpt))//2))
     return text[start:start+budget]
 
-def discover_urls(row):
+def discover_urls(row,variant=0):
     # Optional operator-configured SearXNG. No provisioned service or paid grounding.
     endpoint=os.getenv("CIVE_SEARCH_URL","")
     if os.getenv("CIVE_ALLOW_SEARCH","0")!="1" or not endpoint:return []
@@ -293,6 +293,9 @@ def discover_urls(row):
     search=Search(endpoint,public_only=True)
     results=[]
     queries=[row["gtin"]+" "+row["brand"],row["brand"]+" "+row["source_presentation"]+" "+row["gtin"]]
+    if variant:
+        queries=[f'"{row["gtin"]}"',f'"{row["brand"]}" {row["source_presentation"]} embalagem',f'"{row["registration"]}" "{row["brand"]}"' ]
+        offset=(variant-1)%len(queries);queries=queries[offset:]+queries[:offset]
     for q in queries[:MAX_SEARCH_QUERIES]:
         try:
             for hit in search.query(q):
@@ -301,7 +304,7 @@ def discover_urls(row):
             log(event="search_unavailable",error=type(exc).__name__)
     return list(dict.fromkeys(results))[:12]
 
-def research(t,row,role,model,web,peers,extra_urls=()):
+def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
     used={e.get("url") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
@@ -310,6 +313,9 @@ def research(t,row,role,model,web,peers,extra_urls=()):
     pending=list(dict.fromkeys(checkpoint_urls(t)+list(extra_urls)+reviewed_urls(row)))
     # Discovery is lazy: consume existing evidence seeds before paying latency for search.
     searched=False; started=time.monotonic()
+    # For a repeated visual ticket, discover genuinely new leads before old seeds.
+    if prior_urls and os.getenv("CIVE_ALLOW_SEARCH")=="1":
+        pending=list(dict.fromkeys(discover_urls(row,variant=t.get("attempt",1))+pending));searched=True
     deadline=getattr(web,"deadline",None)
     if not isinstance(deadline,(float,int)):deadline=started+MAX_TICKET_SECONDS
     while attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES and time.monotonic()<deadline-15:
@@ -322,8 +328,8 @@ def research(t,row,role,model,web,peers,extra_urls=()):
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
         groups={p["publisher_group"] for p in pages}
         def priority(u):
-            try:return group(u) in groups
-            except ValueError:return True
+            try:return (u in prior_urls,group(u) in groups)
+            except ValueError:return (True,True)
         pending.sort(key=priority)
         raw=pending.pop(0)
         try:

@@ -402,6 +402,16 @@
         "CIVE-PROVAO-025: aceitar contribuições de qualquer GTIN válido, inclusive fora da CMED. Título comercial validado e padronizado pelo NOMEN e confirmado pelo VERITAS é obrigatório em todo produto aprovado. Fotografia opcional somente pela exceção 024. Cliente contribui apenas com campos globais ausentes, nunca substitui título ou foto aprovados; bloquear também no servidor, inclusive concorrência. NOMEN pesquisa e normaliza título, VISUS inspeciona a foto enviada (mãos, fundo, ângulo e estética permitidos; produto e apresentação reconhecíveis e embalagem em boas condições), VERITAS confirma identidade e correspondência, NEXUS coordena. Cadastro privado provisório não depende da aprovação global. Sem nova pesquisa automática de foto de produto já aprovado sem foto; apenas contribuição manual. Não publicar dados privados, foto pessoal ou contribuição não validada; não exigir dados de estoque, lote ou validade. Manter segregação de clientes e não alterar produção."
       ],
       "limits": "Implementação isolada; não representa deploy, catálogo real aprovado ou ponte Supabase ativa. Contribuições são privadas até validação. Não altera histórico de decisões, estoque particular ou produção."
+    },
+    {
+      "case_id": "CIVE-PROVAO-026",
+      "role": "NEXUS",
+      "decision": "bounded_adaptive_intelligence_and_authenticated_search",
+      "owner_justification": "Autorizada a implementação da inteligência adaptativa e pesquisa externa discutidas, preservando limites de custo e critérios aprovados.",
+      "derived_guidance": [
+        "CIVE-PROVAO-026: NEXUS aplica código determinístico primeiro, modelo econômico por padrão e no máximo uma escalada por tarefa quando fontes recuperadas e independentes sustentam análise adicional. Não escalar ausência de evidência, incompatibilidade inequívoca, erro HTTP, indisponibilidade ou cota. Limites por execução e tarefa; 429/403 interrompem geração, sem fallback para serviços pagos. Pesquisa externa autenticada e opcional, com descoberta textual e visual, consultas variadas, cache temporário e histórico de relatórios. Resultados de busca são pistas, nunca prova; recuperar páginas e imagens com regras de acesso, grupos independentes e verificação real. Nenhum gate 023/024/025 é relaxado. Não reabrir produtos aprovados sem foto. Ativação somente com verificação do operador das cotas e custos; não presumir gratuidade."
+      ],
+      "limits": "Código experimental. Cotas da conta não verificadas. Serviço não provisionado por este commit; não há benchmark real de 30 produtos. Nenhuma alteração em produção."
     }
   ],
   "note": "Somente avaliações expressas pelo usuário. Orientações derivadas são limitadas ao escopo da decisão."

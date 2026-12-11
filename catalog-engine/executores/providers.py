@@ -84,9 +84,18 @@ class PublicWeb:
         return {"width":w,"height":h,"sha256":hashlib.sha256(data).hexdigest(),"b64":base64.b64encode(out.getvalue()).decode()}
 
 class Search:
+    _cache={};_requests=0
+    @classmethod
+    def reset_execution(cls):cls._cache.clear();cls._requests=0
     def __init__(self,url,public_only=False):
         self.url=url.rstrip("/"); self.public_only=public_only
     def query(self,q,images=False):
+        authenticated=self.public_only and os.getenv("CIVE_SEARCH_AUTH")=="cloud_run"
+        cache_key=(self.url,q,images)
+        if authenticated and cache_key in self._cache:return self._cache[cache_key]
+        if authenticated:
+            if self._requests>=12:raise ValueError("search execution budget exhausted")
+            Search._requests+=1
         params={"q":q,"format":"json","language":"pt-BR","categories":"images" if images else "general"}
         if not self.public_only:
             r=requests.get(self.url+"/search",params=params,timeout=45)
@@ -100,16 +109,28 @@ class Search:
                 raise ValueError("non-public search address")
             with requests.Session() as session:
                 session.trust_env=False
-                with session.get(self.url+"/search",params=params,timeout=(5,12),allow_redirects=False,stream=True) as r:
+                headers={}
+                if authenticated:
+                    if not u.hostname.endswith(".run.app") or u.path not in ("","/") or self.url!=os.environ.get("CIVE_SEARCH_URL","").rstrip("/"):
+                        raise ValueError("invalid authenticated search audience")
+                    # Fixed metadata endpoint; no token sent to search results or redirects.
+                    token=session.get("http://metadata.google.internal/computeMetadata/v1/instance/service-accounts/default/identity",params={"audience":self.url,"format":"full"},headers={"Metadata-Flavor":"Google"},timeout=(3,5),allow_redirects=False)
+                    if token.status_code!=200 or not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+",token.text.strip()):raise ValueError("search identity token unavailable")
+                    headers["Authorization"]="Bearer "+token.text.strip()
+                with session.get(self.url+"/search",params=params,headers=headers,timeout=(5,20),allow_redirects=False,stream=True) as r:
                     if r.status_code!=200:raise ValueError("search HTTP response")
-                    data=bytearray(); end=time.monotonic()+15
+                    data=bytearray(); end=time.monotonic()+20
                     for chunk in r.iter_content(16384):
                         if time.monotonic()>end:raise TimeoutError("search deadline")
                         data.extend(chunk)
                         if len(data)>1_000_000:raise ValueError("search response too large")
                     rows=json.loads(data).get("results",[])
         if not isinstance(rows,list):raise ValueError("invalid search result")
-        return [x for x in rows if isinstance(x,dict) and isinstance(x.get("url"),str)][:12]
+        result=[x for x in rows if isinstance(x,dict) and isinstance(x.get("url"),str)][:12]
+        if authenticated:
+            self._cache[cache_key]=result
+            print(json.dumps({"event":"v5_search","category":"images" if images else "general","query_sha256":hashlib.sha256(q.encode()).hexdigest(),"results":len(result),"requests":self._requests}),flush=True)
+        return result
 
 class Model:
     def __init__(self,url,name): self.url=url.rstrip("/"); self.name=name
