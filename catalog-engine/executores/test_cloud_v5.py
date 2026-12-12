@@ -140,4 +140,36 @@ class ContinuityRecovery(unittest.TestCase):
         t={**T,"tasks":{"NOMEN":{"status":"confirmed"}}}
         self.assertIsNone(run_veritas(gh,t,{},[],Mock(),Mock()))
 
+
+class TargetedResearch(unittest.TestCase):
+    def test_targeted_discovery_excludes_peer_groups(self):
+        import cloud_worker as v4
+        row={"gtin":G,"brand":"Verzenios"};w=Mock();w.deadline=time.monotonic()+200
+        w.page.return_value={"url":"https://new.example/p","publisher_group":"new.example","text":"Verzenios "+G,"links":[]}
+        with patch.dict(os.environ,{"CIVE_ALLOW_SEARCH":"1","CIVE_SEARCH_PROVIDER":"tavily","CIVE_ALLOWED_DOMAINS":"peer.example,new.example,other.example"}),patch.object(v4,"reviewed_urls",return_value=[]),patch.object(v4,"discover_urls",return_value=["https://new.example/p"]) as discover,patch.object(v4,"original_url",side_effect=lambda u:u):
+            p=v4.research({"gtin":G,"_v5_targeted_discovery":True,"_discovery_variant":1},row,"VERITAS",Mock(),w,{"NOMEN":{"evidence":[{"url":"https://peer.example/old","publisher_group":"peer.example"}]}})
+        discover.assert_called_once_with(row,variant=1,domains=["new.example","other.example"])
+        self.assertEqual(len(p),1)
+    def test_previous_audit_leads_not_automatic_evidence(self):
+        gh=Mock();gh.read_ref.return_value={"gtin":G,"role":"VERITAS","independentEvidence":[{"url":"https://audit.example/p"}]}
+        self.assertIn("https://audit.example/p",seed_urls({"gtin":G,"last_audit":{"path":"a","sha":"b"}},"VERITAS",gh))
+    @patch("cloud_v5.time.sleep")
+    @patch("cloud_v5.time.monotonic")
+    @patch("cloud_v5.v4.log")
+    @patch("cloud_v5.execute_role",return_value=False)
+    @patch("cloud_v5.packet")
+    @patch("cloud_v5.load_controls")
+    def test_automatic_rotation_preserves_shared_budget(self,load,packet,execute,log,clock,sleep):
+        g2="7896382708497"
+        tick=iter(range(0,100000,61));clock.side_effect=lambda:next(tick)
+        def item():return {"approved":False,"audit_round":1,"tasks":{"NOMEN":{"status":"confirmed"},"VISUS":{"status":"pending"}}}
+        load.return_value={"queue":{"body":{"items":{G:item(),g2:item()}}}}
+        t={**T,"due":"2026-12-01T00:00:00Z","source_line":2}
+        t2={**t,"gtin":g2,"source_line":3}
+        packet.side_effect=lambda gh,role,c,s: ({},[t,t2]) if role=="VERITAS" else ({},[])
+        self.assertFalse(nexus(Mock(),{G:{},g2:{}},None,1800))
+        self.assertEqual([c.args[2]["gtin"] for c in execute.call_args_list],[G,G,g2,g2])
+        self.assertEqual(len({id(c.args[5]) for c in execute.call_args_list}),1)
+        self.assertEqual(log.call_args.kwargs["event"],"v5_dispatch_exhausted")
+
 if __name__=="__main__":unittest.main()

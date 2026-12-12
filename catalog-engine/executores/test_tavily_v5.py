@@ -32,4 +32,21 @@ class Tests(unittest.TestCase):
     def test_operator_review(self):
         with patch.dict(os.environ,{"CIVE_TAVILY_QUOTA_REVIEWED":"0"}):
             with self.assertRaisesRegex(ValueError,"quota review"):TavilySearch.fetch("a")
+
+    @patch("tavily_v5.requests.Session")
+    def test_targeted_cache_is_separate_and_budget_shared(self,S):
+        s=S.return_value.__enter__.return_value;r=s.post.return_value.__enter__.return_value;r.status_code=200
+        r.iter_content.return_value=[json.dumps({"results":[{"url":"https://store.invalid/p"}],"usage":{"credits":1}}).encode()]
+        TavilySearch.query("fixture",include_domains=["store.invalid"])
+        TavilySearch.query("fixture",True,include_domains=["store.invalid"])
+        TavilySearch.query("fixture",include_domains=["other.invalid"])
+        self.assertEqual(s.post.call_count,2)
+        self.assertEqual(s.post.call_args_list[0].kwargs["json"]["include_domains"],["store.invalid"])
+        self.assertEqual(s.post.call_args_list[1].kwargs["json"]["include_domains"],["other.invalid"])
+        self.assertEqual(TavilySearch.credits,2)
+        with self.assertRaisesRegex(ValueError,"budget"):TavilySearch.query("new")
+    def test_invalid_filter(self):
+        with self.assertRaisesRegex(ValueError,"domain filter"):TavilySearch.fetch("fixture",include_domains=["https://private.invalid"])
+        self.assertEqual(TavilySearch.attempts,0)
+
 if __name__=="__main__":unittest.main()

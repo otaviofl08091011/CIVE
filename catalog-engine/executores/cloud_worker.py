@@ -291,7 +291,7 @@ def expand_excerpt(page,excerpt,budget=8500):
     start=max(0,min(len(text)-budget,pos-(budget-len(excerpt))//2))
     return text[start:start+budget]
 
-def discover_urls(row,variant=0):
+def discover_urls(row,variant=0,*,domains=None):
     # Optional operator-configured SearXNG. No provisioned service or paid grounding.
     endpoint=os.getenv("CIVE_SEARCH_URL","")
     if os.getenv("CIVE_ALLOW_SEARCH","0")!="1" or not endpoint:return []
@@ -306,9 +306,13 @@ def discover_urls(row,variant=0):
     if variant:
         queries=[f'"{row["gtin"]}"',f'"{row["brand"]}" {row["source_presentation"]} embalagem',f'"{row["registration"]}" "{row["brand"]}"' ]
         offset=(variant-1)%len(queries);queries=queries[offset:]+queries[:offset]
-    for q in queries[:MAX_SEARCH_QUERIES]:
+    # A targeted V5 pass conserves credits for other products. Legacy V4 unchanged.
+    cap=(1 if variant else 2) if domains is not None else MAX_SEARCH_QUERIES
+    if domains is not None and not domains:return []
+    for q in queries[:cap]:
         try:
-            for hit in search.query(q):
+            hits=search.query(q,include_domains=domains) if domains is not None else search.query(q)
+            for hit in hits:
                 if isinstance(hit.get("url"),str):results.append(hit["url"])
         except (ValueError,OSError,requests.RequestException,KeyError) as exc:
             log(event="search_unavailable",error=type(exc).__name__)
@@ -333,26 +337,32 @@ def research(t,row,role,model,web,peers,extra_urls=(),prior_urls=()):
     used_groups={e.get("publisher_group") for p in peers.values() for e in (p or {}).get("evidence",[]) if isinstance(e,dict)}
     used_hosts={group(u) for u in used if isinstance(u,str)}
     used={urldefrag(u)[0] for u in used if isinstance(u,str)}
+    targeted=t.get("_v5_targeted_discovery") is True and os.getenv("CIVE_SEARCH_PROVIDER")=="tavily"
+    def discover(v):
+        if not targeted:return discover_urls(row,variant=v)
+        domains=sorted({d.strip().lower() for d in os.getenv("CIVE_ALLOWED_DOMAINS","").split(",") if d.strip()})
+        if role=="VERITAS":domains=[d for d in domains if group("https://"+d) not in used_hosts|used_groups]
+        return discover_urls(row,variant=v,domains=domains[:100])
     seen=set(); pages=[]; failures={}; attempts=0; examined=0
     pending=list(dict.fromkeys(checkpoint_urls(t)+list(extra_urls)+reviewed_urls(row)))
     # Discovery is lazy: consume existing evidence seeds before paying latency for search.
     searched=False; started=time.monotonic()
     # For a repeated visual ticket, discover genuinely new leads before old seeds.
     if (prior_urls or variant) and os.getenv("CIVE_ALLOW_SEARCH")=="1":
-        pending=list(dict.fromkeys(discover_urls(row,variant=variant or t.get("attempt",1))+pending));searched=True
+        pending=list(dict.fromkeys(discover(variant or t.get("attempt",1))+pending));searched=True
     deadline=getattr(web,"deadline",None)
     if not isinstance(deadline,(float,int)):deadline=started+MAX_TICKET_SECONDS
     while attempts<MAX_PAGE_ATTEMPTS and examined<30 and len(pages)<MAX_PAGES and time.monotonic()<deadline-15:
         if not pending:
             if searched:break
             searched=True
-            pending=[u for u in discover_urls(row,variant=variant) if u not in seen]
+            pending=[u for u in discover(variant) if u not in seen]
             if not pending:break
         examined+=1
         # Prefer a new publisher before revisiting a known one; never count peer sites as independent.
         groups={p["publisher_group"] for p in pages}
         def priority(u):
-            try:return (u in prior_urls,group(u) in groups)
+            try:return (u in prior_urls,group(u) in groups, row["gtin"] not in u if targeted else False)
             except ValueError:return (True,True)
         pending.sort(key=priority)
         raw=pending.pop(0)

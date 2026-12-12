@@ -1,5 +1,5 @@
 """Official Tavily REST search. Discovery only, never evidence or authorization."""
-import hashlib,json,os,time
+import hashlib,json,os,re,time
 from urllib.parse import urlsplit
 import requests
 ENDPOINT="https://api.tavily.com/search"
@@ -31,16 +31,21 @@ class TavilySearch:
     @classmethod
     def reset(cls):cls.cache.clear();cls.attempts=0;cls.credits=0;cls.stop=None
     @classmethod
-    def query(cls,q,images=False):
-        data=cls.fetch(q)
+    def query(cls,q,images=False,*,include_domains=None):
+        data=cls.fetch(q,include_domains=include_domains)
         # For image discovery, linked assets first; page leads allow fetching actual
         # product HTML and finding its own images, never guessing provenance.
         return (data["images"]+data["pages"])[:12] if images else data["pages"]
     @classmethod
-    def fetch(cls,q):
+    def fetch(cls,q,*,include_domains=None):
         if cls.stop:raise ValueError(cls.stop)
         if not isinstance(q,str) or not 1<=len(q)<=400:raise ValueError("invalid search query")
-        if q in cls.cache:return cls.cache[q]
+        domains=None
+        if include_domains is not None:
+            if not isinstance(include_domains,(list,tuple)) or not 1<=len(include_domains)<=100 or any(not isinstance(d,str) or not re.fullmatch(r"[a-z0-9.-]{1,253}",d) or "." not in d for d in include_domains):raise ValueError("invalid search domain filter")
+            domains=sorted(set(include_domains))
+        cache_key=(q,tuple(domains or ()))
+        if cache_key in cls.cache:return cls.cache[cache_key]
         cap=int(os.getenv("CIVE_TAVILY_MAX_REQUESTS","6"))
         if not 1<=cap<=12:raise ValueError("invalid Tavily execution cap")
         if cls.attempts>=cap:raise ValueError("Tavily execution budget exhausted")
@@ -51,7 +56,7 @@ class TavilySearch:
         cls.credits+=1
         with requests.Session() as s:
             s.trust_env=False
-            with s.post(ENDPOINT,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},json={"query":q,"topic":"general","search_depth":"basic","auto_parameters":False,"max_results":8,"include_answer":False,"include_raw_content":False,"include_images":True,"include_image_descriptions":True,"include_usage":True,"country":"brazil","language":"pt","safe_search":True},timeout=(5,20),allow_redirects=False,stream=True) as r:
+            with s.post(ENDPOINT,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"},json={"query":q,"topic":"general","search_depth":"basic","auto_parameters":False,"max_results":8,"include_answer":False,"include_raw_content":False,"include_images":True,"include_image_descriptions":True,"include_usage":True,"country":"brazil","language":"pt","safe_search":True,**({"include_domains":domains} if domains is not None else {})},timeout=(5,20),allow_redirects=False,stream=True) as r:
                 if r.status_code!=200:
                     if r.status_code in (401,403,429,432,433):cls.stop="Tavily access or quota stop"
                     raise ValueError("Tavily HTTP "+str(r.status_code))
@@ -64,6 +69,6 @@ class TavilySearch:
         credits=usage.get("credits") if isinstance(usage,dict) else None
         if type(credits) is int and credits>1:
             cls.credits+=credits-1;cls.stop="unexpected Tavily credit usage";raise ValueError(cls.stop)
-        cls.cache[q]=result
-        print(json.dumps({"event":"v5_tavily_search","query_sha256":hashlib.sha256(q.encode()).hexdigest(),"pages":len(result["pages"]),"linked_images":len(result["images"]),"unlinked_images":result["unlinked_image_count"],"attempts":cls.attempts,"reserved_credits":cls.credits}),flush=True)
+        cls.cache[cache_key]=result
+        print(json.dumps({"event":"v5_tavily_search","query_sha256":hashlib.sha256(q.encode()).hexdigest(),"pages":len(result["pages"]),"linked_images":len(result["images"]),"unlinked_images":result["unlinked_image_count"],"attempts":cls.attempts,"reserved_credits":cls.credits,"targeted_domains":len(domains or ())}),flush=True)
         return result

@@ -2,7 +2,7 @@
   "version": 1,
   "status": "discovery_leads_only",
   "observed_at": "2026-12-11",
-  "notes": "URLs discovered from public indexed pages and existing reports. Re-fetch under access rules; do not count as evidence before actual verification. Explicit source conflicts remain unresolved. Known generic image links are not accepted photos. Additional Aglucose leads 2026-12-11: exact EAN publicly indexed by SEFAZ SP, Drogaria Total, UltraMed, Sara and App Pharma. These are discovery leads, not cloud retrieval or independent confirmation. Actual access, identity, upstream publisher relationships and conflicts must still be checked.",
+  "notes": "URLs discovered from public indexed pages and existing reports. Re-fetch under access rules; do not count as evidence before actual verification. Explicit source conflicts remain unresolved. Known generic image links are not accepted photos. Additional Aglucose leads 2026-12-11: exact EAN publicly indexed by SEFAZ SP, Drogaria Total, UltraMed, Sara and App Pharma. These are discovery leads, not cloud retrieval or independent confirmation. Actual access, identity, upstream publisher relationships and conflicts must still be checked. Verzenios leads checked in public search 2026-12-11; exact GTIN is indexed by multiple stores. They are only leads; cloud fetch, literal evidence, publisher independence, and full audit remain mandatory.",
   "products": {
     "7894916503761": {
       "NOMEN": [
@@ -64,6 +64,30 @@
         "https://legislacao.fazenda.sp.gov.br/Paginas/Portaria-SRE-77-de-2024.aspx",
         "https://www.sara.com.br/produto/baycuten-n-10-mg-g-0443-mg-g-creme-dermatologica-com-40-g-bayer-sa-7891106000956",
         "https://www.drogariavenancio.com.br/baycuten-n-bayer-40g-creme-dermatologico/p"
+      ]
+    },
+    "7896382708480": {
+      "NOMEN": [
+        "https://agillecorp.com.br/verzenios-150-mg-c-30-cpr-rev",
+        "https://lojavirtual.oncoexpress.com.br/produto/verzenios-150-mg-30-cp-abemaciclibe-eli-lilly/",
+        "https://www.novamedicamentos.com.br/verzenios-150-mg-c-30-150mg-cx-30-comp-rev",
+        "https://www.drogasil.com.br/verzenios-150-mg-c-30-cp-907670.html"
+      ],
+      "VISUS": [
+        "https://agillecorp.com.br/verzenios-150-mg-c-30-cpr-rev",
+        "https://lojavirtual.oncoexpress.com.br/produto/verzenios-150-mg-30-cp-abemaciclibe-eli-lilly/",
+        "https://www.novamedicamentos.com.br/verzenios-150-mg-c-30-150mg-cx-30-comp-rev",
+        "https://www.drogasil.com.br/verzenios-150-mg-c-30-cp-907670.html",
+        "https://apppharma.com.br/produto/verzenios-mg-eli-lilly-comprimidos-130691",
+        "https://www.drogariavenancio.com.br/verzenios-150mg-30-comprimidos-revestidos/p"
+      ],
+      "VERITAS": [
+        "https://agillecorp.com.br/verzenios-150-mg-c-30-cpr-rev",
+        "https://lojavirtual.oncoexpress.com.br/produto/verzenios-150-mg-30-cp-abemaciclibe-eli-lilly/",
+        "https://www.novamedicamentos.com.br/verzenios-150-mg-c-30-150mg-cx-30-comp-rev",
+        "https://www.drogasil.com.br/verzenios-150-mg-c-30-cp-907670.html",
+        "https://apppharma.com.br/produto/verzenios-mg-eli-lilly-comprimidos-130691",
+        "https://www.drogariavenancio.com.br/verzenios-150mg-30-comprimidos-revestidos/p"
       ]
     }
   },

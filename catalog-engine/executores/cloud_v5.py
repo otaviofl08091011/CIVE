@@ -76,6 +76,12 @@ def seed_urls(t,role,gh):
     catalog=json.loads(SEEDS_PATH.read_text(encoding="utf-8"))
     cfg=catalog.get("products",{}).get(t["gtin"],{})
     urls=list(cfg.get(role,[]))
+    if role=="VERITAS" and t.get("last_audit"):
+        try:
+            audit=gh.read_ref(t["last_audit"])
+            if audit.get("gtin")==t["gtin"] and audit.get("role")=="VERITAS":
+                urls.extend(x["url"] for x in audit.get("independentEvidence",[]) if isinstance(x.get("url"),str))
+        except (ValueError,KeyError,OSError,requests.RequestException):pass
     if role!="VERITAS":
         for r in ("NOMEN","VISUS"):
             ref=t["tasks"].get(r,{}).get("previous")
@@ -212,7 +218,7 @@ def run_veritas(gh,t,row,policy,model,web):
         if b.get("gtin")!=t["gtin"] or b.get("role")!=r:raise ValueError("peer identity mismatch")
     pages=v4.research(t,row,"VERITAS",model,web,peers,extra_urls=seed_urls(t,"VERITAS",gh))
     if len({p["publisher_group"] for p in pages})<2:
-        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(pages));return None
+        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(pages),reason="insufficient_retrieved_groups");return None
     v=peers["VISUS"];im=None;rights=None
     if v.get("image_reference") and v.get("source_page") and v.get("image_sha256"):
         try:
@@ -228,7 +234,7 @@ def run_veritas(gh,t,row,policy,model,web):
     a,ev,strong=checked_answer(model,"VERITAS",row,pages,policy,peers,im,v.get("image_reference"))
     if not strong:
         # No independent corroboration is not a peer failure. Do not invalidate a valid title.
-        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(ev))
+        v4.log(event="v5_audit_waiting_independent_evidence",gtin=t["gtin"],evidence_count=len(ev),reason="independent_literal_identity_not_confirmed")
         return None
     n=peers["NOMEN"]
     if t.get("tasks",{}).get("NOMEN",{}).get("status")=="confirmed" and a.get("title_confirmed") is not True:
@@ -263,6 +269,7 @@ def execute_role(gh,role,t,p,source,deadline,budget=None):
     if gh.get(batch_path(t) if role=="VERITAS" else t["report_path"],True) is not None:return True
     row=source[t["gtin"]];model=AdaptiveGemini(os.environ["GEMINI_API_KEY"],budget or Budget());model.deadline=min(deadline,time.monotonic()+v4.MAX_TICKET_SECONDS)
     web=v4.ResearchWeb();web.deadline=model.deadline
+    t={**t,"_v5_targeted_discovery":True}
     if role=="NOMEN":result=run_nomen(gh,t,row,p["policy"],model,web)
     elif role=="VISUS":result=run_visus(gh,t,row,p["policy"],model,web)
     else:result=run_veritas(gh,t,row,p["policy"],model,web)
@@ -280,7 +287,16 @@ def execute_role(gh,role,t,p,source,deadline,budget=None):
 def nexus(gh,source,focus=None,max_seconds=900):
     deadline=time.monotonic()+max_seconds;started=time.monotonic();done=set();attempted={};selected=focus;baseline=None
     budget=Budget(int(os.getenv("CIVE_MAX_MODEL_CALLS","12")))
-    Search.reset_execution();invalid_controls=0;last_write=None
+    Search.reset_execution();invalid_controls=0;last_write=None;skipped=set();visited=set()
+    # Explicit focus remains strict. Automatic runs may try up to three dispatched
+    # GTINs, with one shared time/model/search budget and one verified approval target.
+    def rotate(reason):
+        nonlocal selected,baseline,last_write
+        if focus is not None:return False
+        if selected:skipped.add(selected)
+        v4.log(event="v5_rotate_product",gtin=selected,reason=reason,visited=len(visited))
+        selected=None;baseline=None;last_write=None
+        return len(visited)<3
     while time.monotonic()<deadline-20:
         controls=load_controls(gh);q=controls["queue"]["body"];choices=[]
         if selected and q["items"].get(selected,{}).get("approved"):
@@ -293,6 +309,7 @@ def nexus(gh,source,focus=None,max_seconds=900):
             item=q["items"].get(selected,{})
             if item.get("state")=="aguardando_evidencia" and item.get("due") and v4.age(item["due"])<0:
                 v4.log(event="v5_focus_deferred",gtin=selected,due=item["due"],approved=0)
+                if rotate("deferred"):continue
                 return False
         try:
             for role in ("VERITAS","VISUS","NOMEN"):
@@ -307,8 +324,13 @@ def nexus(gh,source,focus=None,max_seconds=900):
             if invalid_controls>=3:return False
             time.sleep(10);continue
         invalid_controls=0
-        if selected is None and choices:
-            selected=min(choices,key=lambda x:(*completion_priority(q["items"][x[1]["gtin"]],x[1]),0 if x[0]=="VERITAS" else 1))[1]["gtin"]
+        if selected is None:
+            available=[x for x in choices if x[1]["gtin"] not in skipped]
+            if not available or len(visited)>=3:
+                v4.log(event="v5_dispatch_exhausted",approved=0,visited=len(visited),usage=budget.usage_by_model);return False
+            selected=min(available,key=lambda x:(*completion_priority(q["items"][x[1]["gtin"]],x[1]),0 if x[0]=="VERITAS" else 1))[1]["gtin"]
+            visited.add(selected)
+            v4.log(event="v5_focus_selected",gtin=selected,visited=len(visited))
         if selected is not None and baseline is None:baseline=q["items"][selected]["audit_round"]
         if budget.stop_reason or not budget.remaining():
             v4.log(event="v5_budget_stop",gtin=selected,reason=budget.stop_reason or "execution_cap",usage=budget.usage_by_model);return False
@@ -330,9 +352,12 @@ def nexus(gh,source,focus=None,max_seconds=900):
             active=[(role,selected,t.get("ticket"),t.get("round")) for role,t,p in choices if t["gtin"]==selected]
             if selected and (not active or all(k in done for k in active)) and (last_write is None or time.monotonic()-last_write>=90):
                 v4.log(event="v5_focus_no_work",gtin=selected,approved=0)
+                if rotate("no_work"):continue
                 return False
             if active and all(k not in done and attempted.get(k,(0,0))[0]>=2 for k in active):
-                v4.log(event="v5_attempts_exhausted",gtin=selected,roles=sorted({k[0] for k in active}),approved=0,usage=budget.usage_by_model);return False
+                v4.log(event="v5_attempts_exhausted",gtin=selected,roles=sorted({k[0] for k in active}),approved=0,usage=budget.usage_by_model)
+                if rotate("attempts_exhausted"):continue
+                return False
             time.sleep(10)
     v4.log(event="v5_timeout_unresolved",gtin=selected,approved=0,usage=budget.usage_by_model);return False
 def main():
@@ -352,7 +377,7 @@ def main():
         raise SystemExit(0 if general and any(x.get("img_src") or x.get("image") for x in images) else 3)
     if not 60<=args.max_seconds<=1800:raise ValueError("invalid budget")
     if os.getenv("CIVE_V5_STAGING")!="1" or os.getenv("CIVE_WRITE")!="1" or os.getenv("CIVE_ALLOW_API")!="1" or os.getenv("CIVE_ALLOW_GROUNDING","0")!="0":raise ValueError("explicit staging/API opt-in required")
-    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br,redetotalfarma.com.br,ultramedpopular.com.br,consultaprodutos.com.br"
+    if not os.getenv("CIVE_ALLOWED_DOMAINS"):os.environ["CIVE_ALLOWED_DOMAINS"]=v4.DEFAULT_DOMAINS+",saojoaofarmacias.com.br,farmacia3000toledo.com.br,apppharma.com.br,agillecorp.com.br,avfarma.com.br,natusfarma.com.br,natusfarma.vtexassets.com,aspp.com.br,bayer.com.br,drogariavenancio.com.br,farmaciasindependente.com.br,drogariasaopaulo.com.br,redetotalfarma.com.br,ultramedpopular.com.br,consultaprodutos.com.br,oncoexpress.com.br,novamedicamentos.com.br,sampharma.com.br,farmaindex.com"
     if os.getenv("CIVE_ALLOW_IMAGE_PROCESSING")!="1":raise ValueError("explicit image-processing opt-in required")
     if os.getenv("CIVE_ALLOW_SEARCH")=="1" and not os.getenv("CIVE_SEARCH_URL"):raise ValueError("search enabled but endpoint absent")
     gh=StagingGitHub(os.environ["GITHUB_TOKEN"]);source=gh.source()

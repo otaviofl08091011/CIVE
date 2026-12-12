@@ -92,10 +92,11 @@ class Search:
         TavilySearch.reset()
     def __init__(self,url,public_only=False):
         self.url=url.rstrip("/"); self.public_only=public_only
-    def query(self,q,images=False):
+    def query(self,q,images=False,*,include_domains=None):
         if self.public_only and os.getenv("CIVE_SEARCH_PROVIDER")=="tavily":
             from tavily_v5 import TavilySearch
-            return TavilySearch.query(q,images)
+            return TavilySearch.query(q,images,include_domains=include_domains) if include_domains is not None else TavilySearch.query(q,images)
+        if include_domains is not None:raise ValueError("domain targeting requires Tavily")
         authenticated=self.public_only and os.getenv("CIVE_SEARCH_AUTH")=="cloud_run"
         cache_key=(self.url,q,images)
         if authenticated and cache_key in self._cache:return self._cache[cache_key]
