@@ -1,0 +1,30 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891317181604",
+  "ticket": "r0001",
+  "context_key": "b8eb07f12396a454ce6193c113ebf8ec67fced163bafc7dfea66919e38df2b9f",
+  "observed_at": "2026-12-18T14:26:15Z",
+  "evidence": [
+    {
+      "url": "https://www.panvel.com/panvel/filinar-acebrofilina-25mg-5ml-xarope-pediatrico-120ml/p-805300",
+      "publisher_group": "Panvel",
+      "fact": "Ficha de grupo varejista distinto dos pares associa GTIN a Filinar pediátrico, 25 mg/5 mL, xarope 120 mL; independência upstream não demonstrada.",
+      "observed_at": "2026-12-18T14:26:15Z"
+    },
+    {
+      "url": "https://legislacao.fazenda.sp.gov.br/SiteAssets/Paginas/Portaria-SRE-64-de-2023/Portaria%20SRE%2064_23_Anexo%20%C3%9Anico.pdf#page=29",
+      "publisher_group": "SEFAZ-SP",
+      "fact": "Linha 1154 associa GTIN a Filinar 5 mg/mL xarope 120 mL + copo; possível origem regulatória compartilhada.",
+      "observed_at": "2026-12-18T14:26:15Z"
+    }
+  ],
+  "unresolved": [
+    "Independência upstream não demonstrada; imagem exata não inspecionada; direitos de fotografia específica não verificados.",
+    "Revalidar fila, CSV, critérios, decisões e lotes pendentes antes da proposta."
+  ],
+  "next_action": "Aplicar CIVE-PROVAO-005, 018, 019, 021 e 022; verificar candidato fotográfico distinto do mockup rejeitado e submeter proposta com bloqueios se necessário."
+}
