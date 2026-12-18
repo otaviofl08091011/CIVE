@@ -1,0 +1,31 @@
+{
+  "version": "checkpoint-001",
+  "stage": "research",
+  "approved": false,
+  "campaign": "CIVE-PILOTO-001-1000",
+  "role": "VERITAS",
+  "gtin": "7891317181611",
+  "ticket": "r0001",
+  "context_key": "2f05f7082419ab84997b7516a9fde6c66e439e57410e0be08822f9c249b5acd4",
+  "observed_at": "2026-12-18T17:26:23Z",
+  "evidence": [
+    {
+      "url": "https://www.farmacianacional.com.br/filinar-adulto-120ml-p298618-p138651",
+      "publisher_group": "Farmácia Nacional",
+      "fact": "Ficha associa GTIN exato, registro 1004311580023, Filinar adulto 10 mg/mL, xarope 120 mL com copo-medida. Origem upstream não demonstrada.",
+      "observed_at": "2026-12-18T17:26:23Z"
+    },
+    {
+      "url": "https://www.panvel.com/panvel/filinar-acebrofilina-50mg-5ml-xarope-adulto-120ml/p-822760",
+      "publisher_group": "Panvel",
+      "fact": "GTIN exato, marca Filinar Adulto, concentração 50 mg/5 mL equivalente a 10 mg/mL; origem upstream não demonstrada.",
+      "observed_at": "2026-12-18T17:26:23Z"
+    }
+  ],
+  "unresolved": [
+    "Independência upstream das fontes comerciais não demonstrada.",
+    "Foto original não inspecionada e autorização específica não verificada.",
+    "Revalidar fila, CSV, controles e duplicidade antes de proposta."
+  ],
+  "next_action": "Conferir origem das fontes e candidato fotográfico exato, autorização e controles atuais; aplicar CIVE-PROVAO-005, 018, 019, 021 e 022."
+}
