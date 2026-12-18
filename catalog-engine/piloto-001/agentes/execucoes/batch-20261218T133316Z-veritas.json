@@ -1,0 +1,23 @@
+{
+  "version": "0.4.1",
+  "batch": "batch-20261218T133316Z-veritas.json",
+  "batch_sha": "f192db78a431dd137fbba0d1c697a2b91a4a1669",
+  "executed_at": "2026-12-18T13:34:19.483Z",
+  "applied": [
+    {
+      "gtin": "7891317485153",
+      "state": "correcao_ambos",
+      "approved": false,
+      "audit": {
+        "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/VERITAS/r0001.json",
+        "sha": "3dc81bc5e77aec9342fe528cf499fe6bed24901f"
+      },
+      "tickets": {
+        "NOMEN": "r0002",
+        "VISUS": "r0002"
+      }
+    }
+  ],
+  "rejected": [],
+  "admitted": []
+}
