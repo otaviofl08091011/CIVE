@@ -1,0 +1,77 @@
+{
+  "version": "0.4.1",
+  "created_at": "2026-12-18T13:33:16Z",
+  "request_admission": true,
+  "audits": [
+    {
+      "gtin": "7891317485153",
+      "round": 1,
+      "observed_at": "2026-12-18T13:33:16Z",
+      "peer_report_revision": {
+        "NOMEN": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/NOMEN/r0001.json",
+          "sha": "6b8647058ca40a41b1fe7a0695f63edace3c3bcc"
+        },
+        "VISUS": {
+          "path": "catalog-engine/piloto-001/agentes/ciclos/7891317485153/VISUS/r0001.json",
+          "sha": "cbdbd3e8c89d5f19f0461bb851470204efcbcd1d"
+        }
+      },
+      "independentEvidence": [
+        {
+          "url": "https://www.drogaraia.com.br/filinar-gel-5-mg-120ml.html",
+          "publisher_group": "RD Saúde",
+          "fact": "Ficha comercial própria código 56585 associa EAN 7891317485153, RMS 1004310860022, Filinar G acebrofilina gel oral 5 mg/mL e 120 mL. Origem upstream não demonstrada.",
+          "observed_at": "2026-12-18T13:33:16Z"
+        },
+        {
+          "url": "https://www.drogariavenancio.com.br/filinar-g-5mg-ml-gel-120ml/p",
+          "publisher_group": "Drogaria Venancio",
+          "fact": "Ficha comercial código 34927 associa EAN 7891317485153 e RMS 1004310860022 a Filinar G 5 mg/mL 120 mL; origem upstream não demonstrada.",
+          "observed_at": "2026-12-18T13:33:16Z"
+        },
+        {
+          "url": "https://legislacao.fazenda.sp.gov.br/SiteAssets/Paginas/Portaria-SRE-64-de-2023/Portaria%20SRE%2064_23_Anexo%20%C3%9Anico.pdf#page=34",
+          "publisher_group": "SEFAZ SP",
+          "fact": "Portaria SRE 64/2023, linha 1355 associa GTIN exato a Filinar G gel oral 5 mg/mL 120 mL com colher; possível origem fiscal compartilhada com CMED.",
+          "observed_at": "2026-12-18T13:33:16Z"
+        }
+      ],
+      "verdicts": {
+        "NOMEN": "unresolved",
+        "VISUS": "unresolved"
+      },
+      "gates": {
+        "NOMEN": {
+          "brand_confirmed": true,
+          "identity_confirmed": true,
+          "presentation_confirmed": true,
+          "normalized_title": true
+        },
+        "VISUS": {
+          "identity_confirmed": false,
+          "actual_visual_inspection": false,
+          "all_visual_checks_pass": false,
+          "dimensions_verified": false,
+          "rights_verified": false
+        }
+      },
+      "absolutionEvidence": {},
+      "audit_confirmed": false,
+      "blockers": [
+        {
+          "owner": "NOMEN",
+          "reason": "Título corroborado e conforme CIVE-PROVAO-009/018/021; independência da origem dos dados adicionais não demonstrada; divergência isolada 130 mL não adotada."
+        },
+        {
+          "owner": "VISUS",
+          "reason": "Sem URL original, inspeção real ou permissão vinculada à fotografia; GTIN consta na autorização declarada, mas não há foto específica para verificar escopo. CIVE-PROVAO-005/022."
+        }
+      ],
+      "actions": {
+        "NOMEN": "Preservar título 120 mL + Colher Dosadora conforme CIVE-PROVAO-009/021; buscar confirmação de origem independente por cadastro primário ou embalagem com GTIN e registrar rastreabilidade; não repetir feed de 130 mL nem exigir mercado/validade.",
+        "VISUS": "Recuperar imagem original candidata do catálogo SARA ou RD Saúde para GTIN exato; verificar visualmente gel oral 5 mg/mL 120 mL, não xarope, registrar URL original e origem e conferir escopo CIVE-AUT-IMAGENS-20261206; dimensões apenas se conhecidas, sem mínimo fixo."
+      }
+    }
+  ]
+}
