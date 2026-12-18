@@ -1,0 +1,77 @@
+{
+  "gtin": "7891317181604",
+  "round": 1,
+  "observed_at": "2026-12-18T16:25:17Z",
+  "peer_report_revision": {
+    "NOMEN": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/NOMEN/r0001.json",
+      "sha": "0e3ef52dc5ec9d210eb0ad24d9ae2cf254b30718"
+    },
+    "VISUS": {
+      "path": "catalog-engine/piloto-001/agentes/ciclos/7891317181604/VISUS/r0001.json",
+      "sha": "1e891513b0931ee87441b529e7c8c72b8ca14402"
+    }
+  },
+  "independentEvidence": [
+    {
+      "url": "https://www.drogariasminasmais.com.br/filinar-xarope-pediatrico-5mgml-120ml-supera/p",
+      "publisher_group": "Drogarias Minas Mais",
+      "fact": "Ficha código 16572 associa EAN exato a Filinar xarope pediátrico 5 mg/mL 120 mL; origem upstream não demonstrada.",
+      "observed_at": "2026-12-18T16:25:17Z"
+    },
+    {
+      "url": "https://consultaprodutos.com.br/produto/7891317181604/xarope-filinar-25mg-5ml-supera-caixa-120ml-copo-medida",
+      "publisher_group": "ConsultaProdutos",
+      "fact": "Ficha associa GTIN exato a Filinar 25 mg/5 mL 120 mL com copo medida; candidato de imagem anunciado como verificado, sem inspeção própria nem origem upstream demonstrada.",
+      "observed_at": "2026-12-18T16:25:17Z"
+    },
+    {
+      "url": "https://www.farmaciasnissei.com.br/filinar-xarope-pediatrico-120ml",
+      "publisher_group": "Nissei",
+      "fact": "Ficha código 26198 associa GTIN exato a Filinar xarope pediátrico 120 mL; imagem declarada ilustrativa; origem upstream não demonstrada.",
+      "observed_at": "2026-12-18T16:25:17Z"
+    }
+  ],
+  "verdicts": {
+    "NOMEN": "unresolved",
+    "VISUS": "unresolved"
+  },
+  "gates": {
+    "NOMEN": {
+      "brand_confirmed": true,
+      "identity_confirmed": true,
+      "presentation_confirmed": true,
+      "normalized_title": true
+    },
+    "VISUS": {
+      "identity_confirmed": false,
+      "actual_visual_inspection": false,
+      "all_visual_checks_pass": false,
+      "dimensions_verified": false,
+      "rights_verified": false
+    }
+  },
+  "absolutionEvidence": {},
+  "audit_confirmed": false,
+  "blockers": [
+    {
+      "owner": "NOMEN",
+      "reason": "Título corroborado; independência upstream das novas fontes não demonstrada. CIVE-PROVAO-018/019/021/022."
+    },
+    {
+      "owner": "VISUS",
+      "reason": "Sem foto exata inspecionada e URL original com origem e permissão vinculadas; inspeção anterior de mockup rejeitado não satisfaz gate. GTIN consta na autorização declarada. CIVE-PROVAO-005/022."
+    }
+  ],
+  "actions": {
+    "NOMEN": "Preservar título pediátrico 5 mg/mL 120 mL + Copo Dosador; buscar cadastro primário ou embalagem com GTIN e rastreabilidade independente; não exigir validade ou mercado.",
+    "VISUS": "Recuperar candidato ConsultaProdutos ou Minas Mais, identificar URL original e origem, inspecionar marca, concentração pediátrica e 120 mL, conferir escopo CIVE-AUT-IMAGENS-20261206 e registrar permissão declarada se aplicável; não repetir mockup RD Saúde."
+  },
+  "role": "VERITAS",
+  "ticket": "r0001",
+  "execution_mode": "github-actions-reducer",
+  "batch_ref": {
+    "path": "catalog-engine/piloto-001/agentes/decisoes/batch-20261218T162517Z-veritas.json",
+    "sha": "a3efd5fe082f5efaec636fe49935861bb334f471"
+  }
+}
